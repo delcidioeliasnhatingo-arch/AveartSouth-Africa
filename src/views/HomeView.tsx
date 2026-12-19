@@ -275,9 +275,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
       </section>
 
       <section className="aveart-reference-benefits" aria-label="Shopping information">
-        <div className="aveart-benefit"><Truck size={23} strokeWidth={1.6} /><div><strong>Free SA delivery</strong><span>No delivery fee at checkout</span></div></div>
-        <div className="aveart-benefit"><ShieldCheck size={23} strokeWidth={1.6} /><div><strong>Clear, simple checkout</strong><span>Review your total before payment</span></div></div>
-        <div className="aveart-benefit"><Heart size={23} strokeWidth={1.6} /><div><strong>Order visibility</strong><span>Track your order online</span></div></div>
+        <div className="aveart-benefit" aria-label="Free South African delivery. No delivery fee at checkout."><Truck size={23} strokeWidth={1.6} aria-hidden="true" /><div><strong>Free SA delivery</strong><span>No delivery fee at checkout</span></div></div>
+        <div className="aveart-benefit" aria-label="Clear, simple checkout. Review your total before payment."><ShieldCheck size={23} strokeWidth={1.6} aria-hidden="true" /><div><strong>Clear, simple checkout</strong><span>Review your total before payment</span></div></div>
+        <div className="aveart-benefit" aria-label="Order visibility. Track your order online."><Heart size={23} strokeWidth={1.6} aria-hidden="true" /><div><strong>Order visibility</strong><span>Track your order online</span></div></div>
       </section>
     </div>
   );
