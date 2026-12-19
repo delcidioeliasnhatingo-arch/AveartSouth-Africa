@@ -148,7 +148,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, onB
   return (
     <article
       onClick={() => onSelect(product.slug)}
-      className="aveart-reference-product-card group flex flex-col bg-white border border-slate-200 rounded-lg sm:rounded-xl overflow-hidden cursor-pointer shadow-sm hover:shadow-lg hover:border-[#b7c5ad] transition-all duration-200"
+      className="aveart-reference-product-card group flex flex-col font-sans bg-white border border-slate-200 rounded-lg sm:rounded-xl overflow-hidden cursor-pointer shadow-sm hover:shadow-lg hover:border-[#b7c5ad] transition-all duration-200"
     >
       <div className="relative aspect-square sm:aspect-[3/4] bg-[#f5f6f2] overflow-hidden">
         {displayImage ? (
@@ -186,8 +186,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, onB
         </div>
         <div className="pt-1.5 sm:pt-3 border-t border-slate-100 flex items-center justify-between gap-1">
           <div className="flex items-baseline gap-1.5">
-            {hasDiscount && <span className="font-mono tabular-nums text-[10px] sm:text-xs text-slate-400 line-through">{formatZAR(product.original_price!)}</span>}
-            <span className={'font-mono tabular-nums text-[13px] sm:text-base font-extrabold ' + (hasDiscount ? 'text-[#65775D]' : 'text-slate-900')}>{formatZAR(cardPrice)}</span>
+            {hasDiscount && <span className="font-sans tabular-nums text-[10px] sm:text-xs text-slate-400 line-through">{formatZAR(product.original_price!)}</span>}
+            <span className={'font-sans tabular-nums text-[13px] sm:text-base font-extrabold ' + (hasDiscount ? 'text-[#65775D]' : 'text-slate-900')}>{formatZAR(cardPrice)}</span>
           </div>
           <span className="text-[10px] sm:text-xs font-bold text-rose-600 group-hover:text-[#52664A] flex items-center gap-1">View <span aria-hidden="true">→</span></span>
         </div>
