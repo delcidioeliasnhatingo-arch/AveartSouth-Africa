@@ -10,7 +10,7 @@ export const PolicyView: React.FC<PolicyViewProps> = ({ initialTab = 'shipping',
   const [activeTab, setActiveTab] = useState<string>(initialTab);
 
   return (
-    <div className="max-w-5xl mx-auto px-6 py-12 space-y-10">
+    <div className="aveart-page-shell aveart-policy-page max-w-5xl mx-auto px-6 py-12 space-y-10">
       
       {/* Title */}
       <div className="text-center space-y-2">

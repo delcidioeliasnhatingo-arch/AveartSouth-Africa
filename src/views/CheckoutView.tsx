@@ -50,7 +50,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({ onBackToBag, onOrder
 
   if (items.length === 0) {
     return (
-      <div className="max-w-3xl mx-auto px-6 py-20 text-center space-y-4">
+      <div className="aveart-page-shell aveart-empty-checkout max-w-3xl mx-auto px-6 py-20 text-center space-y-4">
         <h2 className="text-2xl font-black text-slate-900">Your Shopping Bag is Empty</h2>
         <p className="text-sm text-slate-500">Please select items from the fashion collection before checkout.</p>
         <button
@@ -158,7 +158,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({ onBackToBag, onOrder
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-8">
+    <div className="aveart-page-shell aveart-checkout-page max-w-7xl mx-auto px-6 py-8">
       {/* Top back button */}
       <button
         onClick={onBackToBag}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, ShoppingBag, User as UserIcon, Shield, X, Menu, ArrowUpRight, ArrowRight } from 'lucide-react';
+import { Search, ShoppingBag, User as UserIcon, Shield, X, Menu, ArrowUpRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useCart } from '../context/CartContext.tsx';
 import { Logo } from './Logo.tsx';

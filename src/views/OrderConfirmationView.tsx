@@ -18,7 +18,7 @@ export const OrderConfirmationView: React.FC<OrderConfirmationViewProps> = ({
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-6 py-12 space-y-10">
+    <div className="aveart-page-shell aveart-confirmation-page max-w-4xl mx-auto px-6 py-12 space-y-10">
       
       {/* Success Hero Header */}
       <div className="text-center space-y-4 pb-8 border-b border-slate-200">

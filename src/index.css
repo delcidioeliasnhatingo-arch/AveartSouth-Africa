@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: Arial, Helvetica, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: Arial, Helvetica, sans-serif;
-  --color-canvas: #FFFFFF;
-  --color-canvas-subtle: #F7F8F5;
-  --color-brand-primary: #87977D;
-  --color-brand-hover: #718568;
-  --color-brand-accent: #87977D;
-  --color-sale: #C94F4F;
+  --font-sans: "DM Sans", Arial, Helvetica, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --color-canvas: #FFFDFA;
+  --color-canvas-subtle: #F7F3EE;
+  --color-brand-primary: #171615;
+  --color-brand-hover: #403830;
+  --color-brand-accent: #A77D59;
+  --color-sale: #A66F4A;
 }
 
 :root {
@@ -1380,3 +1380,114 @@ button { cursor: pointer; }
 }
 @keyframes aveart-hero-reveal { from {opacity:.7; transform:scale(1.025)} to {opacity:1; transform:scale(1)} }
 @keyframes aveart-skeleton { to { background-position-x:-200%; } }
+
+
+/* Internal page wrappers and responsive tab systems */
+.aveart-page-shell {
+  font-family: var(--font-ui);
+}
+.aveart-page-shell > div:first-child h1,
+.aveart-page-shell > section:first-child h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -.045em;
+}
+.aveart-policy-page > div:first-child {
+  padding: 26px 0 30px;
+}
+.aveart-policy-page > div:first-child h1 {
+  max-width: 820px;
+  margin-inline: auto;
+}
+.aveart-policy-page > div:nth-child(2) {
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid var(--aveart-line);
+  border-radius: 16px;
+  background: #f8f4ef;
+}
+.aveart-policy-page > div:nth-child(2) button {
+  border: 0!important;
+  border-radius: 11px;
+  padding: 12px 14px!important;
+  color: #786f66!important;
+  font-size: 9px;
+}
+.aveart-policy-page > div:nth-child(2) button[class*="border-b-2"] {
+  background: var(--aveart-ink);
+  color: #fff!important;
+}
+.aveart-policy-page > div:nth-child(3) {
+  padding: clamp(20px,4vw,42px)!important;
+}
+.aveart-story-page > div:first-child h1 {
+  font-family: var(--font-display);
+}
+.aveart-story-page > div:nth-child(2) {
+  border-radius: 24px;
+  overflow: hidden;
+}
+.aveart-checkout-page > div:first-child button,
+.aveart-empty-checkout button {
+  border-radius: 999px!important;
+}
+.aveart-checkout-page > div:nth-child(2) > div,
+.aveart-account-page > div,
+.aveart-tracking-page > div,
+.aveart-confirmation-page > div {
+  border-color: var(--aveart-line)!important;
+  border-radius: 20px!important;
+  box-shadow: 0 8px 25px rgba(35,27,20,.04)!important;
+}
+.aveart-account-page > div:first-child {
+  background: linear-gradient(110deg,#fffdfa,#f3ebe2)!important;
+}
+.aveart-tracking-page > div:first-child h1,
+.aveart-confirmation-page > div:first-child h1 {
+  font: 500 clamp(36px,5vw,56px)/1.04 var(--font-display)!important;
+  letter-spacing: -.045em;
+}
+.aveart-payment-return {
+  background: var(--aveart-canvas)!important;
+}
+.aveart-admin-hub {
+  background: transparent;
+}
+
+/* Form controls in every public view */
+.aveart-site-main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.aveart-site-main select,
+.aveart-site-main textarea {
+  border-color: #e5dcd2;
+  border-radius: 12px;
+  background: #fcfaf7;
+  color: #28231f;
+  font-family: var(--font-ui);
+}
+.aveart-site-main input:focus,
+.aveart-site-main select:focus,
+.aveart-site-main textarea:focus {
+  border-color: #b99473!important;
+  outline: 2px solid #e9d8c8;
+  outline-offset: 1px;
+}
+.aveart-site-main button {
+  font-family: var(--font-ui);
+}
+.aveart-site-main a,
+.aveart-site-main button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Mobile policy tabs and checkout cards */
+@media (max-width: 760px) {
+  .aveart-page-shell { width:calc(100% - 30px)!important; padding:28px 0 54px!important; }
+  .aveart-checkout-page > div:nth-child(2) { gap:13px!important; }
+  .aveart-checkout-page > div:nth-child(2) > div { padding:17px!important; }
+  .aveart-policy-page > div:nth-child(2) { overflow-x:auto; flex-wrap:nowrap; }
+  .aveart-policy-page > div:nth-child(2) button { flex:0 0 auto; padding:11px 12px!important; }
+  .aveart-account-page > div:first-child { padding:19px!important; }
+  .aveart-tracking-page > div:nth-child(2), .aveart-confirmation-page > div:nth-child(2) { padding:18px!important; }
+  .aveart-story-page > div:nth-child(2) [class*="absolute"] { position:static!important; margin:12px!important; }
+  .aveart-admin-hub { overflow-x:hidden; }
+}

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Truck, ShieldCheck, Heart, ArrowUpRight, Headphones, Sparkles } from 'lucide-react';
+import { ArrowRight, Truck, ShieldCheck, ArrowUpRight, Headphones, Sparkles } from 'lucide-react';
 import { Product } from '../types/index.ts';
 import { ProductCard } from '../components/ProductCard.tsx';
 import heroImage from '../assets/images/Editorial streetwear com duplas e sombras diagonais.png';
