@@ -12,6 +12,8 @@ import {
   Share2,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 import { Product, ProductVariant, formatZAR } from '../types/index.ts';
 import { useCart } from '../context/CartContext.tsx';
@@ -58,7 +60,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
   const [selectedSize, setSelectedSize] = useState<string>('');
   const [selectedColor, setSelectedColor] = useState<string>('');
   const [quantity, setQuantity] = useState<number>(1);
-  const [activeTab, setActiveTab] = useState<'provenance' | 'dimensions' | 'care'>('provenance');
+  const [detailsExpanded, setDetailsExpanded] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -276,6 +278,14 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
   };
 
   const displayedRecommendations = recommendationType === 'recent' ? recentProducts : recommendations;
+  const descriptionSections = product.description_sections;
+  const hasMoreDetails = Boolean(
+    descriptionSections?.material_composition ||
+    descriptionSections?.fit_model ||
+    descriptionSections?.sizing_information ||
+    descriptionSections?.care_instructions ||
+    descriptionSections?.additional_details
+  );
 
   return (
     <div className="aveart-reference-product-page w-full max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 py-8 space-y-16">
@@ -407,19 +417,108 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               </div>
             ) : null}
           </div>
-          {/* Fabric & Design Highlights */}
-          <div className="p-6 bg-white border border-slate-200 rounded-xl space-y-3 shadow-sm">
-            <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-emerald-700 font-bold">
-              <span>Fabric & Design Highlights</span>
+          {/* Product Description and expandable details */}
+          <section className="p-6 bg-white border border-slate-200 rounded-xl space-y-4 shadow-sm">
+            <div>
+              <h2 className="text-xs uppercase tracking-wider text-slate-900 font-bold">
+                Product Description
+              </h2>
+              <p className="mt-3 text-sm text-slate-600 leading-relaxed font-medium whitespace-pre-line">
+                {descriptionSections?.introduction || product.description}
+              </p>
             </div>
-            <p className="text-sm text-slate-600 leading-relaxed font-medium whitespace-pre-line">
-              {product.description}
-            </p>
-            <div className="pt-3 text-xs text-slate-500 flex items-center justify-between border-t border-slate-100 font-medium">
-              <span>Brand: <strong className="text-slate-900 font-bold">{product.artisan}</strong></span>
-              <span>Origin: <strong className="text-slate-900 font-bold">{product.provenance}</strong></span>
-            </div>
-          </div>
+
+            {descriptionSections?.key_features && descriptionSections.key_features.length > 0 && (
+              <div className="pt-3 border-t border-slate-100">
+                <h3 className="text-xs uppercase tracking-wider text-slate-800 font-bold">
+                  Key Features
+                </h3>
+                <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2">
+                  {descriptionSections.key_features.map((feature, index) => (
+                    <li key={index} className="flex items-start gap-2 text-sm text-slate-600">
+                      <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {hasMoreDetails && (
+              <div className="pt-2 border-t border-slate-100">
+                <button
+                  type="button"
+                  onClick={() => setDetailsExpanded((expanded) => !expanded)}
+                  aria-expanded={detailsExpanded}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 hover:text-slate-600 transition-colors cursor-pointer"
+                >
+                  <span>{detailsExpanded ? 'Show less' : 'View more'}</span>
+                  {detailsExpanded
+                    ? <ChevronUp className="w-4 h-4" />
+                    : <ChevronDown className="w-4 h-4" />}
+                </button>
+
+                {detailsExpanded && (
+                  <div className="mt-4 space-y-4">
+                    {descriptionSections?.material_composition && (
+                      <div>
+                        <h3 className="text-xs uppercase tracking-wider text-slate-800 font-bold">
+                          Material & Composition
+                        </h3>
+                        <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                          {descriptionSections.material_composition}
+                        </p>
+                      </div>
+                    )}
+
+                    {descriptionSections?.fit_model && (
+                      <div>
+                        <h3 className="text-xs uppercase tracking-wider text-slate-800 font-bold">
+                          Fit & Cut
+                        </h3>
+                        <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                          {descriptionSections.fit_model}
+                        </p>
+                      </div>
+                    )}
+
+                    {descriptionSections?.sizing_information && (
+                      <div>
+                        <h3 className="text-xs uppercase tracking-wider text-slate-800 font-bold">
+                          Size Information
+                        </h3>
+                        <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                          {descriptionSections.sizing_information}
+                        </p>
+                      </div>
+                    )}
+
+                    {descriptionSections?.care_instructions && (
+                      <div>
+                        <h3 className="text-xs uppercase tracking-wider text-slate-800 font-bold">
+                          Care
+                        </h3>
+                        <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                          {descriptionSections.care_instructions}
+                        </p>
+                      </div>
+                    )}
+
+                    {descriptionSections?.additional_details && (
+                      <div>
+                        <h3 className="text-xs uppercase tracking-wider text-slate-800 font-bold">
+                          Additional Details
+                        </h3>
+                        <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                          {descriptionSections.additional_details}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
         </div>
 
         {/* Right Column: Contiguous Purchase Module */}
@@ -615,62 +714,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
           </div>
 
-          {/* Details Tabs */}
-          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
-            <div className="flex border-b border-slate-200 bg-slate-50">
-              <button
-                onClick={() => setActiveTab('provenance')}
-                className={`flex-1 py-3 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                  activeTab === 'provenance'
-                    ? 'border-b-2 border-emerald-600 text-emerald-700 bg-white'
-                    : 'text-slate-500 hover:text-slate-800'
-                }`}
-              >
-                Fabrication
-              </button>
-              <button
-                onClick={() => setActiveTab('dimensions')}
-                className={`flex-1 py-3 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                  activeTab === 'dimensions'
-                    ? 'border-b-2 border-emerald-600 text-emerald-700 bg-white'
-                    : 'text-slate-500 hover:text-slate-800'
-                }`}
-              >
-                Fit & Cut
-              </button>
-              <button
-                onClick={() => setActiveTab('care')}
-                className={`flex-1 py-3 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                  activeTab === 'care'
-                    ? 'border-b-2 border-emerald-600 text-emerald-700 bg-white'
-                    : 'text-slate-500 hover:text-slate-800'
-                }`}
-              >
-                Care
-              </button>
-            </div>
 
-            <div className="p-6 text-xs text-slate-600 leading-relaxed font-medium">
-              {activeTab === 'provenance' && (
-                <div className="space-y-1.5">
-                  <p><strong>Composition:</strong> {product.material}</p>
-                  <p><strong>Maker / Brand:</strong> {product.artisan}</p>
-                  <p><strong>Origin:</strong> {product.provenance}</p>
-                </div>
-              )}
-              {activeTab === 'dimensions' && (
-                <div className="space-y-1.5">
-                  <p><strong>Sizing Guide:</strong> {product.dimensions || 'Fits true to standard South African contemporary tailored sizing.'}</p>
-                  <p className="text-slate-500">Models wear size S (Women) and size L (Men). Tailored for comfortable everyday wear.</p>
-                </div>
-              )}
-              {activeTab === 'care' && (
-                <div className="space-y-1.5">
-                  <p>{product.care_instructions || 'Gentle wash or specialist dry clean.'}</p>
-                </div>
-              )}
-            </div>
-          </div>
 
         </div>
 
