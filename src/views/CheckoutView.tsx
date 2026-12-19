@@ -226,7 +226,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({ onBackToBag, onOrder
               <span className="text-xs uppercase tracking-wider font-extrabold text-slate-900">
                 02. South African Shipping Destination
               </span>
-              <span className="text-xs text-slate-500 font-bold">Express Courier</span>
+              <span className="text-xs text-slate-500 font-bold">Free standard delivery</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
@@ -334,9 +334,9 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({ onBackToBag, onOrder
             </span>
           </button>
 
-          <div className="text-center text-xs text-slate-500 font-medium flex items-center justify-center gap-2">
+          <div className="text-center text-xs text-slate-500 font-medium flex items-center justify-center gap-2 px-2">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            <span>Secure checkout</span>
+            <span>You’ll be redirected to Debito Pay to complete your payment.</span>
           </div>
         </form>
 
