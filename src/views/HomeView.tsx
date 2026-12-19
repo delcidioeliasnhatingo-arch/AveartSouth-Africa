@@ -122,6 +122,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
     .filter((product) => hasProductImage(product) && Number(product.original_price || 0) > Number(product.base_price || 0))
     .slice(0, 4);
 
+  const featuredPicks = products
+    .filter((product) => hasProductImage(product) && (product.is_featured === 1 || product.is_featured === true))
+    .slice(0, 4);
+
   return (
     <div className="aveart-reference-home">
       <section className="aveart-reference-hero">
@@ -194,6 +198,18 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
         </section>
       )}
 
+      {featuredPicks.length > 0 && (
+        <section className="aveart-reference-section" aria-labelledby="aveart-featured-picks">
+          <div className="aveart-section-heading">
+            <div><p className="aveart-eyebrow">Chosen for the edit</p><h2 id="aveart-featured-picks">Featured Picks</h2></div>
+            <button className="aveart-text-link" onClick={() => onNavigate('catalog')}>Explore all pieces ↗</button>
+          </div>
+          <div className="aveart-product-grid">
+            {featuredPicks.map((product) => <ProductCard key={product.id} product={product} onSelect={(slug) => onNavigate('product', slug)} onBuyNow={onBuyNow} />)}
+          </div>
+        </section>
+      )}
+
       <section className="aveart-reference-editorial">
         <div className="aveart-editorial-image-wrap">
           <img src={womenImage} alt="AVEART women's collection in a neutral flat lay" loading="lazy" decoding="async" />
@@ -225,6 +241,24 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
             <img src={accessoriesImage} alt="Bags and accessories collection" loading="lazy" decoding="async" />
             <span className="aveart-category-overlay" />
             <span className="aveart-category-copy"><strong>Accessories</strong><span>↗</span></span>
+          </button>
+        </div>
+      </section>
+
+      <section className="aveart-reference-section" aria-labelledby="aveart-style-inspiration">
+        <div className="aveart-section-heading">
+          <div><p className="aveart-eyebrow">Ideas for everyday</p><h2 id="aveart-style-inspiration">Style Inspiration</h2></div>
+        </div>
+        <div className="aveart-category-grid">
+          <button className="aveart-category-card" onClick={() => onNavigate('catalog_gender', 'women')}>
+            <img src={neutralEditorialImage} alt="Neutral everyday style inspiration" loading="lazy" decoding="async" />
+            <span className="aveart-category-overlay" />
+            <span className="aveart-category-copy"><strong>Everyday Looks</strong><span>↗</span></span>
+          </button>
+          <button className="aveart-category-card" onClick={() => onNavigate('catalog_gender', 'men')}>
+            <img src={menImage} alt="Contemporary style inspiration" loading="lazy" decoding="async" />
+            <span className="aveart-category-overlay" />
+            <span className="aveart-category-copy"><strong>Modern Essentials</strong><span>↗</span></span>
           </button>
         </div>
       </section>
