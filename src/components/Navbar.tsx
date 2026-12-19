@@ -6,10 +6,11 @@ import { Logo } from './Logo.tsx';
 
 interface NavbarProps {
   currentView: string;
+  currentParam?: string;
   onNavigate: (view: string, param?: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
+export const Navbar: React.FC<NavbarProps> = ({ currentView, currentParam, onNavigate }) => {
   const { user } = useAuth();
   const { openDrawer, totalItemCount } = useCart();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -28,10 +29,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
   const navItems = [
     { label: 'Home', view: 'home', active: currentView === 'home' },
     { label: 'Shop all', view: 'catalog', active: isShopActive },
-    { label: 'Women', view: 'catalog_gender', param: 'women', active: false },
-    { label: 'Men', view: 'catalog_gender', param: 'men', active: false },
+    { label: 'Women', view: 'catalog_gender', param: 'women', active: currentView === 'catalog_gender' && currentParam === 'women' },
+    { label: 'Men', view: 'catalog_gender', param: 'men', active: currentView === 'catalog_gender' && currentParam === 'men' },
     { label: 'Our story', view: 'atelier', active: currentView === 'atelier' },
-    { label: 'Contact', view: 'contact', active: false },
+    { label: 'Delivery', view: 'policy', param: 'shipping', active: currentView === 'policy' && (!currentParam || currentParam === 'shipping') },
   ];
 
   const renderNavItems = (mobile = false) => (
@@ -40,7 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
         <button
           key={item.label}
           type="button"
-          onClick={() => item.view === 'contact' ? document.getElementById('aveart-footer')?.scrollIntoView({ behavior: 'smooth' }) : onNavigate(item.view, item.param)}
+          onClick={() => onNavigate(item.view, item.param)}
           aria-current={item.active ? 'page' : undefined}
           className={`relative shrink-0 py-3 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer
             ${item.active ? 'text-black' : 'text-[#666861] hover:text-black'}
