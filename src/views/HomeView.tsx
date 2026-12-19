@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Truck, ShieldCheck, ArrowUpRight, Headphones, Sparkles } from 'lucide-react';
+import { ArrowRight, Truck, ShieldCheck, Heart } from 'lucide-react';
 import { Product } from '../types/index.ts';
 import { ProductCard } from '../components/ProductCard.tsx';
 import heroImage from '../assets/images/Editorial streetwear com duplas e sombras diagonais.png';
@@ -117,119 +117,136 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
   };
 
   return (
-    <div className="aveart-storefront-home">
-      <section className="aveart-home-hero">
-        <div className="aveart-home-hero-copy">
-          <span className="aveart-kicker">AVEART / STYLE EDITION</span>
-          <h1>Style,<br/><em>your way.</em></h1>
-          <p>Modern pieces. Easy combinations. A little more you in every outfit.</p>
-          <div className="aveart-home-hero-actions">
-            <button type="button" onClick={() => onNavigate('catalog')} className="aveart-button-dark">Explore the collection <ArrowUpRight size={17}/></button>
-            <button type="button" onClick={() => onNavigate('atelier')} className="aveart-button-text">Discover AVEART <ArrowRight size={15}/></button>
-          </div>
-          <div className="aveart-hero-note"><span>01 / 02</span><span className="aveart-hero-line"/><span>Everyday, redefined</span></div>
+    <div className="aveart-reference-home">
+      {/* 1. HERO */}
+      <section className="aveart-reference-hero">
+        <img key={heroSlides[activeHeroSlide].image} src={heroSlides[activeHeroSlide].image} alt={heroSlides[activeHeroSlide].alt} className="aveart-reference-hero-image aveart-hero-slide-fade" loading="eager" fetchPriority="high" decoding="async" />
+        <div className="aveart-hero-slide-indicators" aria-label={`Slide ${activeHeroSlide + 1} of ${heroSlides.length}`}>
+          {heroSlides.map((slide, index) => <span key={slide.alt} className={index === activeHeroSlide ? "aveart-hero-dot active" : "aveart-hero-dot"} />)}
         </div>
-        <div className="aveart-home-hero-visual">
-          <img key={heroSlides[activeHeroSlide].image} src={heroSlides[activeHeroSlide].image} alt={heroSlides[activeHeroSlide].alt} loading="eager" fetchPriority="high" decoding="async"/>
-          <div className="aveart-hero-image-label"><span>THE NEW EDIT</span><strong>Make it<br/>your own.</strong></div>
-          <div className="aveart-hero-controls">
-            {heroSlides.map((slide, index) => (
-              <button key={slide.alt} type="button" aria-label={'Show campaign ' + (index + 1)} aria-pressed={activeHeroSlide === index}
-                onClick={() => setActiveHeroSlide(index)} className={activeHeroSlide === index ? 'is-active' : ''}/>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="aveart-home-categories">
-        <div className="aveart-section-title">
-          <div><span className="aveart-kicker">Find your fit</span><h2>Shop your way.</h2></div>
-          <button type="button" onClick={() => onNavigate('catalog')} className="aveart-inline-link">Explore all <ArrowUpRight size={16}/></button>
-        </div>
-        <div className="aveart-category-tiles">
-          <button type="button" onClick={() => onNavigate('catalog_gender', 'women')} className="aveart-category-tile">
-            <img src={womenImage} alt="Women's collection" loading="lazy"/>
-            <span className="aveart-category-tile-copy"><small>THE WOMEN'S EDIT</small><strong>Women</strong><span>Discover the collection <ArrowUpRight size={15}/></span></span>
-          </button>
-          <button type="button" onClick={() => onNavigate('catalog_gender', 'men')} className="aveart-category-tile">
-            <img src={menImage} alt="Men's collection" loading="lazy"/>
-            <span className="aveart-category-tile-copy"><small>THE MEN'S EDIT</small><strong>Men</strong><span>Discover the collection <ArrowUpRight size={15}/></span></span>
-          </button>
-          <button type="button" onClick={() => onNavigate('catalog_gender', 'accessories')} className="aveart-category-tile">
-            <img src={accessoriesImage} alt="Bags and accessories" loading="lazy"/>
-            <span className="aveart-category-tile-copy"><small>THE FINISHING TOUCH</small><strong>Accessories</strong><span>Complete your look <ArrowUpRight size={15}/></span></span>
+        <div className="aveart-reference-hero-shade" />
+        <div className="aveart-reference-hero-content">
+          <p className="aveart-eyebrow">Modern / Sophisticated / Minimal</p>
+          <h1>Timeless<br />Style</h1>
+          <p className="aveart-hero-copy">Effortless looks for every moment. Discover considered essentials designed to move with you.</p>
+          <button className="aveart-primary-button" onClick={() => onNavigate('catalog')}>
+            Shop the collection <ArrowRight size={16} />
           </button>
         </div>
       </section>
 
-      <section className="aveart-home-products" id="best-sellers">
-        <div className="aveart-section-title">
-          <div><span className="aveart-kicker">The pieces to know</span><h2>Popular right now.</h2><p>Everyday favourites, selected for the way you live.</p></div>
-          <button type="button" onClick={() => onNavigate('catalog')} className="aveart-inline-link">View all products <ArrowUpRight size={16}/></button>
+      {/* 3. BEST SELLERS — live products remain connected to the existing API */}
+      <section className="aveart-reference-section" id="best-sellers">
+        <div className="aveart-section-heading">
+          <div>
+            <p className="aveart-eyebrow">The edit</p>
+            <h2>Best Sellers</h2>
+            
+          </div>
+          <button className="aveart-text-link" onClick={() => onNavigate('catalog')}>Explore all pieces ↗</button>
         </div>
-        <div className="aveart-home-filter-row" role="group" aria-label="Filter popular products">
+        <div className="aveart-filter-row" role="group" aria-label="Filter best sellers">
           {([
             ['all', 'All pieces'],
             ['women', 'Women'],
             ['men', 'Men'],
             ['accessories', 'Accessories'],
           ] as const).map(([value, label]) => (
-            <button key={value} type="button" className={activeTab === value ? 'is-active' : ''} onClick={() => setActiveTab(value)}>{label}</button>
+            <button key={value} className={activeTab === value ? 'aveart-filter active' : 'aveart-filter'} onClick={() => setActiveTab(value)}>{label}</button>
           ))}
         </div>
         {loading ? (
-          <div className="aveart-home-product-grid">
-            {[1,2,3,4].map((item) => <div key={item} className="aveart-product-placeholder"/>)}
+          <div className="aveart-product-grid">
+            {[1, 2, 3, 4].map((item) => <div key={item} className="aveart-product-skeleton" />)}
           </div>
         ) : filteredProducts.length ? (
-          <div className="aveart-home-product-grid">
+          <div className="aveart-product-grid">
             {filteredProducts.slice(0, 8).map((product) => (
-              <ProductCard key={product.id} product={product} onSelect={(slug) => onNavigate('product', slug)} onBuyNow={onBuyNow}/>
+              <ProductCard key={product.id} product={product} onSelect={(slug) => onNavigate('product', slug)} onBuyNow={onBuyNow} />
             ))}
           </div>
         ) : (
-          <div className="aveart-home-empty">
-            <Sparkles size={22}/>
-            <p>No products in this selection just yet.</p>
-            <button type="button" onClick={() => setActiveTab('all')}>Browse all pieces <ArrowRight size={14}/></button>
+          <div className="aveart-empty-products">
+            <p>No products in this selection yet.</p>
+            <button className="aveart-text-link" onClick={() => setActiveTab('all')}>View all pieces <ArrowRight size={15} /></button>
           </div>
         )}
       </section>
 
-      <section className="aveart-home-editorial">
-        <div className="aveart-home-editorial-image"><img src={neutralEditorialImage} alt="AVEART contemporary fashion editorial" loading="lazy"/></div>
-        <div className="aveart-home-editorial-copy">
-          <span className="aveart-kicker">A wardrobe with more possibility</span>
-          <h2>Good style<br/><em>feels like you.</em></h2>
-          <p>Build a wardrobe around pieces that work together. Find relaxed shapes, useful layers and details that make an outfit your own.</p>
-          <button type="button" onClick={() => onNavigate('atelier')} className="aveart-button-outline">Get to know us <ArrowUpRight size={16}/></button>
+      {/* 4. EDITORIAL SPLIT */}
+      <section className="aveart-reference-editorial">
+        <div className="aveart-editorial-image-wrap">
+          <img src={womenImage} alt="AVEART women’s silk midi dress editorial" loading="lazy" decoding="async" />
+        </div>
+        <div className="aveart-editorial-copy">
+          <p className="aveart-eyebrow">Style, your way</p>
+          <h2>Made for your<br />everyday story.</h2>
+          <p>Versatile silhouettes, considered details and effortless combinations. Find the pieces that feel like you.</p>
+          <button className="aveart-outline-button" onClick={() => onNavigate('atelier')}>Discover the edit <ArrowRight size={15} /></button>
         </div>
       </section>
 
-      <section className="aveart-home-newsletter">
-        <div>
-          <span className="aveart-kicker">A note from AVEART</span>
-          <h2>Stay close to<br/><em>your next favourite.</em></h2>
-          <p>New arrivals, collection stories and special updates — delivered occasionally.</p>
+      {/* 5. SHOP BY CATEGORY */}
+      <section className="aveart-reference-section aveart-category-section">
+        <div className="aveart-section-heading centered">
+          <div>
+            <p className="aveart-eyebrow">Find your fit</p>
+            <h2>Shop by category</h2>
+          </div>
         </div>
-        <div className="aveart-newsletter-side">
+        <div className="aveart-category-grid">
+          <button className="aveart-category-card" onClick={() => onNavigate('catalog_gender', 'women')}>
+            <img src={womenImage} alt="Women's fashion" loading="lazy" decoding="async" />
+            <span className="aveart-category-overlay" />
+            <span className="aveart-category-copy"><strong>Women</strong><span>↗</span></span>
+          </button>
+          <button className="aveart-category-card" onClick={() => onNavigate('catalog_gender', 'men')}>
+            <img src={menImage} alt="Men's fashion" loading="lazy" decoding="async" />
+            <span className="aveart-category-overlay" />
+            <span className="aveart-category-copy"><strong>Men</strong><span>↗</span></span>
+          </button>
+          <button className="aveart-category-card" onClick={() => onNavigate('catalog_gender', 'accessories')}>
+            <img src={accessoriesImage} alt="Bags and accessories" loading="lazy" decoding="async" />
+            <span className="aveart-category-overlay" />
+            <span className="aveart-category-copy"><strong>Accessories</strong><span>↗</span></span>
+          </button>
+        </div>
+      </section>
+
+      {/* 6. NEWSLETTER */}
+      <section className="aveart-reference-newsletter">
+        <div className="aveart-newsletter-inner">
+          <p className="aveart-eyebrow">The AVEART letter</p>
+          <h2>A little more style in your inbox.</h2>
+          <p>Be first to discover new arrivals, styling notes and special edits.</p>
           {newsletterSubscribed ? (
             <p className="aveart-newsletter-success" role="status">Thank you for joining the AVEART list.</p>
           ) : (
             <form className="aveart-newsletter-form" onSubmit={handleNewsletterSubmit}>
               <label className="sr-only" htmlFor="aveart-newsletter-email">Email address</label>
-              <input id="aveart-newsletter-email" type="email" required value={newsletterEmail} onChange={(event) => setNewsletterEmail(event.target.value)} placeholder="Your email address"/>
-              <button type="submit">Join the list <ArrowUpRight size={15}/></button>
+              <input id="aveart-newsletter-email" type="email" required value={newsletterEmail} onChange={(event) => setNewsletterEmail(event.target.value)} placeholder="Your email address" />
+              <button type="submit">SIGN ME UP →</button>
             </form>
           )}
-          <small>No noise. Just the good things.</small>
+          
         </div>
       </section>
 
-      <section className="aveart-home-benefits" aria-label="Shopping benefits">
-        <div><Truck size={22}/><span><strong>Thoughtful delivery</strong><small>Clear shipping updates</small></span></div>
-        <div><ShieldCheck size={22}/><span><strong>Secure checkout</strong><small>Your details stay protected</small></span></div>
-        <div><Headphones size={22}/><span><strong>Here to help</strong><small>Customer support when you need it</small></span></div>
+      {/* 7. SHOPPING ASSURANCE — placed directly above the footer */}
+      {/* 2. BENEFITS STRIP */}
+      <section className="aveart-reference-benefits" aria-label="Shopping benefits">
+        <div className="aveart-benefit">
+          <Truck size={23} strokeWidth={1.6} />
+          <div><strong>Thoughtful delivery</strong><span>Clear shipping updates</span></div>
+        </div>
+        <div className="aveart-benefit">
+          <ShieldCheck size={23} strokeWidth={1.6} />
+          <div><strong>Secure checkout</strong><span>Your details stay protected</span></div>
+        </div>
+        <div className="aveart-benefit">
+          <Heart size={23} strokeWidth={1.6} />
+          <div><strong>Here to help</strong><span>Customer support when you need it</span></div>
+        </div>
       </section>
     </div>
   );

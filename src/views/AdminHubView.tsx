@@ -185,7 +185,7 @@ export const AdminHubView: React.FC<AdminHubViewProps> = ({ onNavigateHome }) =>
   // RBAC Access Control Gate
   if (!isAuthorized) {
     return (
-      <div className="aveart-page-shell aveart-admin-login max-w-md mx-auto px-6 py-20 text-center space-y-6">
+      <div className="max-w-md mx-auto px-6 py-20 text-center space-y-6">
         <div className="w-14 h-14 bg-rose-50 text-[#65775D] rounded-2xl flex items-center justify-center mx-auto border border-rose-100 shadow-sm">
           <Shield className="w-7 h-7" />
         </div>
@@ -227,7 +227,7 @@ export const AdminHubView: React.FC<AdminHubViewProps> = ({ onNavigateHome }) =>
   }
 
   return (
-    <div className="aveart-page-shell aveart-admin-hub max-w-7xl mx-auto px-6 py-8 space-y-8">
+    <div className="max-w-7xl mx-auto px-6 py-8 space-y-8">
       
       {/* Top Operations Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-slate-200 gap-4">

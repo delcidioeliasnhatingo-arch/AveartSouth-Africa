@@ -14,8 +14,8 @@ export const PaymentReturnView: React.FC<PaymentReturnViewProps> = ({ onNavigate
     params.get('reference');
 
   return (
-    <section className="aveart-payment-return flex-1 w-full bg-[#F8FAFC] px-4 py-16 sm:px-6">
-      <div className="aveart-page-shell mx-auto max-w-xl rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm sm:p-12">
+    <section className="flex-1 w-full bg-[#F8FAFC] px-4 py-16 sm:px-6">
+      <div className="mx-auto max-w-xl rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm sm:p-12">
         <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-amber-50 text-amber-700">
           <Clock3 size={30} aria-hidden="true" />
         </div>

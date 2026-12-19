@@ -8,7 +8,7 @@ interface AtelierViewProps {
 
 export const AtelierView: React.FC<AtelierViewProps> = ({ onNavigateCatalog }) => {
   return (
-    <div className="aveart-page-shell aveart-story-page max-w-6xl mx-auto px-6 py-12 space-y-16">
+    <div className="max-w-6xl mx-auto px-6 py-12 space-y-16">
       
       {/* Editorial Header */}
       <div className="max-w-3xl space-y-4">

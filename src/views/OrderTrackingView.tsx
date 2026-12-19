@@ -47,7 +47,7 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({ initialOrd
   };
 
   return (
-    <div className="aveart-page-shell aveart-tracking-page max-w-4xl mx-auto px-6 py-12 space-y-10">
+    <div className="max-w-4xl mx-auto px-6 py-12 space-y-10">
       
       {/* Search Header */}
       <div className="text-center space-y-3">

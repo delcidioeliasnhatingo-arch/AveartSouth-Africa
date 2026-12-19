@@ -113,7 +113,7 @@ export const CustomerAccountView: React.FC<CustomerAccountViewProps> = ({ onTrac
   // If not logged in, render Login / Register screen with Demo Persona Quick-Switch
   if (!user) {
     return (
-      <div className="aveart-page-shell aveart-account-login max-w-md mx-auto px-6 py-16 space-y-8">
+      <div className="max-w-md mx-auto px-6 py-16 space-y-8">
         
         {/* Header */}
         <div className="text-center space-y-2">
@@ -280,7 +280,7 @@ export const CustomerAccountView: React.FC<CustomerAccountViewProps> = ({ onTrac
 
   // If logged in: Display Customer Dashboard
   return (
-    <div className="aveart-page-shell aveart-account-page max-w-7xl mx-auto px-6 py-10 space-y-10">
+    <div className="max-w-7xl mx-auto px-6 py-10 space-y-10">
       
       {/* Account Overview Header */}
       <div className="bg-white border border-slate-200 p-8 rounded-2xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
