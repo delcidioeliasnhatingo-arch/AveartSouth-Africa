@@ -11,6 +11,7 @@ export interface Category {
   name: string;
   slug: string;
   description: string;
+  description_sections?: ProductDescriptionSections;
   image_url: string;
   gender?: GenderCategory;
   sort_order: number;
@@ -34,6 +35,16 @@ export interface ProductVariant {
   image_url: string;
   is_primary?: number | boolean;
   created_at: string;
+}
+
+export interface ProductDescriptionSections {
+  introduction?: string;
+  key_features?: string[];
+  material_composition?: string;
+  fit_model?: string;
+  sizing_information?: string;
+  care_instructions?: string;
+  additional_details?: string;
 }
 
 export interface Product {
