@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, currentParam, onNav
   return (
     <>
       <div className="w-full bg-black px-3 py-2 text-center text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
-        <span>Complimentary shipping on all orders</span>
+        <span>Free delivery in South Africa</span>
         <span className="mx-2 text-white/50">·</span>
         <span className="text-white/75">Discover the new season</span>
       </div>
