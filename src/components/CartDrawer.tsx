@@ -41,16 +41,16 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onNavigateToCheckout }) 
       />
 
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-white border-l border-slate-200 flex flex-col shadow-2xl">
+        <div role="dialog" aria-modal="true" aria-labelledby="shopping-bag-title" className="w-screen max-w-md bg-white border-l border-slate-200 flex flex-col shadow-2xl">
           
           {/* Header */}
           <div className="p-6 border-b border-slate-200 flex items-center justify-between">
             <div>
-              <h2 className="text-xl font-extrabold text-slate-900">
+              <h2 id="shopping-bag-title" className="text-xl font-extrabold text-slate-900">
                 Your Shopping Bag
               </h2>
               <span className="text-xs text-[#65775D] font-bold">
-                {items.length} {items.length === 1 ? 'item' : 'items'} in bag
+                {items.reduce((sum, item) => sum + item.quantity, 0)} {items.reduce((sum, item) => sum + item.quantity, 0) === 1 ? 'item' : 'items'} in bag
               </span>
             </div>
             <button
@@ -62,11 +62,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onNavigateToCheckout }) 
             </button>
           </div>
 
-          {/* Shipping is quoted after the delivery address is entered */}
+          {/* Delivery is complimentary for South African orders. */}
           <div className="px-6 py-3.5 bg-rose-50/70 border-b border-rose-100 text-xs">
             <div className="flex items-center gap-2 text-slate-800 font-bold">
               <Truck className="w-4 h-4 text-rose-500 shrink-0" />
-              <span>Live delivery prices are calculated at checkout using your address and order contents.</span>
+              <span>Complimentary delivery on all South African orders.</span>
             </div>
           </div>
 
@@ -118,7 +118,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onNavigateToCheckout }) 
                         >
                           -
                         </button>
-                        <span className="px-2 text-xs font-mono tabular-nums font-bold text-slate-900">
+                        <span className="px-2 text-xs font-sans tabular-nums font-bold text-slate-900">
                           {item.quantity}
                         </span>
                         <button
@@ -177,7 +177,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onNavigateToCheckout }) 
               {/* Discount confirmation */}
               {calculation?.appliedDiscount && (
                 <div className="text-xs text-emerald-700 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200">
-                  Code {calculation.appliedDiscount.code} applied — 10% discount.
+                  Promo code {calculation.appliedDiscount.code} applied.
                 </div>
               )}
 
@@ -207,9 +207,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onNavigateToCheckout }) 
                 )}
 
                 <div className="flex justify-between">
-                  <span>Shipping (South Africa)</span>
-                  <span className="font-mono tabular-nums font-semibold">
-                    Calculated at checkout
+                  <span>Delivery (South Africa)</span>
+                  <span className="font-sans font-semibold text-emerald-700">
+                    Complimentary
                   </span>
                 </div>
 
@@ -221,7 +221,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onNavigateToCheckout }) 
                 </div>
 
                 <div className="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-100">
-                  <span>Subtotal + VAT</span>
+                  <span>Total</span>
                   <span className="font-mono tabular-nums text-lg text-[#65775D] font-extrabold">
                     {formatZAR(calculation ? calculation.totalAmount : subtotal)}
                   </span>
@@ -244,7 +244,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onNavigateToCheckout }) 
 
               <div className="flex items-center justify-center gap-2 text-xs text-slate-500 font-medium">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>Protected by Debito Pay & Instant EFT</span>
+                <span>Secure checkout</span>
               </div>
 
             </div>
