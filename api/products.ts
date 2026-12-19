@@ -122,7 +122,7 @@ export default async function handler(req: any, res: any) {
     // proxy path, which was timing out while serializing large base64 product images.
     // The gallery JSON is excluded to avoid sending duplicate image payloads; the primary image URL is retained.
     const query = new URLSearchParams({
-      select: "id,name,slug,description,category,gender,price,stock,sku,status,image_url,sizes,colors,variants,color_variants,tags,created_at",
+      select: "id,name,slug,description,description_sections,category,gender,price,stock,sku,status,image_url,sizes,colors,variants,color_variants,tags,created_at",
       status: "in.(active,ativo,published)",
       order: "created_at.desc",
     });
