@@ -14,6 +14,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => (
           <span>AVEART</span>
         </button>
         <p>STYLE EDITION<br />Modern, sophisticated and made for everyday expression.</p>
+        <div className="aveart-footer-socials" aria-label="Follow AVEART">
+          <button onClick={() => onNavigate('atelier')}>Instagram <span aria-hidden="true">↗</span></button>
+          <button onClick={() => onNavigate('atelier')}>TikTok <span aria-hidden="true">↗</span></button>
+          <button onClick={() => onNavigate('atelier')}>Pinterest <span aria-hidden="true">↗</span></button>
+        </div>
       </div>
       <div className="aveart-footer-column">
         <h3>Explore</h3>
@@ -35,16 +40,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => (
         <button onClick={() => onNavigate('policy', 'cookies')}>Cookie policy</button>
         <button onClick={() => onNavigate('policy', 'terms')}>Terms of service</button>
       </div>
-      <div className="aveart-footer-column aveart-footer-newsletter">
-        <h3>Follow along</h3>
-        <button onClick={() => onNavigate('atelier')}>Instagram ↗</button>
-        <button onClick={() => onNavigate('atelier')}>TikTok ↗</button>
-        <button onClick={() => onNavigate('atelier')}>Pinterest ↗</button>
-      </div>
     </div>
     <div className="aveart-footer-bottom">
       <span>© 2026 AVEART. All rights reserved.</span>
-      <span>Designed with intention · Style Edition</span>
+      <span>STYLE EDITION</span>
     </div>
   </footer>
 );
