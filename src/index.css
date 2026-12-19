@@ -941,3 +941,188 @@ footer.aveart-reference-footer {
   .aveart-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px !important; }
   .aveart-reference-section { width: calc(100% - 48px) !important; }
 }
+
+
+/* AVEART mobile usability pass — catalogue controls, product actions and touch */
+@media (max-width: 640px) {
+  /* Prevent nested sections from creating accidental horizontal scrolling */
+  #root, main, .aveart-reference-home, .aveart-reference-catalog,
+  .aveart-reference-product-page, .aveart-reference-footer { max-width: 100%; min-width: 0; }
+  .aveart-reference-home img, .aveart-reference-catalog img,
+  .aveart-reference-product-page img { max-width: 100%; }
+
+  /* Catalogue department tabs */
+  .aveart-reference-catalog > div:nth-child(2) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 7px !important;
+    margin: -5px -2px 0 !important;
+    padding: 2px 2px 9px !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .aveart-reference-catalog > div:nth-child(2)::-webkit-scrollbar { display: none; }
+  .aveart-reference-catalog > div:nth-child(2) button {
+    flex: 0 0 auto;
+    min-height: 39px !important;
+    padding: 0 13px !important;
+    font-size: 10px !important;
+    border-radius: 4px !important;
+  }
+
+  /* Filters become a clear vertical tool panel, not a squeezed desktop toolbar */
+  .aveart-reference-catalog > div:nth-child(3) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    padding: 13px !important;
+    border-radius: 5px !important;
+    box-shadow: none !important;
+  }
+  .aveart-reference-catalog > div:nth-child(3) > div {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 9px !important;
+  }
+  .aveart-reference-catalog > div:nth-child(3) > div:first-child > div:first-child {
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+  .aveart-reference-catalog > div:nth-child(3) input[type="text"] {
+    min-height: 43px !important;
+    font-size: 13px !important;
+    padding-left: 38px !important;
+  }
+  .aveart-reference-catalog > div:nth-child(3) select {
+    flex: 1 1 145px !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    padding: 0 10px !important;
+    font-size: 11px !important;
+  }
+  .aveart-reference-catalog > div:nth-child(3) label {
+    min-height: 38px;
+    padding: 2px 1px;
+    font-size: 11px !important;
+  }
+  .aveart-reference-catalog > div:nth-child(3) > div:last-child {
+    justify-content: space-between !important;
+    border-top: 1px solid #e5e8e2;
+    padding-top: 10px;
+  }
+  .aveart-reference-catalog > div:nth-child(3) > div:last-child > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .aveart-reference-catalog > div:nth-child(3) > div:last-child select { width: 100%; }
+  .aveart-reference-catalog > div:nth-child(3) > div:last-child button { min-height: 40px; }
+
+  /* Product cards: consistent image area and readable price/action hierarchy */
+  .aveart-reference-catalog > div:last-child,
+  .aveart-reference-catalog > div.grid {
+    gap: 9px !important;
+  }
+  .aveart-reference-product-card {
+    overflow: hidden !important;
+    min-width: 0 !important;
+  }
+  .aveart-reference-product-card > div:first-child {
+    aspect-ratio: 3 / 4 !important;
+    overflow: hidden !important;
+  }
+  .aveart-reference-product-card > div:last-child {
+    min-width: 0;
+    padding: 9px !important;
+  }
+  .aveart-reference-product-card h3,
+  .aveart-reference-product-card h4 {
+    min-height: 30px;
+    overflow-wrap: anywhere;
+  }
+  .aveart-reference-product-card button {
+    width: 100%;
+    min-height: 39px !important;
+    padding-left: 7px !important;
+    padding-right: 7px !important;
+    white-space: normal !important;
+  }
+
+  /* Product page: avoid tiny columns and keep selection controls comfortable */
+  .aveart-reference-product-page {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  .aveart-reference-product-page [class*="grid-cols-"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .aveart-reference-product-page [class*="gap-"] { min-width: 0; }
+  .aveart-reference-product-page h1 { overflow-wrap: anywhere; }
+  .aveart-reference-product-page button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .aveart-reference-product-page button[class*="w-11"],
+  .aveart-reference-product-page button[aria-pressed] {
+    flex: 0 0 auto;
+  }
+  .aveart-reference-product-page input,
+  .aveart-reference-product-page select {
+    min-height: 43px;
+    max-width: 100%;
+  }
+
+  /* Newsletter form: stack cleanly on narrow devices */
+  .aveart-newsletter-form {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+    border: 0 !important;
+  }
+  .aveart-newsletter-form input,
+  .aveart-newsletter-form button {
+    width: 100% !important;
+    min-height: 44px !important;
+    border-radius: 4px !important;
+  }
+  .aveart-newsletter-form button { justify-content: center; }
+
+  /* Make footer links and interactive targets easier to tap */
+  .aveart-reference-footer .aveart-footer-column > button {
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .aveart-reference-footer .aveart-footer-form input { min-height: 43px; }
+  .aveart-reference-footer .aveart-footer-form button { min-width: 42px; min-height: 43px; }
+
+  /* Consistent focus indication for keyboard and assistive navigation */
+  .aveart-reference-home button:focus-visible,
+  .aveart-reference-catalog button:focus-visible,
+  .aveart-reference-catalog input:focus-visible,
+  .aveart-reference-catalog select:focus-visible,
+  .aveart-reference-product-page button:focus-visible,
+  .aveart-reference-footer button:focus-visible,
+  .aveart-reference-footer input:focus-visible {
+    outline: 2px solid #78936a !important;
+    outline-offset: 3px !important;
+  }
+}
+@media (max-width: 380px) {
+  .aveart-reference-catalog { padding-left: 11px !important; padding-right: 11px !important; }
+  .aveart-reference-catalog > div:nth-child(3) { padding: 10px !important; }
+  .aveart-reference-product-card > div:last-child { padding: 7px !important; }
+  .aveart-reference-product-card button { font-size: 8px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aveart-reference-home *, .aveart-reference-catalog *,
+  .aveart-reference-product-page *, .aveart-reference-footer * {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
