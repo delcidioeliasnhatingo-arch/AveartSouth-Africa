@@ -2,11 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight, Truck, ShieldCheck, Heart } from 'lucide-react';
 import { Product } from '../types/index.ts';
 import { ProductCard } from '../components/ProductCard.tsx';
-import heroImage from '../assets/images/Editorial streetwear com duplas e sombras diagonais.png';
-import womenImage from '../assets/images/fashion_women_silk_midi_dress_1792263530827.jpg';
-import neutralEditorialImage from '../assets/images/Retrato urbano em tons neutros.png';
-import menImage from '../assets/images/fashion_men_wool_overshirt_1792263531608.jpg';
-import accessoriesImage from '../assets/images/fashion_acc_leather_tote_1792263547555.jpg';
+
+const heroImage = 'https://aysire.com/cdn/shop/articles/ChatGPT_Image_Dec_23_2025_02_33_44_PM.png?v=1767968056&width=1100';
+const womenImage = 'https://www.kassandrajade.com/cdn/shop/files/Generated_Image_April_11_2026_-_11_56PM_1.jpg?v=1776069022&width=1500';
+const neutralEditorialImage = 'https://images.previewer.co/the-best-overshirts-from-independent-menswear-brands.webp';
+const menImage = 'https://alexandrawoodbespoke.co.uk/wp-content/uploads/2024/11/FEEBE81A-F1BE-4B07-814F-CD4643ACBBAD.png';
+const accessoriesImage = 'https://emmefashionstore.com/cdn/shop/collections/banner-flat-lay-borse-senza-loghi.png?v=1760027348';
 
 const PUBLIC_PRODUCTS_URL = 'https://aveart-products-public.delcidioeliasnhatingo.workers.dev/api/products';
 
@@ -55,8 +56,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
   const [activeHeroSlide, setActiveHeroSlide] = useState(0);
 
   const heroSlides = [
-    { image: heroImage, alt: 'AVEART fashion editorial with modern streetwear' },
-    { image: neutralEditorialImage, alt: 'AVEART timeless neutral-toned fashion editorial' },
+    { image: heroImage, alt: 'AVEART neutral capsule wardrobe collection flat lay' },
+    { image: neutralEditorialImage, alt: 'AVEART menswear collection flat lay' },
   ];
 
   useEffect(() => {
@@ -118,7 +119,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
 
   return (
     <div className="aveart-reference-home">
-      {/* 1. HERO */}
       <section className="aveart-reference-hero">
         <img key={heroSlides[activeHeroSlide].image} src={heroSlides[activeHeroSlide].image} alt={heroSlides[activeHeroSlide].alt} className="aveart-reference-hero-image aveart-hero-slide-fade" loading="eager" fetchPriority="high" decoding="async" />
         <div className="aveart-hero-slide-indicators" aria-label={`Slide ${activeHeroSlide + 1} of ${heroSlides.length}`}>
@@ -135,30 +135,18 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
         </div>
       </section>
 
-      {/* 3. BEST SELLERS — live products remain connected to the existing API */}
       <section className="aveart-reference-section" id="best-sellers">
         <div className="aveart-section-heading">
-          <div>
-            <p className="aveart-eyebrow">The edit</p>
-            <h2>Best Sellers</h2>
-            
-          </div>
+          <div><p className="aveart-eyebrow">The edit</p><h2>Best Sellers</h2></div>
           <button className="aveart-text-link" onClick={() => onNavigate('catalog')}>Explore all pieces ↗</button>
         </div>
         <div className="aveart-filter-row" role="group" aria-label="Filter best sellers">
-          {([
-            ['all', 'All pieces'],
-            ['women', 'Women'],
-            ['men', 'Men'],
-            ['accessories', 'Accessories'],
-          ] as const).map(([value, label]) => (
+          {([['all', 'All pieces'], ['women', 'Women'], ['men', 'Men'], ['accessories', 'Accessories']] as const).map(([value, label]) => (
             <button key={value} className={activeTab === value ? 'aveart-filter active' : 'aveart-filter'} onClick={() => setActiveTab(value)}>{label}</button>
           ))}
         </div>
         {loading ? (
-          <div className="aveart-product-grid">
-            {[1, 2, 3, 4].map((item) => <div key={item} className="aveart-product-skeleton" />)}
-          </div>
+          <div className="aveart-product-grid">{[1, 2, 3, 4].map((item) => <div key={item} className="aveart-product-skeleton" />)}</div>
         ) : filteredProducts.length ? (
           <div className="aveart-product-grid">
             {filteredProducts.slice(0, 8).map((product) => (
@@ -173,10 +161,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
         )}
       </section>
 
-      {/* 4. EDITORIAL SPLIT */}
       <section className="aveart-reference-editorial">
         <div className="aveart-editorial-image-wrap">
-          <img src={womenImage} alt="AVEART women’s silk midi dress editorial" loading="lazy" decoding="async" />
+          <img src={womenImage} alt="AVEART women's collection in a neutral flat lay" loading="lazy" decoding="async" />
         </div>
         <div className="aveart-editorial-copy">
           <p className="aveart-eyebrow">Style, your way</p>
@@ -186,34 +173,29 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
         </div>
       </section>
 
-      {/* 5. SHOP BY CATEGORY */}
       <section className="aveart-reference-section aveart-category-section">
         <div className="aveart-section-heading centered">
-          <div>
-            <p className="aveart-eyebrow">Find your fit</p>
-            <h2>Shop by category</h2>
-          </div>
+          <div><p className="aveart-eyebrow">Find your fit</p><h2>Shop by category</h2></div>
         </div>
         <div className="aveart-category-grid">
           <button className="aveart-category-card" onClick={() => onNavigate('catalog_gender', 'women')}>
-            <img src={womenImage} alt="Women's fashion" loading="lazy" decoding="async" />
+            <img src={womenImage} alt="Women's fashion collection" loading="lazy" decoding="async" />
             <span className="aveart-category-overlay" />
             <span className="aveart-category-copy"><strong>Women</strong><span>↗</span></span>
           </button>
           <button className="aveart-category-card" onClick={() => onNavigate('catalog_gender', 'men')}>
-            <img src={menImage} alt="Men's fashion" loading="lazy" decoding="async" />
+            <img src={menImage} alt="Men's fashion collection" loading="lazy" decoding="async" />
             <span className="aveart-category-overlay" />
             <span className="aveart-category-copy"><strong>Men</strong><span>↗</span></span>
           </button>
           <button className="aveart-category-card" onClick={() => onNavigate('catalog_gender', 'accessories')}>
-            <img src={accessoriesImage} alt="Bags and accessories" loading="lazy" decoding="async" />
+            <img src={accessoriesImage} alt="Bags and accessories collection" loading="lazy" decoding="async" />
             <span className="aveart-category-overlay" />
             <span className="aveart-category-copy"><strong>Accessories</strong><span>↗</span></span>
           </button>
         </div>
       </section>
 
-      {/* 6. NEWSLETTER */}
       <section className="aveart-reference-newsletter">
         <div className="aveart-newsletter-inner">
           <p className="aveart-eyebrow">The AVEART letter</p>
@@ -228,25 +210,13 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
               <button type="submit">SIGN ME UP →</button>
             </form>
           )}
-          
         </div>
       </section>
 
-      {/* 7. SHOPPING ASSURANCE — placed directly above the footer */}
-      {/* 2. BENEFITS STRIP */}
       <section className="aveart-reference-benefits" aria-label="Shopping benefits">
-        <div className="aveart-benefit">
-          <Truck size={23} strokeWidth={1.6} />
-          <div><strong>Thoughtful delivery</strong><span>Clear shipping updates</span></div>
-        </div>
-        <div className="aveart-benefit">
-          <ShieldCheck size={23} strokeWidth={1.6} />
-          <div><strong>Secure checkout</strong><span>Your details stay protected</span></div>
-        </div>
-        <div className="aveart-benefit">
-          <Heart size={23} strokeWidth={1.6} />
-          <div><strong>Here to help</strong><span>Customer support when you need it</span></div>
-        </div>
+        <div className="aveart-benefit"><Truck size={23} strokeWidth={1.6} /><div><strong>Thoughtful delivery</strong><span>Clear shipping updates</span></div></div>
+        <div className="aveart-benefit"><ShieldCheck size={23} strokeWidth={1.6} /><div><strong>Secure checkout</strong><span>Your details stay protected</span></div></div>
+        <div className="aveart-benefit"><Heart size={23} strokeWidth={1.6} /><div><strong>Here to help</strong><span>Customer support when you need it</span></div></div>
       </section>
     </div>
   );
