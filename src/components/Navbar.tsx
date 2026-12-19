@@ -24,122 +24,160 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
   };
 
   const isStaff = user?.role === 'admin' || user?.role === 'store_manager';
+  const isShopActive = currentView.startsWith('catalog') || currentView === 'product';
+  const navItems = [
+    { label: 'Home', view: 'home', active: currentView === 'home' },
+    { label: 'Shop all', view: 'catalog', active: isShopActive },
+    { label: 'Women', view: 'catalog_gender', param: 'women', active: currentView === 'catalog_gender' },
+    { label: 'Men', view: 'catalog_gender', param: 'men', active: false },
+    { label: 'Our story', view: 'atelier', active: currentView === 'atelier' },
+  ];
+
+  const renderNavItems = (mobile = false) => (
+    <>
+      {navItems.map((item) => (
+        <button
+          key={item.label}
+          type="button"
+          onClick={() => onNavigate(item.view, item.param)}
+          aria-current={item.active ? 'page' : undefined}
+          className={`relative shrink-0 py-3 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer
+            ${item.active ? 'text-black' : 'text-[#666861] hover:text-black'}
+            ${mobile ? 'px-1' : 'px-0'}`}
+        >
+          {item.label}
+          {item.active && <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-black" />}
+        </button>
+      ))}
+    </>
+  );
 
   return (
     <>
-      <div className="bg-[#78936a] text-white text-xs py-2 px-4 text-center tracking-wide font-medium flex items-center justify-center gap-2 shadow-xs">
-        <span>Complimentary shipping on all orders · Discover the new season</span>
-        <span className="hidden sm:inline bg-[#e8ece4] text-[#65775d] px-2 py-0.5 rounded-full text-[10px] font-bold uppercase">
-          STYLE EDITION
-        </span>
+      <div className="w-full bg-black px-3 py-2 text-center text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
+        <span>Complimentary shipping on all orders</span>
+        <span className="mx-2 text-white/50">·</span>
+        <span className="text-white/75">Discover the new season</span>
       </div>
 
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 transition-all shadow-xs w-full">
-        <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 min-h-[68px] sm:min-h-[76px] py-2 flex items-center justify-between gap-3 sm:gap-5">
+      <header className="sticky top-0 z-40 w-full border-b border-[#e9e9e6] bg-white/95 shadow-[0_2px_12px_rgba(0,0,0,0.035)] backdrop-blur-md">
+        <div className="mx-auto flex min-h-[66px] w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:min-h-[76px] sm:px-7 lg:px-10">
           <button
+            type="button"
             onClick={() => onNavigate('home')}
             aria-label="AVEART home"
-            className="flex items-center gap-2 text-slate-900 hover:text-emerald-700 transition-colors whitespace-nowrap shrink-0 text-left cursor-pointer group"
+            className="group flex shrink-0 items-center gap-2 text-left text-black transition-opacity hover:opacity-70"
           >
-            <Logo size="clamp(42px, 4.2vw, 62px)" className="h-auto max-h-[30px] sm:max-h-[38px] object-contain" />
-            <span className="text-[17px] sm:text-[23px] font-bold tracking-[0.10em] sm:tracking-[0.14em]">AVEART</span>
+            <Logo size="clamp(36px, 3vw, 48px)" className="h-auto max-h-[30px] sm:max-h-[34px] object-contain" />
+            <span className="text-[17px] font-bold tracking-[0.12em] sm:text-[20px] sm:tracking-[0.15em]">AVEART</span>
           </button>
 
-          <nav className="hidden md:flex items-center gap-8 text-[11px] font-semibold tracking-wide text-[#555b53]">
-            <button onClick={() => onNavigate('home')} className={`hover:text-[#78936a] transition-colors cursor-pointer ${currentView === 'home' ? 'text-[#78936a]' : ''}`}>Home</button>
-            <button onClick={() => onNavigate('catalog')} className={`hover:text-[#78936a] transition-colors cursor-pointer ${currentView.startsWith('catalog') ? 'text-[#78936a]' : ''}`}>Shop</button>
-            <button onClick={() => onNavigate('atelier')} className={`hover:text-[#78936a] transition-colors cursor-pointer ${currentView === 'atelier' ? 'text-[#78936a]' : ''}`}>Our Story</button>
-            <button onClick={() => document.getElementById('aveart-footer')?.scrollIntoView({ behavior: 'smooth' })} className="hover:text-[#78936a] transition-colors cursor-pointer">Contact</button>
+          <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex xl:gap-9">
+            {renderNavItems()}
           </nav>
 
-          <div className="flex items-center gap-4 shrink-0">
+          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
             <button
+              type="button"
               onClick={() => setIsSearchOpen(true)}
               aria-label="Search catalog"
-              className="p-2 text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-full transition-colors cursor-pointer"
+              title="Search"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-[#343434] transition-colors hover:bg-[#f4f4f1] hover:text-black"
             >
-              <Search className="w-5 h-5" />
+              <Search className="h-[19px] w-[19px]" strokeWidth={1.7} />
             </button>
 
             {isStaff && (
               <button
+                type="button"
                 onClick={() => onNavigate('admin')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg border transition-colors cursor-pointer ${
-                  currentView === 'admin'
-                    ? 'bg-[#65775D] text-white border-rose-600 shadow-xs'
-                    : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
-                }`}
+                aria-label="Admin Hub"
+                title="Admin Hub"
+                className={`flex h-10 items-center gap-1.5 rounded-full border px-3 text-[10px] font-bold uppercase tracking-wide transition-colors
+                  ${currentView === 'admin' ? 'border-black bg-black text-white' : 'border-[#e4e4e0] text-[#454545] hover:border-black hover:text-black'}`}
               >
-                <Shield className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Admin Hub</span>
+                <Shield className="h-4 w-4" />
+                <span className="hidden xl:inline">Admin</span>
               </button>
             )}
 
             <button
+              type="button"
               onClick={() => onNavigate('account')}
-              aria-label="Customer Account"
-              className={`flex items-center gap-1.5 p-2 rounded-full transition-colors cursor-pointer ${
-                currentView === 'account' ? 'text-emerald-700 bg-emerald-50 ring-1 ring-emerald-200' : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-50'
-              }`}
+              aria-label="Customer account"
+              title="Account"
+              className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors
+                ${currentView === 'account' ? 'bg-[#f1f1ee] text-black' : 'text-[#343434] hover:bg-[#f4f4f1] hover:text-black'}`}
             >
-              <UserIcon className="w-5 h-5" />
-              {user && (
-                <span className="hidden lg:inline text-xs font-bold text-slate-800 truncate max-w-[100px]">
-                  {user.name.split(' ')[0]}
-                </span>
-              )}
+              <UserIcon className="h-[19px] w-[19px]" strokeWidth={1.7} />
             </button>
 
             <button
+              type="button"
               onClick={openDrawer}
-              aria-label="View Shopping Bag"
-              className="relative p-2 text-slate-700 hover:text-emerald-700 hover:bg-emerald-50 rounded-full transition-colors cursor-pointer"
+              aria-label={`Shopping bag, ${totalItemCount} items`}
+              title="Shopping bag"
+              className="relative flex h-10 items-center justify-center gap-2 rounded-full px-2.5 text-[#343434] transition-colors hover:bg-[#f4f4f1] hover:text-black sm:px-3"
             >
-              <ShoppingCart className="w-5 h-5" />
+              <ShoppingCart className="h-[19px] w-[19px]" strokeWidth={1.7} />
+              <span className="hidden text-[10px] font-semibold uppercase tracking-[0.1em] xl:inline">Bag</span>
               {totalItemCount > 0 && (
-                <span className="absolute top-1 right-0 min-w-[20px] h-[20px] px-1 text-[11px] font-extrabold bg-emerald-600 text-white rounded-full flex items-center justify-center shadow-xs animate-bounce">
+                <span className="absolute right-0 top-0 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-black px-1 text-[9px] font-bold text-white">
                   {totalItemCount}
                 </span>
               )}
             </button>
           </div>
         </div>
+
+        <nav aria-label="Mobile navigation" className="border-t border-[#f0f0ed] lg:hidden">
+          <div className="mx-auto flex w-full max-w-[1440px] items-center justify-center gap-5 overflow-x-auto px-4 scrollbar-none sm:gap-8">
+            {renderNavItems(true)}
+          </div>
+        </nav>
       </header>
 
       {isSearchOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-start justify-center pt-24 px-4 animate-in fade-in duration-150">
-          <div className="bg-white w-full max-w-2xl p-6 rounded-xl shadow-2xl border border-slate-200">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
-                <span>Search Fashion Collection</span>
-              </span>
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center bg-black/45 px-4 pt-20 backdrop-blur-sm sm:pt-28"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="aveart-search-title"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setIsSearchOpen(false);
+          }}
+        >
+          <div className="w-full max-w-[620px] rounded-sm border border-[#e8e8e4] bg-white p-5 shadow-2xl sm:p-7">
+            <div className="flex items-center justify-between border-b border-[#ededeb] pb-4">
+              <div>
+                <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.18em] text-[#777]">AVEART / Find your style</p>
+                <h2 id="aveart-search-title" className="text-lg font-semibold tracking-tight text-black">Search the collection</h2>
+              </div>
               <button
+                type="button"
                 onClick={() => setIsSearchOpen(false)}
                 aria-label="Close search"
-                className="text-slate-400 hover:text-slate-700 hover:bg-slate-100 p-1.5 rounded-full cursor-pointer transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-[#666] transition-colors hover:bg-[#f3f3f0] hover:text-black"
               >
-                <X className="w-5 h-5" />
+                <X className="h-5 w-5" />
               </button>
             </div>
-            <form onSubmit={handleSearchSubmit} className="mt-4 flex gap-3">
+            <form onSubmit={handleSearchSubmit} className="mt-5 flex gap-2">
               <input
                 type="text"
                 autoFocus
-                placeholder="Search blazers, dresses, denim, linen, shirts, hoodies..."
+                placeholder="Search clothing, shoes and accessories..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#87977D] focus:bg-white text-slate-900 placeholder-slate-400 font-medium"
+                className="min-w-0 flex-1 border border-[#deded9] bg-[#fafaf8] px-4 py-3 text-sm text-black placeholder:text-[#999] focus:border-black focus:outline-none"
               />
-              <button
-                type="submit"
-                className="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 text-sm font-bold rounded-xl shadow-md transition-colors whitespace-nowrap cursor-pointer"
-              >
+              <button type="submit" className="bg-black px-5 py-3 text-[10px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#333]">
                 Search
               </button>
             </form>
-            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-              <span className="font-semibold text-slate-700">Trending searches:</span>
-              {['Linen Blazer', 'Silk Dress', 'Selvedge Denim', 'Cotton Shirt', 'Merino Knit'].map((term) => (
+            <div className="mt-5 flex flex-wrap items-center gap-2 text-[11px] text-[#666]">
+              <span className="mr-1 font-semibold text-black">Popular:</span>
+              {['Linen Blazer', 'Dresses', 'Denim', 'Cotton Shirt', 'Knitwear'].map((term) => (
                 <button
                   key={term}
                   type="button"
@@ -148,7 +186,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
                     onNavigate('catalog', term);
                     setIsSearchOpen(false);
                   }}
-                  className="px-2.5 py-1 bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 rounded-lg text-slate-700 font-medium transition-colors cursor-pointer"
+                  className="border border-[#e7e7e3] px-3 py-1.5 text-[#555] transition-colors hover:border-black hover:text-black"
                 >
                   {term}
                 </button>
