@@ -1335,7 +1335,23 @@ footer.aveart-reference-footer {
     height: 21px !important;
     flex: 0 0 auto !important;
   }
+  .aveart-reference-home .aveart-benefit {
+    flex-direction: column !important;
+    gap: 7px !important;
+    text-align: center !important;
+  }
   .aveart-reference-home .aveart-benefit > div {
+    display: block !important;
+    color: #242824 !important;
+  }
+  .aveart-reference-home .aveart-benefit strong {
     display: none !important;
+  }
+  .aveart-reference-home .aveart-benefit span {
+    display: block !important;
+    color: #596052 !important;
+    font-size: 9px !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
   }
 }
