@@ -50,9 +50,10 @@ export default function App() {
     <AuthProvider>
       <CartProvider>
         <div className="min-h-screen w-full flex flex-col bg-[#F8FAFC] text-[#0F172A] overflow-x-hidden">
-          <Navbar currentView={currentView} onNavigate={handleNavigate} />
+          <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-white focus:px-4 focus:py-3 focus:text-black focus:shadow-lg">Skip to content</a>
+          <Navbar currentView={currentView} currentParam={viewParam} onNavigate={handleNavigate} />
 
-          <main className="flex-1 w-full">
+          <main id="main-content" tabIndex={-1} className="flex-1 w-full outline-none">
             <React.Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center text-sm text-slate-500">Loading collection…</div>}>
             {currentView === 'payment-return' && (
               <PaymentReturnView onNavigateHome={() => setCurrentView('home')} />
