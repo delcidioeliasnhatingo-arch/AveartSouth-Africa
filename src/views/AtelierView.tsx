@@ -1,6 +1,6 @@
 import React from 'react';
 import portraitImage from '../assets/images/Retrato urbano em tons neutros.png';
-import { Award, Compass, ShieldCheck, MapPin, ArrowRight, Scissors, Feather, Heart } from 'lucide-react';
+import { ArrowRight, Feather, Heart, Scissors } from 'lucide-react';
 
 interface AtelierViewProps {
   onNavigateCatalog: () => void;
@@ -9,52 +9,46 @@ interface AtelierViewProps {
 export const AtelierView: React.FC<AtelierViewProps> = ({ onNavigateCatalog }) => {
   return (
     <div className="max-w-6xl mx-auto px-6 py-12 space-y-16">
-      
-      {/* Editorial Header */}
       <div className="max-w-3xl space-y-4">
-        <span className="text-xs uppercase tracking-wider text-[#65775D] font-extrabold flex items-center gap-1.5">
-          <span>Our Story & Craft</span>
+        <span className="text-xs uppercase tracking-wider text-[#65775D] font-extrabold">
+          Our Story & Style
         </span>
         <h1 className="text-4xl sm:text-5xl text-slate-900 font-black leading-tight [text-wrap:balance]">
-          Thoughtfully tailored fashion made for real life.
+          Thoughtful fashion made for real life.
         </h1>
         <p className="text-base text-slate-600 leading-relaxed font-medium">
-          AVEART is a contemporary South African fashion studio headquartered in Cape Town. We create enduring wardrobe staples for women and men, prioritizing breathable natural fibers, honest pricing, and timeless comfort.
+          AVEART is an online fashion store bringing together contemporary styles for women and men. We believe getting dressed should feel effortless, personal and accessible. Our collections are selected to make everyday styling easier, with versatile pieces for different moments and ways of life.
         </p>
       </div>
 
-      {/* Showcase Image */}
       <div className="relative aspect-[16/9] rounded-3xl overflow-hidden shadow-xl border border-slate-200">
         <img
           src={portraitImage}
-          alt="AVEART Cape Town fashion studio design workbench"
+          alt="A selection of contemporary AVEART fashion"
           className="w-full h-full object-cover"
         />
-        <div className="absolute bottom-5 left-5 right-5 bg-white/95 backdrop-blur-md p-4 rounded-2xl border border-slate-200 flex items-center justify-between shadow-lg">
+        <div className="absolute bottom-5 left-5 right-5 bg-white/95 backdrop-blur-md p-4 rounded-2xl border border-slate-200 flex items-center justify-between shadow-lg gap-4">
           <div>
-            <span className="text-xs uppercase font-extrabold text-[#65775D] tracking-wider">Cape Town Design Studio</span>
-            <p className="text-sm font-bold text-slate-900">Tailoring & Pattern Cutting Workshop · Kloof Street</p>
+            <span className="text-xs uppercase font-extrabold text-[#65775D] tracking-wider">The AVEART edit</span>
+            <p className="text-sm font-bold text-slate-900">Explore styles selected for everyday life</p>
           </div>
           <button
             onClick={onNavigateCatalog}
-            className="bg-[#87977D] hover:bg-[#65775D] text-white text-xs font-bold px-4 py-2 rounded-xl transition-colors shadow-sm cursor-pointer"
+            className="bg-[#87977D] hover:bg-[#65775D] text-white text-xs font-bold px-4 py-2 rounded-xl transition-colors shadow-sm cursor-pointer whitespace-nowrap"
           >
             Shop Collection →
           </button>
         </div>
       </div>
 
-      {/* 3 Foundational Pillars */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
         <div className="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm space-y-3">
           <div className="w-10 h-10 rounded-xl bg-rose-50 text-[#65775D] flex items-center justify-center">
             <Feather className="w-5 h-5" />
           </div>
-          <h3 className="text-lg font-bold text-slate-900">
-            01. Pure Natural Fibers
-          </h3>
+          <h3 className="text-lg font-bold text-slate-900">01. Everyday Style</h3>
           <p className="text-xs text-slate-600 leading-relaxed font-medium">
-            We prioritize breathable European flax linen, GOTS-certified organic cotton, and responsibly sourced mulberry silks that wear softer with every wash.
+            Versatile pieces and easy-to-wear looks designed to fit naturally into your day, from relaxed moments to occasions that call for something different.
           </p>
         </div>
 
@@ -62,11 +56,9 @@ export const AtelierView: React.FC<AtelierViewProps> = ({ onNavigateCatalog }) =
           <div className="w-10 h-10 rounded-xl bg-rose-50 text-[#65775D] flex items-center justify-center">
             <Scissors className="w-5 h-5" />
           </div>
-          <h3 className="text-lg font-bold text-slate-900">
-            02. Thoughtful Tailoring
-          </h3>
+          <h3 className="text-lg font-bold text-slate-900">02. Considered Selection</h3>
           <p className="text-xs text-slate-600 leading-relaxed font-medium">
-            Each silhouette is pattern-cut to flatter South African everyday lifestyles—designed with relaxed drape, reinforced french seams, and practical pockets.
+            We bring together styles, colours and details that make it easier to build combinations that feel right for you.
           </p>
         </div>
 
@@ -74,27 +66,24 @@ export const AtelierView: React.FC<AtelierViewProps> = ({ onNavigateCatalog }) =
           <div className="w-10 h-10 rounded-xl bg-rose-50 text-[#65775D] flex items-center justify-center">
             <Heart className="w-5 h-5" />
           </div>
-          <h3 className="text-lg font-bold text-slate-900">
-            03. Accessible Retail
-          </h3>
+          <h3 className="text-lg font-bold text-slate-900">03. Accessible Fashion</h3>
           <p className="text-xs text-slate-600 leading-relaxed font-medium">
-            By designing and fulfilling directly without distributor markups, we deliver luxury-grade fashion at honest South African prices.
+            We want finding your next favourite piece to feel straightforward, with accessible styles and a convenient online shopping experience.
           </p>
         </div>
       </div>
 
-      {/* Studio Visitation */}
       <div className="bg-gradient-to-br from-rose-50 via-white to-amber-50 border border-rose-100 p-8 md:p-12 rounded-3xl flex flex-col md:flex-row md:items-center justify-between gap-8 shadow-sm">
         <div className="space-y-3 max-w-xl">
           <div className="flex items-center gap-1.5 text-xs text-[#65775D] font-extrabold uppercase tracking-wider">
-            <MapPin className="w-4 h-4" />
-            <span>Cape Town Flagship</span>
+            <Heart className="w-4 h-4" />
+            <span>Shop AVEART online</span>
           </div>
           <h2 className="text-2xl md:text-3xl font-black text-slate-900">
-            Visit Our Kloof Street Fitting Studio
+            Your style, your way.
           </h2>
           <p className="text-xs text-slate-600 leading-relaxed font-medium">
-            Try on our current seasonal collection, get personal sizing advice, or pick up your online order in person at 14 Kloof Street, Tamboerskloof, Cape Town.
+            Explore the collection from wherever you are. Browse the latest pieces and find styles that work for you, all through our online store.
           </p>
         </div>
 
@@ -102,10 +91,9 @@ export const AtelierView: React.FC<AtelierViewProps> = ({ onNavigateCatalog }) =
           onClick={onNavigateCatalog}
           className="bg-[#87977D] hover:bg-[#65775D] text-white px-8 py-3.5 text-xs uppercase tracking-wider font-bold rounded-xl transition-all shadow-md hover:shadow-lg whitespace-nowrap self-start md:self-auto cursor-pointer"
         >
-          Explore Collection →
+          Explore Collection <ArrowRight className="inline w-4 h-4 ml-1" />
         </button>
       </div>
-
     </div>
   );
 };
