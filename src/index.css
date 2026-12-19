@@ -1126,3 +1126,117 @@ footer.aveart-reference-footer {
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* AVEART compact footer — balanced information layout without excess height */
+#aveart-footer.aveart-reference-footer {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: #000 !important;
+  color: #fff !important;
+  border: 0 !important;
+}
+#aveart-footer .aveart-footer-main {
+  width: min(92%, 1240px) !important;
+  margin: 0 auto !important;
+  padding: 30px 0 23px !important;
+  display: grid !important;
+  grid-template-columns: 1.45fr .8fr 1fr .85fr !important;
+  align-items: start !important;
+  gap: clamp(20px, 3.5vw, 48px) !important;
+}
+#aveart-footer .aveart-footer-brand { min-width: 0; }
+#aveart-footer .aveart-footer-wordmark {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-height: 0 !important;
+  color: #fff !important;
+  font-size: 19px !important;
+  letter-spacing: .14em !important;
+}
+#aveart-footer .aveart-footer-logo { width: 22px !important; height: 22px !important; }
+#aveart-footer .aveart-footer-brand > p {
+  max-width: 260px !important;
+  margin: 10px 0 0 !important;
+  color: #c7c7c7 !important;
+  font-size: 11px !important;
+  line-height: 1.65 !important;
+}
+#aveart-footer .aveart-footer-column {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  min-width: 0;
+}
+#aveart-footer .aveart-footer-column h3 {
+  margin: 2px 0 5px !important;
+  color: #fff !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+}
+#aveart-footer .aveart-footer-column > button {
+  min-height: 0 !important;
+  padding: 0 !important;
+  color: #c7c7c7 !important;
+  background: transparent !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+  text-align: left !important;
+}
+#aveart-footer .aveart-footer-column > button:hover,
+#aveart-footer .aveart-footer-socials > button:hover { color: #fff !important; }
+#aveart-footer .aveart-footer-socials {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 13px !important;
+  margin-top: 13px !important;
+}
+#aveart-footer .aveart-footer-socials > button {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  color: #dedede !important;
+  background: transparent !important;
+  font-size: 10px !important;
+}
+#aveart-footer .aveart-footer-bottom {
+  width: 92% !important;
+  max-width: 1240px !important;
+  margin: 0 auto !important;
+  padding: 12px 0 14px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  border-top: 1px solid #333 !important;
+  color: #aaa !important;
+  font-size: 9px !important;
+}
+#aveart-footer .aveart-footer-bottom > span { color: #aaa !important; }
+@media (max-width: 760px) {
+  #aveart-footer .aveart-footer-main {
+    width: 92% !important;
+    padding: 25px 0 19px !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px 24px !important;
+  }
+  #aveart-footer .aveart-footer-brand { grid-column: 1 / -1; }
+  #aveart-footer .aveart-footer-brand > p { max-width: 340px !important; }
+  #aveart-footer .aveart-footer-socials { margin-top: 10px !important; }
+  #aveart-footer .aveart-footer-bottom {
+    width: 92% !important;
+    padding: 11px 0 13px !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    font-size: 9px !important;
+  }
+}
+@media (max-width: 360px) {
+  #aveart-footer .aveart-footer-main { gap: 19px 15px !important; }
+  #aveart-footer .aveart-footer-column > button { font-size: 10px !important; }
+}
