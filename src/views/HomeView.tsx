@@ -108,6 +108,20 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
     return true;
   });
 
+  // Homepage merchandising uses real catalogue data only.
+  const newArrivals = [...products]
+    .filter((product) => hasProductImage(product))
+    .sort((a, b) => {
+      const aDate = Date.parse(a.created_at || '') || 0;
+      const bDate = Date.parse(b.created_at || '') || 0;
+      return bDate - aDate;
+    })
+    .slice(0, 4);
+
+  const specialOffers = products
+    .filter((product) => hasProductImage(product) && Number(product.original_price || 0) > Number(product.base_price || 0))
+    .slice(0, 4);
+
   return (
     <div className="aveart-reference-home">
       <section className="aveart-reference-hero">
@@ -124,6 +138,22 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
             Shop the collection <ArrowRight size={16} />
           </button>
         </div>
+      </section>
+
+      <section className="aveart-reference-section" aria-labelledby="aveart-new-arrivals">
+        <div className="aveart-section-heading">
+          <div><p className="aveart-eyebrow">Just added</p><h2 id="aveart-new-arrivals">New Arrivals</h2></div>
+          <button className="aveart-text-link" onClick={() => onNavigate('catalog')}>Shop new pieces ↗</button>
+        </div>
+        {loading ? (
+          <div className="aveart-product-grid">{[1, 2, 3, 4].map((item) => <div key={item} className="aveart-product-skeleton" />)}</div>
+        ) : newArrivals.length ? (
+          <div className="aveart-product-grid">
+            {newArrivals.map((product) => <ProductCard key={product.id} product={product} onSelect={(slug) => onNavigate('product', slug)} onBuyNow={onBuyNow} />)}
+          </div>
+        ) : (
+          <p className="aveart-empty-products">New pieces are coming soon.</p>
+        )}
       </section>
 
       <section className="aveart-reference-section" id="the-collection">
@@ -151,6 +181,18 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
           </div>
         )}
       </section>
+
+      {specialOffers.length > 0 && (
+        <section className="aveart-reference-section" aria-labelledby="aveart-special-offers">
+          <div className="aveart-section-heading">
+            <div><p className="aveart-eyebrow">Selected savings</p><h2 id="aveart-special-offers">Special Offers</h2></div>
+            <button className="aveart-text-link" onClick={() => onNavigate('catalog', 'sale')}>View all offers ↗</button>
+          </div>
+          <div className="aveart-product-grid">
+            {specialOffers.map((product) => <ProductCard key={product.id} product={product} onSelect={(slug) => onNavigate('product', slug)} onBuyNow={onBuyNow} />)}
+          </div>
+        </section>
+      )}
 
       <section className="aveart-reference-editorial">
         <div className="aveart-editorial-image-wrap">
