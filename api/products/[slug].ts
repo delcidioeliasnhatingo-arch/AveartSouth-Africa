@@ -105,7 +105,7 @@ export default async function handler(req: any, res: any) {
     const supabaseKey = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || "";
     if (!supabaseUrl || !supabaseKey) throw new Error("Supabase public configuration is missing.");
 
-    const columns = "id,name,slug,description,category,price,stock,sku,status,image_url,images,sizes,colors,variants,color_variants,created_at";
+    const columns = "id,name,slug,description,description_sections,category,price,stock,sku,status,image_url,images,sizes,colors,variants,color_variants,created_at";
     const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(slug);
     const query = new URLSearchParams({
       select: columns,
