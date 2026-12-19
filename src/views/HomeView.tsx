@@ -51,8 +51,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
     catch { return true; }
   });
   const [activeTab, setActiveTab] = useState<'all' | 'women' | 'men' | 'accessories'>('all');
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
   const [activeHeroSlide, setActiveHeroSlide] = useState(0);
 
   const heroSlides = [
@@ -110,13 +108,6 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
     return true;
   });
 
-  const handleNewsletterSubmit = (event: React.FormEvent) => {
-    event.preventDefault();
-    if (!newsletterEmail.trim()) return;
-    setNewsletterSubscribed(true);
-    setNewsletterEmail('');
-  };
-
   return (
     <div className="aveart-reference-home">
       <section className="aveart-reference-hero">
@@ -135,12 +126,12 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
         </div>
       </section>
 
-      <section className="aveart-reference-section" id="best-sellers">
+      <section className="aveart-reference-section" id="the-collection">
         <div className="aveart-section-heading">
-          <div><p className="aveart-eyebrow">The edit</p><h2>Best Sellers</h2></div>
+          <div><p className="aveart-eyebrow">The edit</p><h2>The Collection</h2></div>
           <button className="aveart-text-link" onClick={() => onNavigate('catalog')}>Explore all pieces ↗</button>
         </div>
-        <div className="aveart-filter-row" role="group" aria-label="Filter best sellers">
+        <div className="aveart-filter-row" role="group" aria-label="Filter the collection">
           {([['all', 'All pieces'], ['women', 'Women'], ['men', 'Men'], ['accessories', 'Accessories']] as const).map(([value, label]) => (
             <button key={value} className={activeTab === value ? 'aveart-filter active' : 'aveart-filter'} onClick={() => setActiveTab(value)}>{label}</button>
           ))}
@@ -198,18 +189,12 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
 
       <section className="aveart-reference-newsletter">
         <div className="aveart-newsletter-inner">
-          <p className="aveart-eyebrow">The AVEART letter</p>
-          <h2>A little more style in your inbox.</h2>
-          <p>Be first to discover new arrivals, styling notes and special edits.</p>
-          {newsletterSubscribed ? (
-            <p className="aveart-newsletter-success" role="status">Thank you for joining the AVEART list.</p>
-          ) : (
-            <form className="aveart-newsletter-form" onSubmit={handleNewsletterSubmit}>
-              <label className="sr-only" htmlFor="aveart-newsletter-email">Email address</label>
-              <input id="aveart-newsletter-email" type="email" required value={newsletterEmail} onChange={(event) => setNewsletterEmail(event.target.value)} placeholder="Your email address" />
-              <button type="submit">SIGN ME UP →</button>
-            </form>
-          )}
+          <p className="aveart-eyebrow">The AVEART edit</p>
+          <h2>Style, your way.</h2>
+          <p>Browse contemporary pieces for everyday moments and find the styles that feel right for you.</p>
+          <button type="button" className="aveart-primary-button" onClick={() => onNavigate('catalog')}>
+            Shop the collection <ArrowRight size={16} />
+          </button>
         </div>
       </section>
 
