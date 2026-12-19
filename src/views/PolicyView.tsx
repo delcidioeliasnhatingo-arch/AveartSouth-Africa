@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Truck, RotateCcw, FileText, Shield, ArrowRight, CheckCircle2, Cookie } from 'lucide-react';
 
 interface PolicyViewProps {
@@ -8,6 +8,10 @@ interface PolicyViewProps {
 
 export const PolicyView: React.FC<PolicyViewProps> = ({ initialTab = 'shipping', onNavigateCatalog }) => {
   const [activeTab, setActiveTab] = useState<string>(initialTab);
+
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab]);
 
   return (
     <div className="max-w-5xl mx-auto px-6 py-12 space-y-10">
@@ -21,7 +25,7 @@ export const PolicyView: React.FC<PolicyViewProps> = ({ initialTab = 'shipping',
           Shopping, Delivery & Returns in South Africa
         </h1>
         <p className="text-sm text-slate-500 max-w-xl mx-auto font-medium">
-          Transparent South African fashion delivery times, hassle-free returns, secure payments, and privacy.
+          Information about delivery, returns, checkout and privacy. Order-specific details are confirmed during the shopping process.
         </p>
       </div>
 
@@ -36,7 +40,7 @@ export const PolicyView: React.FC<PolicyViewProps> = ({ initialTab = 'shipping',
           }`}
         >
           <Truck className="w-4 h-4" />
-          <span>Express SA Delivery</span>
+          <span>Free SA Delivery</span>
         </button>
 
         <button
@@ -48,7 +52,7 @@ export const PolicyView: React.FC<PolicyViewProps> = ({ initialTab = 'shipping',
           }`}
         >
           <RotateCcw className="w-4 h-4" />
-          <span>14-Day Free Returns</span>
+          <span>Returns &amp; Exchanges</span>
         </button>
 
         <button
@@ -93,27 +97,27 @@ export const PolicyView: React.FC<PolicyViewProps> = ({ initialTab = 'shipping',
         {activeTab === 'shipping' && (
           <div className="space-y-6">
             <h2 className="text-2xl font-black text-slate-900">
-              South African Express Delivery
+              Free Delivery in South Africa
             </h2>
             <p className="font-medium text-slate-600">
-              Orders are prepared and handed to a delivery provider according to the destination, stock availability and service offered at checkout. The available delivery method, estimated timeframe and any applicable fee must be shown before the order is placed. An estimate is not a guaranteed delivery date unless expressly confirmed in writing.
+              AVEART currently offers complimentary delivery on orders placed through this store for delivery within South Africa. No delivery fee is added to the order at checkout. Delivery timing may vary according to destination and fulfilment availability.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
               <div className="p-5 bg-rose-50/50 border border-rose-100 rounded-2xl space-y-2">
                 <strong className="text-xs uppercase tracking-wider text-[#65775D] block font-bold">
-                  Available delivery method and fee shown at checkout
+                  Complimentary standard delivery
                 </strong>
                 <p className="text-slate-600 font-medium">
-                  Delivery estimates depend on destination, fulfilment availability, courier capacity and public holidays. The estimate displayed at checkout or in the order confirmation takes precedence.
+                  Delivery is offered without an additional delivery charge on South African orders. The time needed to fulfil and deliver an order may vary by destination.
                 </p>
               </div>
 
               <div className="p-5 bg-rose-50/50 border border-rose-100 rounded-2xl space-y-2">
                 <strong className="text-xs uppercase tracking-wider text-[#65775D] block font-bold">
-                  Express or priority delivery, where available
+                  Delivery updates
                 </strong>
                 <p className="text-slate-600 font-medium">
-                  Express options may be offered for selected destinations and order times. Availability and price are confirmed at checkout; same-day service is not guaranteed unless specifically shown for your order.
+                  Where tracking or delivery updates are available for an order, the relevant details will be shared with the customer. AVEART does not promise express or same-day delivery unless that service is specifically offered for the order.
                 </p>
               </div>
             </div>
@@ -129,7 +133,7 @@ export const PolicyView: React.FC<PolicyViewProps> = ({ initialTab = 'shipping',
               Returns, Exchanges & Consumer Rights
             </h2>
             <p className="font-medium text-slate-600">
-              If an item is unsuitable, contact AVEART through the official contact method on this website before sending it back. Return eligibility, time limits, condition requirements and any return-shipping cost will be assessed under the policy shown for your order and applicable consumer law. Nothing in this policy limits non-excludable statutory rights.
+              Please arrange any return with AVEART before sending an item back. Return eligibility, time limits, condition requirements and any return-shipping cost will be assessed under the policy shown for your order and applicable consumer law. Nothing in this policy limits non-excludable statutory rights.
             </p>
             <div className="space-y-3 pt-2">
               <div className="flex items-start gap-3">
@@ -209,7 +213,7 @@ export const PolicyView: React.FC<PolicyViewProps> = ({ initialTab = 'shipping',
               <section className="space-y-2"><h3 className="font-bold text-slate-900">4. Sharing, retention and security</h3><p>We do not sell personal information. We may disclose relevant information to service providers, payment or delivery partners, professional advisers, regulators or authorities where necessary and lawful. We retain information only for as long as reasonably needed for the purpose, customer support, security, dispute resolution and applicable record-keeping duties. Access controls and technical safeguards are used, but no internet transmission or storage system can be guaranteed completely secure.</p></section>
               <section className="space-y-2"><h3 className="font-bold text-slate-900">5. Your rights and requests</h3><p>Depending on the law applicable to you, you may be able to request access to, correction or deletion of personal information, object to or restrict certain processing, or withdraw consent. Some records may need to be retained for legal, tax, payment or dispute reasons. We may need to verify your identity before acting on a request.</p></section>
               <section className="space-y-2"><h3 className="font-bold text-slate-900">6. Children and changes</h3><p>The store is intended for people able to make purchases under the laws applicable to them; a parent or guardian should contact us if they believe a child has provided personal information without appropriate authority. We may update this notice when our store, providers or legal obligations change.</p></section>
-              <section className="space-y-2"><h3 className="font-bold text-slate-900">7. Contact and governing requirements</h3><p>For privacy requests, use the official contact method shown on the AVEART website. AVEART will assess requests under applicable law, including South Africa’s Protection of Personal Information Act (POPIA) where it applies. This notice is general information, not legal advice; the store operator should verify its contact details, provider list, retention periods and applicable legal obligations before relying on it as a final compliance document.</p></section>
+              <section className="space-y-2"><h3 className="font-bold text-slate-900">7. Contact and governing requirements</h3><p>A clear customer-care contact channel must be provided by the store operator for privacy requests before this notice is treated as a final privacy contact procedure. AVEART will assess requests under applicable law, including South Africa’s Protection of Personal Information Act (POPIA) where it applies. This notice is general information, not legal advice; the store operator should verify its contact details, provider list, retention periods and applicable legal obligations before relying on it as a final compliance document.</p></section>
             </div>
           </div>
         )}
