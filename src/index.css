@@ -1307,3 +1307,35 @@ footer.aveart-reference-footer {
   .aveart-reference-product-card h4 { font-size: 10px !important; }
   .aveart-reference-product-card > div:last-child > div:nth-child(3) button { font-size: 7px !important; }
 }
+
+
+/* Homepage shopping reassurance: icon-only single row on mobile */
+@media (max-width: 640px) {
+  .aveart-reference-home .aveart-reference-benefits {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: center !important;
+    justify-items: center !important;
+    gap: 0 !important;
+    width: calc(100% - 36px) !important;
+    padding: 15px 0 !important;
+  }
+  .aveart-reference-home .aveart-benefit {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    gap: 0 !important;
+    padding: 5px 0 !important;
+  }
+  .aveart-reference-home .aveart-benefit > svg {
+    display: block !important;
+    width: 21px !important;
+    height: 21px !important;
+    flex: 0 0 auto !important;
+  }
+  .aveart-reference-home .aveart-benefit > div {
+    display: none !important;
+  }
+}
