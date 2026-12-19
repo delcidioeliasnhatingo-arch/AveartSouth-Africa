@@ -148,9 +148,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, onB
   return (
     <article
       onClick={() => onSelect(product.slug)}
-      className="aveart-reference-product-card group flex flex-col bg-white border border-slate-200 rounded-lg sm:rounded-xl overflow-hidden cursor-pointer shadow-sm hover:shadow-lg hover:border-[#b7c5ad] transition-all duration-200"
+      className="aveart-reference-product-card aveart-product-card group flex flex-col bg-white border border-slate-200 rounded-lg sm:rounded-xl overflow-hidden cursor-pointer shadow-sm hover:shadow-lg hover:border-[#b7c5ad] transition-all duration-200"
     >
-      <div className="relative aspect-square sm:aspect-[3/4] bg-[#f5f6f2] overflow-hidden">
+      <div className="aveart-product-media relative aspect-square sm:aspect-[3/4] bg-[#f5f6f2] overflow-hidden">
         {displayImage ? (
           <img src={displayImage} alt={product.title} referrerPolicy="no-referrer" className="w-full h-full object-cover object-center scale-[1.08] group-hover:scale-[1.12] transition-transform duration-300 ease-out" loading="lazy" decoding="async" />
         ) : (
@@ -166,7 +166,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, onB
         ) : null}
       </div>
 
-      <div className="p-2 sm:p-4 flex flex-col flex-1 justify-between gap-1 sm:gap-2.5">
+      <div className="aveart-product-info p-2 sm:p-4 flex flex-col flex-1 justify-between gap-1 sm:gap-2.5">
         <div>
           <h3 className="text-[13px] sm:text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-0.5 sm:mt-1 leading-snug line-clamp-2 sm:line-clamp-1">{product.title}</h3>
           <p className="hidden sm:block text-xs text-slate-500 line-clamp-1 mt-0.5 font-medium">{product.subtitle || product.material}</p>

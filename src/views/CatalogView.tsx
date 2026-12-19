@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Filter, SlidersHorizontal, RotateCcw, Search } from 'lucide-react';
-import { Product, Category, formatZAR } from '../types/index.ts';
+import { SlidersHorizontal, RotateCcw, Search, ArrowRight } from 'lucide-react';
+import { Product, Category } from '../types/index.ts';
 import { ProductCard } from '../components/ProductCard.tsx';
 
 const PUBLIC_PRODUCTS_URL = 'https://aveart-products-public.delcidioeliasnhatingo.workers.dev/api/products';
@@ -162,222 +162,105 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     onlySale ||
     priceRange !== 'all';
 
+  const departmentTabs = [
+    { value: 'all', label: 'All pieces' },
+    { value: 'women', label: 'Women' },
+    { value: 'men', label: 'Men' },
+    { value: 'accessories', label: 'Accessories' },
+  ];
+
   return (
-    <div className="aveart-reference-catalog w-full max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 py-8 space-y-8">
-      
-      {/* Header & Market Indicator */}
-      <div className="border-b border-slate-200 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div className="aveart-storefront-catalog">
+      <section className="aveart-catalog-intro">
         <div>
-          <span className="text-xs uppercase tracking-wider text-emerald-700 font-extrabold flex items-center gap-1.5">
-            <span>Fashion Catalog · South Africa (ZAR)</span>
-          </span>
-          <h1 className="text-3xl sm:text-4xl text-slate-900 font-bold mt-1 tracking-tight">
-            {selectedGender === 'women'
-              ? "Women's Collection"
-              : selectedGender === 'men'
-              ? "Men's Collection"
-              : selectedGender === 'accessories'
-              ? "Bags & Accessories"
-              : onlySale
-              ? "Seasonal Sale Promotions"
-              : "All Fashion Categories"}
-          </h1>
-          <p className="text-sm text-slate-500 mt-1 max-w-xl font-medium">
-            Contemporary silhouettes made for comfort and personal style. All prices in South African Rand (ZAR), VAT included.
-          </p>
+          <span className="aveart-kicker">AVEART / THE COLLECTION</span>
+          <h1>{selectedGender === 'women' ? "Women's edit" : selectedGender === 'men' ? "Men's edit" : selectedGender === 'accessories' ? 'Accessories' : onlySale ? 'The sale edit' : 'Find your favourites.'}</h1>
+          <p>Explore considered pieces for everyday style. All prices are shown in South African Rand (ZAR).</p>
+        </div>
+        <div className="aveart-catalog-count"><strong>{products.length.toLocaleString('en-ZA')}</strong><span>pieces to explore</span></div>
+      </section>
+
+      <section className="aveart-catalog-controls">
+        <div className="aveart-catalog-departments">
+          {departmentTabs.map((tab) => (
+            <button key={tab.value} type="button" className={selectedGender === tab.value && !onlySale ? 'is-active' : ''}
+              onClick={() => { setSelectedGender(tab.value); setSelectedCategory('all'); setOnlySale(false); }}>
+              {tab.label}
+            </button>
+          ))}
+          <button type="button" className={onlySale ? 'is-active aveart-sale-tab' : 'aveart-sale-tab'}
+            onClick={() => { setOnlySale(true); setSelectedGender('all'); }}>
+            Sale
+          </button>
         </div>
 
-        {/* Tabular Item Count */}
-        <div className="text-xs text-slate-500 font-medium flex items-center gap-2">
-          <span>Showing</span>
-          <span className="font-mono tabular-nums font-black text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-rose-100">
-            {products.length} products
-          </span>
-        </div>
-      </div>
+        <div className="aveart-catalog-toolbar">
+          <label className="aveart-catalog-search">
+            <Search size={17}/>
+            <input type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search by name, colour or style..." aria-label="Search catalogue"/>
+            {searchQuery && <button type="button" onClick={() => setSearchQuery('')} aria-label="Clear search">×</button>}
+          </label>
 
-      {/* Primary Gender & Department Segmented Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-        <button
-          onClick={() => {
-            setSelectedGender('all');
-            setSelectedCategory('all');
-            setOnlySale(false);
-          }}
-          className={`px-4 py-2.5 text-xs font-bold transition-all whitespace-nowrap cursor-pointer rounded-lg ${
-            selectedGender === 'all' && !onlySale
-              ? 'bg-[#87977D] text-white shadow-sm'
-              : 'bg-white border border-slate-200 text-slate-700 hover:border-emerald-300'
-          }`}
-        >
-          All Departments
-        </button>
+          <label className="aveart-catalog-select">
+            <span>Category</span>
+            <select value={selectedCategory} onChange={(event) => setSelectedCategory(event.target.value)}>
+              <option value="all">All categories</option>
+              {categories.map((category) => <option key={category.id} value={category.slug}>{category.name}</option>)}
+            </select>
+          </label>
 
-        <button
-          onClick={() => {
-            setSelectedGender('women');
-            setSelectedCategory('all');
-            setOnlySale(false);
-          }}
-          className={`px-4 py-2.5 text-xs font-bold transition-all whitespace-nowrap cursor-pointer rounded-lg ${
-            selectedGender === 'women' && !onlySale
-              ? 'bg-[#87977D] text-white shadow-sm'
-              : 'bg-white border border-slate-200 text-slate-700 hover:border-emerald-300'
-          }`}
-        >
-          Women
-        </button>
+          <label className="aveart-catalog-select">
+            <span>Price</span>
+            <select value={priceRange} onChange={(event) => setPriceRange(event.target.value)}>
+              <option value="all">All prices</option>
+              <option value="under1000">Under R 1,000</option>
+              <option value="1000to2500">R 1,000 – R 2,500</option>
+              <option value="above2500">Over R 2,500</option>
+            </select>
+          </label>
 
-        <button
-          onClick={() => {
-            setSelectedGender('men');
-            setSelectedCategory('all');
-            setOnlySale(false);
-          }}
-          className={`px-4 py-2.5 text-xs font-bold transition-all whitespace-nowrap cursor-pointer rounded-lg ${
-            selectedGender === 'men' && !onlySale
-              ? 'bg-[#87977D] text-white shadow-sm'
-              : 'bg-white border border-slate-200 text-slate-700 hover:border-emerald-300'
-          }`}
-        >
-          Men
-        </button>
+          <label className="aveart-catalog-select">
+            <span>Sort</span>
+            <select value={sortOption} onChange={(event) => setSortOption(event.target.value)}>
+              <option value="featured">Featured</option>
+              <option value="price_asc">Price: low to high</option>
+              <option value="price_desc">Price: high to low</option>
+              <option value="newest">New arrivals</option>
+            </select>
+          </label>
 
-        <button
-          onClick={() => {
-            setSelectedGender('accessories');
-            setSelectedCategory('all');
-            setOnlySale(false);
-          }}
-          className={`px-4 py-2.5 text-xs font-bold transition-all whitespace-nowrap cursor-pointer rounded-lg ${
-            selectedGender === 'accessories' && !onlySale
-              ? 'bg-[#87977D] text-white shadow-sm'
-              : 'bg-white border border-slate-200 text-slate-700 hover:border-emerald-300'
-          }`}
-        >
-          Accessories
-        </button>
-
-        <button
-          onClick={() => {
-            setOnlySale(true);
-            setSelectedGender('all');
-          }}
-          className={`px-4 py-2.5 text-xs font-black transition-all whitespace-nowrap cursor-pointer rounded-lg ${
-            onlySale
-              ? 'bg-[#87977D] text-white shadow-sm'
-              : 'bg-[#f0f3ed] text-[#52664A] border border-[#dce4d7] hover:bg-[#e5ece1]'
-          }`}
-        >
-          SALE %
-        </button>
-      </div>
-
-      {/* Filter and Sort Toolbar */}
-      <div className="bg-white p-4 border border-slate-200 rounded-lg flex flex-wrap items-center justify-between gap-4 shadow-sm">
-        
-        {/* Left: Search & Quick Filters */}
-        <div className="flex flex-wrap items-center gap-3 flex-1 min-w-[280px]">
-          <div className="relative flex-1 max-w-xs">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search blazers, linen, denim..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-10 pr-3 py-2 text-xs font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#87977D] focus:bg-white"
-            />
-          </div>
-
-          {/* Price Range Dropdown in ZAR */}
-          <select
-            value={priceRange}
-            onChange={(e) => setPriceRange(e.target.value)}
-            className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#87977D] cursor-pointer"
-          >
-            <option value="all">All Prices (ZAR)</option>
-            <option value="under1000">Under R 1,000</option>
-            <option value="1000to2500">R 1,000 – R 2,500</option>
-            <option value="above2500">Over R 2,500</option>
-          </select>
-
-          {/* In Stock Only Checkbox */}
-          <label className="flex items-center gap-2 text-xs text-slate-700 font-bold cursor-pointer select-none">
-            <input
-              type="checkbox"
-              checked={inStockOnly}
-              onChange={(e) => setInStockOnly(e.target.checked)}
-              className="accent-[#87977D] w-4 h-4 rounded cursor-pointer"
-            />
-            <span>In-Stock Only</span>
+          <label className="aveart-stock-toggle">
+            <input type="checkbox" checked={inStockOnly} onChange={(event) => setInStockOnly(event.target.checked)}/>
+            <span>In stock</span>
           </label>
         </div>
 
-        {/* Right: Sort & Reset */}
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 text-xs text-slate-600">
-            <span className="hidden sm:inline font-bold">Sort by:</span>
-            <select
-              value={sortOption}
-              onChange={(e) => setSortOption(e.target.value)}
-              className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#87977D] cursor-pointer"
-            >
-              <option value="featured">Featured Picks</option>
-              <option value="price_asc">Price: Low to High</option>
-              <option value="price_desc">Price: High to Low</option>
-              <option value="newest">New Arrivals</option>
-            </select>
+        {hasActiveFilters && (
+          <div className="aveart-catalog-active-filters">
+            <span>Filters applied</span>
+            <button type="button" onClick={resetFilters}><RotateCcw size={13}/> Clear all</button>
           </div>
+        )}
+      </section>
 
-          {hasActiveFilters && (
-            <button
-              onClick={resetFilters}
-              className="flex items-center gap-1 text-xs text-emerald-700 hover:text-[#52664A] font-bold cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Reset</span>
-            </button>
-          )}
-        </div>
+      <div className="aveart-catalog-results"><span>Showing <strong>{products.length}</strong> {products.length === 1 ? 'piece' : 'pieces'}</span><span>South Africa · ZAR</span></div>
 
-      </div>
-
-      {/* Product Grid Area: 4 columns desktop, 3 tablet, 2 mobile */}
       {loading ? (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-            <div key={i} className="aspect-[3/4] bg-white border border-slate-200 rounded-lg animate-pulse" />
-          ))}
+        <div className="aveart-catalog-grid">
+          {[1,2,3,4,5,6,7,8].map((item) => <div key={item} className="aveart-product-placeholder"/> )}
         </div>
       ) : products.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-lg p-12 text-center space-y-4 shadow-sm">
-          <SlidersHorizontal className="w-10 h-10 text-slate-300 mx-auto" />
-          <h3 className="text-xl font-bold text-slate-900">
-            No Products Found
-          </h3>
-          <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
-            Try adjusting your search or filters to explore the rest of our fashion collection.
-          </p>
-          <button
-            onClick={resetFilters}
-            className="px-6 py-2.5 bg-[#87977D] text-white text-xs font-bold rounded-lg hover:bg-emerald-700 transition-colors shadow-sm cursor-pointer"
-          >
-            Clear All Filters
-          </button>
+        <div className="aveart-catalog-empty">
+          <span className="aveart-catalog-empty-mark">A.</span>
+          <h2>No pieces found.</h2>
+          <p>Try a different search or remove some filters to explore the collection.</p>
+          <button type="button" onClick={resetFilters} className="aveart-button-dark">Clear filters <ArrowRight size={15}/></button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {products.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              onSelect={onSelectProduct}
-              onBuyNow={onBuyNow}
-            />
-          ))}
+        <div className="aveart-catalog-grid">
+          {products.map((product) => <ProductCard key={product.id} product={product} onSelect={onSelectProduct} onBuyNow={onBuyNow}/>)}
         </div>
       )}
-
     </div>
   );
 };

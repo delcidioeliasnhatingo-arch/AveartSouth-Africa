@@ -49,11 +49,11 @@ export default function App() {
   return (
     <AuthProvider>
       <CartProvider>
-        <div className="min-h-screen w-full flex flex-col bg-[#F8FAFC] text-[#0F172A] overflow-x-hidden">
+        <div className="aveart-site-app min-h-screen w-full flex flex-col overflow-x-hidden">
           <Navbar currentView={currentView} onNavigate={handleNavigate} />
 
-          <main className="flex-1 w-full">
-            <React.Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center text-sm text-slate-500">Loading collection…</div>}>
+          <main className="aveart-site-main flex-1 w-full">
+            <React.Suspense fallback={<div className="aveart-route-loading min-h-[40vh] flex items-center justify-center text-sm text-slate-500">Loading collection…</div>}>
             {currentView === 'payment-return' && (
               <PaymentReturnView onNavigateHome={() => setCurrentView('home')} />
             )}
