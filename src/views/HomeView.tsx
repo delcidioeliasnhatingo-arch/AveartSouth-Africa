@@ -3,9 +3,9 @@ import { ArrowRight, Truck, ShieldCheck, Heart } from 'lucide-react';
 import { Product } from '../types/index.ts';
 import { ProductCard } from '../components/ProductCard.tsx';
 
-const heroImage = 'https://aysire.com/cdn/shop/articles/ChatGPT_Image_Dec_23_2025_02_33_44_PM.png?v=1767968056&width=1100';
+const heroImage = 'https://static.wixstatic.com/media/662ba2_bb34066520d54ab79daba55987ca3dce~mv2.png/v1/fill/w_980%2Ch_551%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/662ba2_bb34066520d54ab79daba55987ca3dce~mv2.png';
 const womenImage = 'https://www.kassandrajade.com/cdn/shop/files/Generated_Image_April_11_2026_-_11_56PM_1.jpg?v=1776069022&width=1500';
-const neutralEditorialImage = 'https://images.previewer.co/the-best-overshirts-from-independent-menswear-brands.webp';
+const neutralEditorialImage = 'https://uncrate.com/assets_c/2026/04/garb-a-breeze-1-darkened-thumb-1920x1280-190486.jpg';
 const menImage = 'https://alexandrawoodbespoke.co.uk/wp-content/uploads/2024/11/FEEBE81A-F1BE-4B07-814F-CD4643ACBBAD.png';
 const accessoriesImage = 'https://emmefashionstore.com/cdn/shop/collections/banner-flat-lay-borse-senza-loghi.png?v=1760027348';
 
