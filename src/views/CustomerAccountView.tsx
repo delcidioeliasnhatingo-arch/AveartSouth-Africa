@@ -95,21 +95,6 @@ export const CustomerAccountView: React.FC<CustomerAccountViewProps> = ({ onTrac
     }
   };
 
-  // Demo user quick login
-  const quickLoginAs = async (role: 'admin' | 'store_manager' | 'customer') => {
-    const creds = {
-      admin: { email: 'admin@aveart.design', pass: 'Admin1234!' },
-      store_manager: { email: 'curator@aveart.design', pass: 'Curator1234!' },
-      customer: { email: 'collector@aveart.design', pass: 'Collector1234!' },
-    }[role];
-
-    try {
-      await login(creds.email, creds.pass);
-    } catch (err: any) {
-      setAuthError(err.message);
-    }
-  };
-
   // If not logged in, render Login / Register screen with Demo Persona Quick-Switch
   if (!user) {
     return (
@@ -124,52 +109,8 @@ export const CustomerAccountView: React.FC<CustomerAccountViewProps> = ({ onTrac
             {authMode === 'login' ? 'Customer Sign In' : 'Create Free Account'}
           </h1>
           <p className="text-xs text-slate-500 font-medium">
-            Access your orders, real-time express tracking, and saved delivery addresses in South Africa.
+            Access your orders, tracking updates and saved delivery addresses.
           </p>
-        </div>
-
-        {/* Demo Persona Quick-Switch Strip */}
-        <div className="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm space-y-3">
-          <span className="text-xs uppercase tracking-wider font-extrabold text-slate-700 block">
-            Instant Demo Account Switcher:
-          </span>
-          <div className="grid grid-cols-1 gap-2">
-            <button
-              type="button"
-              onClick={() => quickLoginAs('admin')}
-              className="p-3 text-left bg-slate-50 border border-slate-200 hover:border-rose-400 hover:bg-rose-50/50 rounded-xl flex items-center justify-between transition-colors cursor-pointer"
-            >
-              <div>
-                <strong className="text-slate-900 block font-bold text-xs">Admin Console</strong>
-                <span className="text-[11px] text-slate-500">admin@aveart.design · Full metrics & order controls</span>
-              </div>
-              <span className="text-xs text-[#65775D] font-bold">Sign in →</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => quickLoginAs('store_manager')}
-              className="p-3 text-left bg-slate-50 border border-slate-200 hover:border-rose-400 hover:bg-rose-50/50 rounded-xl flex items-center justify-between transition-colors cursor-pointer"
-            >
-              <div>
-                <strong className="text-slate-900 block font-bold text-xs">Store Manager</strong>
-                <span className="text-[11px] text-slate-500">curator@aveart.design · Inventory & fulfillment</span>
-              </div>
-              <span className="text-xs text-[#65775D] font-bold">Sign in →</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => quickLoginAs('customer')}
-              className="p-3 text-left bg-slate-50 border border-slate-200 hover:border-rose-400 hover:bg-rose-50/50 rounded-xl flex items-center justify-between transition-colors cursor-pointer"
-            >
-              <div>
-                <strong className="text-slate-900 block font-bold text-xs">Customer Account</strong>
-                <span className="text-[11px] text-slate-500">collector@aveart.design · Orders & saved addresses</span>
-              </div>
-              <span className="text-xs text-[#65775D] font-bold">Sign in →</span>
-            </button>
-          </div>
         </div>
 
         {/* Auth Mode Toggle */}
