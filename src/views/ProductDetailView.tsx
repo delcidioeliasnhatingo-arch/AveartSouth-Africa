@@ -507,7 +507,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                         }`}
                         style={{ width: 44, height: 44, aspectRatio: '1 / 1', borderRadius: '50%', clipPath: 'circle(50%)' }}
                       >
-                        <img src={variantPhoto} alt="" className="block w-full h-full object-cover scale-[2.35]" style={{ width: '100%', height: '100%', borderRadius: '50%', clipPath: 'circle(50%)' }} />
+                        <img src={variantPhoto} alt="" className="block w-full h-full object-cover object-center scale-[3.6]" style={{ width: '100%', height: '100%', objectPosition: 'center center', borderRadius: '50%', clipPath: 'circle(50%)' }} />
                       </button>
                     );
                   })}
