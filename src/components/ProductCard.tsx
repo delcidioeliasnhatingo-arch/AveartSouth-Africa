@@ -177,7 +177,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, onB
                 const variantPhoto = c.images?.[0] || variant?.images?.[0] || variant?.image_url;
                 return variantPhoto ? (
                   <span key={c.name} title={c.name} className="!w-6 !h-6 sm:!w-7 sm:!h-7 !min-w-0 !min-h-0 rounded-full border border-slate-300 shadow-xs overflow-hidden inline-block shrink-0 bg-white" style={{ width: 28, height: 28, aspectRatio: '1 / 1', borderRadius: '50%', clipPath: 'circle(50%)' }}>
-                    <img src={variantPhoto} alt={c.name} className="block w-full h-full object-cover scale-[2.35]" style={{ width: '100%', height: '100%', borderRadius: '50%', clipPath: 'circle(50%)' }} />
+                    <img src={variantPhoto} alt={c.name} className="block w-full h-full object-cover object-center scale-[3.6]" style={{ width: '100%', height: '100%', objectPosition: 'center center', borderRadius: '50%', clipPath: 'circle(50%)' }} />
                   </span>
                 ) : null;
               })}
@@ -234,7 +234,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, onB
                         >
                           <span className="absolute inset-0 block overflow-hidden rounded-full" style={{ borderRadius: '50%', clipPath: 'circle(50%)' }}>
                             {variantPhoto ? (
-                              <img src={variantPhoto} alt="" className="block h-full w-full object-cover" style={{ width: '100%', height: '100%', borderRadius: '50%', clipPath: 'circle(50%)' }} />
+                              <img src={variantPhoto} alt="" className="block h-full w-full object-cover object-center scale-[3.6]" style={{ width: '100%', height: '100%', objectPosition: 'center center', borderRadius: '50%', clipPath: 'circle(50%)' }} />
                             ) : (
                               <span className="block h-full w-full rounded-full bg-slate-200" />
                             )}
