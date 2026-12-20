@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { CartItem, ServerCartCalculation } from '../types/index.ts';
+import { trackStoreActivity } from '../utils/storeActivity.ts';
 
 interface CartContextType {
   items: CartItem[];
@@ -47,6 +48,74 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch {
       // storage unavailable
     }
+  }, [items]);
+
+  // Send anonymous cart changes to the live AVEART activity feed.
+  // The payload contains products and quantities only, never customer details.
+  const previousItems = useRef<CartItem[] | null>(null);
+  useEffect(() => {
+    const previous = previousItems.current;
+    previousItems.current = items;
+
+    if (previous === null) {
+      if (items.length) trackStoreActivity('cart_restored', { items, stage: 'cart' });
+      return;
+    }
+
+    const before = new Map(previous.map((item) => [item.variantId, item]));
+    const after = new Map(items.map((item) => [item.variantId, item]));
+    let sent = false;
+
+    for (const item of items) {
+      const oldQuantity = Number(before.get(item.variantId)?.quantity || 0);
+      const nextQuantity = Number(item.quantity || 0);
+      if (nextQuantity > oldQuantity) {
+        trackStoreActivity('cart_add', {
+          items,
+          productId: item.variantId,
+          productName: item.productTitle,
+          variantId: item.variantId,
+          variantName: item.variantName,
+          size: item.size,
+          color: item.color,
+          quantity: nextQuantity - oldQuantity,
+          stage: 'cart',
+        });
+        sent = true;
+      } else if (nextQuantity < oldQuantity) {
+        trackStoreActivity(nextQuantity === 0 ? 'cart_remove' : 'cart_quantity_changed', {
+          items,
+          productId: item.variantId,
+          productName: item.productTitle,
+          variantId: item.variantId,
+          variantName: item.variantName,
+          size: item.size,
+          color: item.color,
+          quantity: oldQuantity - nextQuantity,
+          stage: items.length ? 'cart' : 'browsing',
+        });
+        sent = true;
+      }
+    }
+
+    for (const item of previous) {
+      if (!after.has(item.variantId)) {
+        trackStoreActivity('cart_remove', {
+          items,
+          productId: item.variantId,
+          productName: item.productTitle,
+          variantId: item.variantId,
+          variantName: item.variantName,
+          size: item.size,
+          color: item.color,
+          quantity: Number(item.quantity || 1),
+          stage: items.length ? 'cart' : 'browsing',
+        });
+        sent = true;
+      }
+    }
+
+    if (!sent) trackStoreActivity('cart_updated', { items, stage: items.length ? 'cart' : 'browsing' });
   }, [items]);
 
   // Server-authoritative calculation
