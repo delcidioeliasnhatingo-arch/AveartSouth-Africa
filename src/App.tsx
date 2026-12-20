@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { AuthProvider } from './context/AuthContext.tsx';
-import { CartProvider } from './context/CartContext.tsx';
+import { CartProvider, useCart } from './context/CartContext.tsx';
 import { Navbar } from './components/Navbar.tsx';
 import { Footer } from './components/Footer.tsx';
 import { CartDrawer } from './components/CartDrawer.tsx';
 import { Order } from './types/index.ts';
 import { CookieConsent } from './components/CookieConsent.tsx';
+import { trackStoreActivity } from './utils/storeActivity.ts';
 
 const HomeView = React.lazy(() => import('./views/HomeView.tsx').then((m) => ({ default: m.HomeView })));
 const CatalogView = React.lazy(() => import('./views/CatalogView.tsx').then((m) => ({ default: m.CatalogView })));
@@ -18,6 +19,33 @@ const OrderTrackingView = React.lazy(() => import('./views/OrderTrackingView.tsx
 const PolicyView = React.lazy(() => import('./views/PolicyView.tsx').then((m) => ({ default: m.PolicyView })));
 const AtelierView = React.lazy(() => import('./views/AtelierView.tsx').then((m) => ({ default: m.AtelierView })));
 const AdminHubView = React.lazy(() => import('./views/AdminHubView.tsx').then((m) => ({ default: m.AdminHubView })));
+
+const ActivityHeartbeat: React.FC<{ currentView: string; viewParam?: string }> = ({ currentView, viewParam }) => {
+  const { items } = useCart();
+
+  useEffect(() => {
+    trackStoreActivity(currentView === 'product' ? 'product_view' : 'page_view', {
+      items,
+      currentView,
+      productId: currentView === 'product' ? viewParam : undefined,
+      stage: currentView === 'checkout' ? 'checkout' : items.length ? 'cart' : 'browsing',
+    });
+  }, [currentView, viewParam]);
+
+  useEffect(() => {
+    const sendHeartbeat = () => trackStoreActivity('heartbeat', {
+      items,
+      currentView,
+      productId: currentView === 'product' ? viewParam : undefined,
+      stage: currentView === 'checkout' ? 'checkout' : items.length ? 'cart' : 'browsing',
+    });
+    sendHeartbeat();
+    const timer = window.setInterval(sendHeartbeat, 25000);
+    return () => window.clearInterval(timer);
+  }, [currentView, viewParam, items]);
+
+  return null;
+};
 
 export default function App() {
   const [currentView, setCurrentView] = useState<string>(() =>
@@ -49,6 +77,7 @@ export default function App() {
   return (
     <AuthProvider>
       <CartProvider>
+        <ActivityHeartbeat currentView={currentView} viewParam={viewParam} />
         <div className="min-h-screen w-full flex flex-col bg-[#F8FAFC] text-[#0F172A] overflow-x-hidden">
           <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-white focus:px-4 focus:py-3 focus:text-black focus:shadow-lg">Skip to content</a>
           <Navbar currentView={currentView} currentParam={viewParam} onNavigate={handleNavigate} />
