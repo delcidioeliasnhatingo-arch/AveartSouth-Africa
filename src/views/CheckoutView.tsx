@@ -3,6 +3,7 @@ import { ShieldCheck, Lock, CreditCard, AlertCircle, ArrowLeft, CheckCircle2, Bu
 import { useAuth } from '../context/AuthContext.tsx';
 import { useCart } from '../context/CartContext.tsx';
 import { Order, formatZAR } from '../types/index.ts';
+import { trackStoreActivity } from '../utils/storeActivity.ts';
 
 interface CheckoutViewProps {
   onBackToBag: () => void;
@@ -48,6 +49,10 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({ onBackToBag, onOrder
     }
   }, [user, customerEmail]);
 
+  useEffect(() => {
+    trackStoreActivity('checkout_started', { items, stage: 'checkout', value: calculation?.totalAmount });
+  }, []);
+
   if (items.length === 0) {
     return (
       <div className="max-w-3xl mx-auto px-6 py-20 text-center space-y-4">
@@ -72,6 +77,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({ onBackToBag, onOrder
     e.preventDefault();
     setErrorMessage(null);
     setIsSubmitting(true);
+    trackStoreActivity('checkout_submit_attempt', { items, stage: 'checkout', value: calculation?.totalAmount });
 
     try {
       if (calculation && !calculation.isValid) {
@@ -119,6 +125,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({ onBackToBag, onOrder
 
       const orderData = await orderRes.json();
       const createdOrder: Order = orderData.order;
+      trackStoreActivity('order_created', { items, stage: 'checkout', value: Number(createdOrder.total_amount || calculation.totalAmount) });
 
       // 2. Simulate Payment processing via adapter
       const paymentRes = await fetch('/api/payments/charge', {
@@ -142,15 +149,18 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({ onBackToBag, onOrder
       try { paymentData = JSON.parse(paymentRaw); } catch { /* convert HTML/non-JSON failures to a readable message */ }
 
       if (!paymentRes.ok || !paymentData.success) {
+        trackStoreActivity('payment_failed', { items, stage: 'checkout', value: Number(createdOrder.total_amount || calculation.totalAmount) });
         throw new Error(paymentData.error || 'Could not start Debito Pay checkout. Please try again.');
       }
       if (paymentData.checkout_url) {
+        trackStoreActivity('payment_started', { items, stage: 'payment', value: Number(createdOrder.total_amount || calculation.totalAmount) });
         clearCart();
         window.location.assign(paymentData.checkout_url);
         return;
       }
       throw new Error('Debito Pay did not return a checkout link. Please try again.');
     } catch (err: any) {
+      trackStoreActivity('checkout_error', { items, stage: 'checkout', value: calculation?.totalAmount });
       setErrorMessage(err.message || 'An error occurred during payment processing.');
     } finally {
       setIsSubmitting(false);
