@@ -407,25 +407,36 @@ export const StyleExperienceView: React.FC<StyleExperienceViewProps> = ({
     }
   };
 
-  const renderCategoryNavigation = () => (
-    <section className="aveart-world-category-editorial" aria-label={theme.title + ' featured categories'}>
-      <div className="aveart-world-category-editorial-head">
-        <p className="aveart-world-kicker">THE DETAILS THAT DEFINE THIS EDIT</p>
-        <h2>Explore the<br /><em>building blocks.</em></h2>
-        <p>{theme.categoryIntro}</p>
-      </div>
-      <div className="aveart-world-category-editorial-list">
-        {theme.featuredCategories.map((item, index) => (
-          <button key={item} type="button" onClick={() => { setSearch(''); setCategory('all'); scrollToProducts(); }}>
-            <span>0{index + 1}</span><strong>{item}</strong><ArrowUpRight size={16} />
+  const renderCategoryNavigation = () => {
+    const actualCategories = categories.filter((item) => item !== 'all').slice(0, 6);
+    const hasActualCategories = actualCategories.length > 0;
+    const items = hasActualCategories ? actualCategories : theme.featuredCategories;
+    return (
+      <section className="aveart-world-category-editorial" aria-label={theme.title + ' featured categories'}>
+        <div className="aveart-world-category-editorial-head">
+          <p className="aveart-world-kicker">THE DETAILS THAT DEFINE THIS EDIT</p>
+          <h2>Explore the<br /><em>building blocks.</em></h2>
+          <p>{theme.categoryIntro}</p>
+        </div>
+        <div className="aveart-world-category-editorial-list">
+          {items.map((item, index) => (
+            hasActualCategories ? (
+              <button key={item} type="button" onClick={() => { setSearch(''); setCategory(item); scrollToProducts(); }}>
+                <span>0{index + 1}</span><strong>{item}</strong><ArrowUpRight size={16} />
+              </button>
+            ) : (
+              <div key={item} className="aveart-world-category-label">
+                <span>0{index + 1}</span><strong>{item}</strong><span className="aveart-world-category-label-mark" aria-hidden="true">✳</span>
+              </div>
+            )
+          ))}
+          <button type="button" className="aveart-world-category-all" onClick={() => { setSearch(''); setCategory('all'); scrollToProducts(); }}>
+            <span>↗</span><strong>Browse every piece</strong><ArrowRight size={16} />
           </button>
-        ))}
-        <button type="button" className="aveart-world-category-all" onClick={() => { setCategory('all'); scrollToProducts(); }}>
-          <span>↗</span><strong>Browse every piece</strong><ArrowRight size={16} />
-        </button>
-      </div>
-    </section>
-  );
+        </div>
+      </section>
+    );
+  };
 
   const renderLookbook = () => (
     <section id="aveart-style-lookbook" className={'aveart-world-lookbook-template aveart-world-lookbook-' + theme.layout + ' aveart-world-lookbook-' + theme.slug}>
