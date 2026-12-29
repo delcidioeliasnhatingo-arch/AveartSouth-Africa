@@ -1,3 +1,14 @@
+import editorialStreetwear from '../assets/images/Editorial streetwear com duplas e sombras diagonais.png';
+import neutralPortrait from '../assets/images/Retrato urbano em tons neutros.png';
+import womenLinenBlazer from '../assets/images/fashion_women_linen_blazer_1792263530901.jpg';
+import womenSilkDress from '../assets/images/fashion_women_silk_midi_dress_1792263530827.jpg';
+import womenPoplinShirt from '../assets/images/fashion_women_poplin_shirt_1792264035212.jpg';
+import womenSatinSkirt from '../assets/images/fashion_women_satin_skirt_1792264076928.jpg';
+import womenCashmere from '../assets/images/fashion_women_cashmere_cardigan_1792264035828.jpg';
+import menTailoredBlazer from '../assets/images/fashion_men_tailored_blazer_1792264035958.jpg';
+import menHeavyweightTee from '../assets/images/fashion_men_heavyweight_tee_1792263547026.jpg';
+import menWoolOvershirt from '../assets/images/fashion_men_wool_overshirt_1792263531608.jpg';
+
 export type FashionStyleLayout =
   | 'minimal'
   | 'street'
@@ -16,6 +27,8 @@ export interface FashionStyleTheme {
   headline: string;
   description: string;
   layout: FashionStyleLayout;
+  heroImage: string;
+  imagePosition: string;
   palette: {
     background: string;
     surface: string;
@@ -35,9 +48,15 @@ export const FASHION_STYLES: FashionStyleTheme[] = [
     eyebrow: 'LESS, BUT BETTER',
     tagline: 'Quiet essentials. Clear expression.',
     headline: 'Effortless by design.',
-    description: 'A considered edit of clean silhouettes, versatile essentials and calm neutral tones.',
+    description: 'Clean silhouettes, thoughtful proportions and versatile essentials. A calm wardrobe where every piece earns its place.',
     layout: 'minimal',
-    palette: { background: '#F0ECE5', surface: '#FAF8F4', text: '#282520', muted: '#777166', accent: '#2D2A25', accentText: '#FFFFFF', border: '#D9D1C5', preview: 'linear-gradient(145deg, #F5F1E9 0%, #D9D0C2 100%)' },
+    heroImage: womenLinenBlazer,
+    imagePosition: 'center 38%',
+    palette: {
+      background: '#F1EEE8', surface: '#FAF8F4', text: '#28251F', muted: '#777168',
+      accent: '#28251F', accentText: '#F8F5EF', border: '#DCD5CA',
+      preview: 'linear-gradient(145deg, #F7F4EE 0%, #D9D0C3 100%)',
+    },
   },
   {
     slug: 'streetwear',
@@ -45,9 +64,15 @@ export const FASHION_STYLES: FashionStyleTheme[] = [
     eyebrow: 'OWN YOUR SPACE',
     tagline: 'Urban attitude. Everyday impact.',
     headline: 'Make your statement.',
-    description: 'Oversized proportions, confident layers and street-led pieces made to stand out.',
+    description: 'Relaxed proportions, expressive layers and confident everyday pieces. Street-led style with a considered point of view.',
     layout: 'street',
-    palette: { background: '#111111', surface: '#1D1D1D', text: '#F7F7F4', muted: '#B2B2AE', accent: '#E6FF3F', accentText: '#111111', border: '#3A3A3A', preview: 'linear-gradient(145deg, #171717 0%, #424242 100%)' },
+    heroImage: editorialStreetwear,
+    imagePosition: 'center 42%',
+    palette: {
+      background: '#111111', surface: '#1D1D1D', text: '#F5F2EC', muted: '#AAA69F',
+      accent: '#E8E1D6', accentText: '#111111', border: '#3B3936',
+      preview: 'linear-gradient(145deg, #111111 0%, #49443E 100%)',
+    },
   },
   {
     slug: 'old-money',
@@ -55,19 +80,31 @@ export const FASHION_STYLES: FashionStyleTheme[] = [
     eyebrow: 'TIMELESS BY NATURE',
     tagline: 'Classic pieces. Lasting presence.',
     headline: 'Quiet sophistication.',
-    description: 'Refined classics, thoughtful proportions and a palette inspired by timeless dressing.',
+    description: 'Heritage-inspired dressing, soft structure and timeless essentials in warm, understated tones.',
     layout: 'heritage',
-    palette: { background: '#E7DECD', surface: '#F4EFE5', text: '#45392B', muted: '#81745F', accent: '#66533B', accentText: '#FFFFFF', border: '#CFC2AE', preview: 'linear-gradient(145deg, #E9E0D0 0%, #BDAE96 100%)' },
+    heroImage: menWoolOvershirt,
+    imagePosition: 'center 35%',
+    palette: {
+      background: '#E9E0D1', surface: '#F5F0E7', text: '#493C2F', muted: '#817360',
+      accent: '#6A5741', accentText: '#FFFFFF', border: '#D0C2AD',
+      preview: 'linear-gradient(145deg, #EEE6D8 0%, #BBAA90 100%)',
+    },
   },
   {
     slug: 'y2k',
     title: 'Y2K',
-    eyebrow: 'FUTURE FEELS FAMILIAR',
-    tagline: 'Playful energy. Unfiltered style.',
+    eyebrow: 'A LITTLE NOSTALGIA',
+    tagline: 'Playful energy. A fresh perspective.',
     headline: 'A new kind of nostalgia.',
-    description: 'Expressive pieces, glossy details and playful styling with a futuristic edge.',
+    description: 'Playful proportions, glossy details and expressive pieces with a softer, modern take on early-2000s style.',
     layout: 'future',
-    palette: { background: '#EAE6F4', surface: '#F8F5FF', text: '#29223D', muted: '#766B91', accent: '#7658C8', accentText: '#FFFFFF', border: '#CEC3E8', preview: 'linear-gradient(135deg, #D9D0F1 0%, #F3E6F4 55%, #C8D9EE 100%)' },
+    heroImage: womenSatinSkirt,
+    imagePosition: 'center 42%',
+    palette: {
+      background: '#EAE4EA', surface: '#F8F3F7', text: '#372C38', muted: '#837485',
+      accent: '#987D91', accentText: '#FFFFFF', border: '#D4C6D1',
+      preview: 'linear-gradient(135deg, #D7CAD8 0%, #F0E8E9 58%, #C9C0CC 100%)',
+    },
   },
   {
     slug: 'elegant-chic',
@@ -75,9 +112,15 @@ export const FASHION_STYLES: FashionStyleTheme[] = [
     eyebrow: 'MODERN REFINEMENT',
     tagline: 'Polished looks with personality.',
     headline: 'Elegance, made current.',
-    description: 'Elegant silhouettes, considered details and polished pieces for memorable occasions and everyday life.',
+    description: 'Refined silhouettes, thoughtful details and graceful statement pieces for occasions and everyday life.',
     layout: 'editorial',
-    palette: { background: '#171615', surface: '#24211F', text: '#F6F0E7', muted: '#BDB2A3', accent: '#D7BE98', accentText: '#211D19', border: '#51473D', preview: 'linear-gradient(145deg, #171615 0%, #5B4B3C 100%)' },
+    heroImage: womenSilkDress,
+    imagePosition: 'center 38%',
+    palette: {
+      background: '#171514', surface: '#24201D', text: '#F5EFE6', muted: '#B9AD9D',
+      accent: '#CEB99B', accentText: '#211B16', border: '#51473D',
+      preview: 'linear-gradient(145deg, #171514 0%, #625141 100%)',
+    },
   },
   {
     slug: 'casual',
@@ -85,9 +128,15 @@ export const FASHION_STYLES: FashionStyleTheme[] = [
     eyebrow: 'MADE FOR EVERY DAY',
     tagline: 'Comfort that feels considered.',
     headline: 'Easy does it.',
-    description: 'Relaxed everyday favourites, practical layers and effortless combinations.',
+    description: 'Comfortable favourites, relaxed layers and versatile combinations made for the rhythm of everyday life.',
     layout: 'relaxed',
-    palette: { background: '#F4F4F0', surface: '#FFFFFF', text: '#242923', muted: '#737A70', accent: '#536C58', accentText: '#FFFFFF', border: '#DDE1D8', preview: 'linear-gradient(145deg, #F5F5EF 0%, #D9E0D5 100%)' },
+    heroImage: womenPoplinShirt,
+    imagePosition: 'center 38%',
+    palette: {
+      background: '#F2F0EB', surface: '#FBFAF7', text: '#302E29', muted: '#77736B',
+      accent: '#797065', accentText: '#FFFFFF', border: '#DDD8CF',
+      preview: 'linear-gradient(145deg, #F6F4EF 0%, #D8D1C7 100%)',
+    },
   },
   {
     slug: 'business-casual',
@@ -95,9 +144,15 @@ export const FASHION_STYLES: FashionStyleTheme[] = [
     eyebrow: 'READY FOR WHAT IS NEXT',
     tagline: 'Workday structure. Everyday ease.',
     headline: 'Sharp, without the effort.',
-    description: 'Smart separates, versatile tailoring and clean pieces that move between work and life.',
+    description: 'Smart separates, subtle structure and versatile tailoring that moves naturally between work and life.',
     layout: 'tailored',
-    palette: { background: '#E9EDF1', surface: '#F8FAFB', text: '#1E2A37', muted: '#657281', accent: '#263F5B', accentText: '#FFFFFF', border: '#C9D2DB', preview: 'linear-gradient(145deg, #E5EBF2 0%, #AABBCB 100%)' },
+    heroImage: menTailoredBlazer,
+    imagePosition: 'center 36%',
+    palette: {
+      background: '#E9ECEE', surface: '#F7F8F8', text: '#25313C', muted: '#6B7781',
+      accent: '#354B5E', accentText: '#FFFFFF', border: '#CBD3D8',
+      preview: 'linear-gradient(145deg, #EDF0F1 0%, #ADBCC6 100%)',
+    },
   },
   {
     slug: 'sporty',
@@ -105,9 +160,15 @@ export const FASHION_STYLES: FashionStyleTheme[] = [
     eyebrow: 'MOVE YOUR WAY',
     tagline: 'Active energy. Everyday function.',
     headline: 'Built for the in-between.',
-    description: 'Sport-inspired essentials and functional shapes for movement, comfort and off-duty style.',
+    description: 'Sport-inspired essentials, practical layers and easy silhouettes for movement, comfort and off-duty moments.',
     layout: 'sport',
-    palette: { background: '#171B19', surface: '#222825', text: '#F5F7F2', muted: '#A7B0A8', accent: '#B7F36B', accentText: '#172015', border: '#39433C', preview: 'linear-gradient(145deg, #171B19 0%, #46554B 100%)' },
+    heroImage: menHeavyweightTee,
+    imagePosition: 'center 35%',
+    palette: {
+      background: '#191B1C', surface: '#252829', text: '#F4F2EC', muted: '#A9ACAA',
+      accent: '#D3CEC3', accentText: '#191B1C', border: '#45494A',
+      preview: 'linear-gradient(145deg, #191B1C 0%, #505456 100%)',
+    },
   },
 ];
 

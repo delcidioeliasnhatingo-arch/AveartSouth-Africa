@@ -96,6 +96,7 @@ export default function App() {
 
           <main id="main-content" tabIndex={-1} className="flex-1 w-full outline-none">
             <React.Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center text-sm text-slate-500">Loading collection…</div>}>
+            <div key={`${currentView}:${viewParam || ''}`} className="aveart-page-transition">
             {currentView === 'payment-return' && (
               <PaymentReturnView onNavigateHome={() => setCurrentView('home')} />
             )}
@@ -173,6 +174,7 @@ export default function App() {
             {currentView === 'admin' && (
               <AdminHubView onNavigateHome={() => setCurrentView('home')} />
             )}
+            </div>
             </React.Suspense>
           </main>
 
