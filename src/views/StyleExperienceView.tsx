@@ -25,7 +25,11 @@ async function fetchPublicProducts(signal: AbortSignal): Promise<Product[]> {
       }
       const data = await response.json();
       const rows = Array.isArray(data) ? data : Array.isArray(data?.products) ? data.products : Array.isArray(data?.data) ? data.data : null;
-      if (Array.isArray(rows)) return rows as Product[];
+      if (Array.isArray(rows)) {
+        if (rows.length) return rows as Product[];
+        lastError = new Error('Product API returned an empty catalogue');
+        continue;
+      }
       lastError = new Error('Product API returned an invalid catalogue response');
     } catch (error: any) {
       if (error?.name === 'AbortError') throw error;
@@ -59,6 +63,12 @@ export const StyleExperienceView: React.FC<StyleExperienceViewProps> = ({
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('all');
   const [sort, setSort] = useState('featured');
+
+  useEffect(() => {
+    setSearch('');
+    setCategory('all');
+    setSort('featured');
+  }, [styleSlug]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -161,7 +171,19 @@ export const StyleExperienceView: React.FC<StyleExperienceViewProps> = ({
   }
 
   return (
-    <div className={'aveart-style-page aveart-style-page--' + theme.slug} data-style={theme.slug}>
+    <div
+      className={'aveart-style-page aveart-style-page--' + theme.slug}
+      data-style={theme.slug}
+      style={{
+        '--style-bg': theme.palette.background,
+        '--style-surface': theme.palette.surface,
+        '--style-text': theme.palette.text,
+        '--style-muted': theme.palette.muted,
+        '--style-accent': theme.palette.accent,
+        '--style-accent-text': theme.palette.accentText,
+        '--style-border': theme.palette.border,
+      } as React.CSSProperties}
+    >
       <section className="aveart-style-hero">
         <div className="aveart-style-hero-copy">
           <button type="button" className="aveart-style-back" onClick={() => onNavigate('styles')}>
