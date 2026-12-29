@@ -1583,3 +1583,35 @@ footer.aveart-reference-footer {
 .aveart-store-theme #aveart-footer .aveart-footer-bottom,
 .aveart-store-theme #aveart-footer .aveart-footer-bottom > span { color: var(--style-muted) !important; }
 .aveart-store-theme #aveart-footer .aveart-footer-bottom { border-color: var(--style-border) !important; }
+
+
+/* Keep the selected style identity when a shopper opens a product detail page. */
+.aveart-store-theme .aveart-reference-product-page {
+  background: var(--style-bg) !important;
+  color: var(--style-text) !important;
+}
+.aveart-store-theme .aveart-reference-product-page h1,
+.aveart-store-theme .aveart-reference-product-page h2,
+.aveart-store-theme .aveart-reference-product-page h3,
+.aveart-store-theme .aveart-reference-product-page .text-slate-900,
+.aveart-store-theme .aveart-reference-product-page .text-gray-900 {
+  color: var(--style-text) !important;
+}
+.aveart-store-theme .aveart-reference-product-page .bg-white,
+.aveart-store-theme .aveart-reference-product-page .bg-slate-50,
+.aveart-store-theme .aveart-reference-product-page .bg-gray-50 {
+  background: var(--style-surface) !important;
+}
+.aveart-store-theme .aveart-reference-product-page .border-slate-200,
+.aveart-store-theme .aveart-reference-product-page .border-gray-200 {
+  border-color: var(--style-border) !important;
+}
+.aveart-store-theme .aveart-reference-product-page button.bg-black,
+.aveart-store-theme .aveart-reference-product-page button[class*="bg-neutral-900"] {
+  background: var(--style-accent) !important;
+  color: var(--style-accent-text) !important;
+}
+.aveart-store-theme [role="dialog"] {
+  --tw-bg-opacity: 1;
+  border-color: var(--style-border);
+}
