@@ -53,8 +53,8 @@ const PUBLIC_PRODUCTS_URL = 'https://aveart-products-public.delcidioeliasnhating
 async function fetchPublicProduct(slug: string, signal?: AbortSignal): Promise<Product> {
   const encodedSlug = encodeURIComponent(slug);
   const endpoints = [
-    \`\${PUBLIC_PRODUCTS_URL}/\${encodedSlug}\`,
-    \`/api/products/\${encodedSlug}\`,
+    PUBLIC_PRODUCTS_URL + '/' + encodedSlug,
+    '/api/products/' + encodedSlug,
   ];
   let lastError: unknown;
 
