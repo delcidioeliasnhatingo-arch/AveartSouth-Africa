@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Search, SlidersHorizontal } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Search, SlidersHorizontal } from 'lucide-react';
 import { Product } from '../types/index.ts';
 import { ProductCard } from '../components/ProductCard.tsx';
 import { FASHION_STYLES, getFashionStyle } from '../data/styleThemes.ts';
@@ -99,6 +99,7 @@ export const StyleExperienceView: React.FC<StyleExperienceViewProps> = ({
   }, []);
 
   const theme = getFashionStyle(styleSlug);
+  const styleIndex = theme ? FASHION_STYLES.findIndex((item) => item.slug === theme.slug) : -1;
   const styleProducts = useMemo(() => {
     if (!theme) return [];
     const tag = 'style:' + theme.slug;
@@ -131,13 +132,16 @@ export const StyleExperienceView: React.FC<StyleExperienceViewProps> = ({
     return result;
   }, [styleProducts, search, category, sort]);
 
+  const scrollToProducts = () => document.getElementById('aveart-style-products')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
   if (!styleSlug) {
     return (
       <div className="aveart-style-directory">
         <section className="aveart-style-directory-intro">
           <p className="aveart-style-eyebrow">AVEART / STYLE EDITION</p>
           <h1>One wardrobe.<br /><em>Many expressions.</em></h1>
-          <p>Explore every style edition. Choose a point of view, then discover the pieces selected for it.</p>
+          <p>Eight considered worlds. Each with its own point of view, atmosphere and way to wear the AVEART collection.</p>
+          <span className="aveart-style-directory-count">08 WORLDS / ONE AVEART</span>
         </section>
         <div className="aveart-style-directory-grid">
           {FASHION_STYLES.map((style, index) => (
@@ -145,6 +149,7 @@ export const StyleExperienceView: React.FC<StyleExperienceViewProps> = ({
               key={style.slug}
               type="button"
               className={'aveart-style-directory-card aveart-style-tile--' + style.layout}
+              data-style={style.slug}
               style={{ background: style.palette.preview, color: style.palette.text }}
               onClick={() => onNavigate('style', style.slug)}
             >
@@ -152,7 +157,7 @@ export const StyleExperienceView: React.FC<StyleExperienceViewProps> = ({
               <span className="aveart-style-directory-index">{String(index + 1).padStart(2, '0')} / STYLE EDITION</span>
               <strong>{style.title}</strong>
               <span>{style.tagline}</span>
-              <span className="aveart-style-directory-link">Enter this style <ArrowRight size={15} /></span>
+              <span className="aveart-style-directory-link">Enter this world <ArrowUpRight size={15} /></span>
             </button>
           ))}
         </div>
@@ -185,51 +190,99 @@ export const StyleExperienceView: React.FC<StyleExperienceViewProps> = ({
         '--style-border': theme.palette.border,
       } as React.CSSProperties}
     >
-      <section className="aveart-style-hero">
-        <div className="aveart-style-hero-copy">
-          <button type="button" className="aveart-style-back" onClick={() => onNavigate('styles')}>
-            <ArrowLeft size={14} /> All styles
-          </button>
-          <p className="aveart-style-eyebrow">{theme.eyebrow}</p>
-          <p className="aveart-style-edition">AVEART / STYLE EDITION</p>
+      <div className="aveart-style-world-index">
+        <span>STYLE EDITION / 0{styleIndex + 1} OF 08</span>
+        <span>{theme.title.toUpperCase()} — {theme.eyebrow}</span>
+        <button type="button" onClick={() => onNavigate('styles')}>All style worlds <ArrowUpRight size={13} /></button>
+      </div>
+
+      <section className={'aveart-world-hero aveart-world-hero--' + theme.layout}>
+        <div className="aveart-world-hero-copy">
+          <p className="aveart-world-kicker">AVEART / {theme.title.toUpperCase()}</p>
           <h1>{theme.headline}</h1>
-          <p className="aveart-style-description">{theme.description}</p>
-          <button type="button" className="aveart-style-shop-button" onClick={() => document.getElementById('aveart-style-products')?.scrollIntoView({ behavior: 'smooth' })}>
+          <p className="aveart-world-tagline">{theme.tagline}</p>
+          <p className="aveart-world-description">{theme.description}</p>
+          <button type="button" className="aveart-world-primary" onClick={scrollToProducts}>
             Discover the edit <ArrowRight size={15} />
           </button>
+          <span className="aveart-world-caption">A wardrobe with its own point of view.</span>
         </div>
-        <div className="aveart-style-hero-art" aria-hidden="true">
-          <img src={theme.heroImage} alt="" loading="eager" decoding="async" style={{ objectPosition: theme.imagePosition }} />
-          <span className="aveart-style-art-index">0{FASHION_STYLES.findIndex((item) => item.slug === theme.slug) + 1} / 08</span>
-          <span className="aveart-style-art-name">{theme.title}</span>
-          <span className="aveart-style-art-mark">A.</span>
-        </div>
-      </section>
-
-      <section className="aveart-style-switcher" aria-label="Explore another style">
-        <span>EXPLORE THE EDITS</span>
-        {FASHION_STYLES.map((style) => (
-          <button key={style.slug} type="button" className={style.slug === theme.slug ? 'active' : ''} onClick={() => onNavigate('style', style.slug)}>
-            {style.title}
-          </button>
-        ))}
-      </section>
-
-      <section id="aveart-style-products" className="aveart-style-products">
-        <div className="aveart-style-products-heading">
-          <div>
-            <p className="aveart-style-eyebrow">THE {theme.title.toUpperCase()} EDIT</p>
-            <h2>Selected for this style</h2>
-            <p>{styleProducts.length} pieces in this edit</p>
+        <div className="aveart-world-hero-visual">
+          <img src={theme.heroImage} alt={theme.title + ' fashion editorial'} loading="eager" fetchPriority="high" decoding="async" style={{ objectPosition: theme.imagePosition }} />
+          <div className="aveart-world-hero-image-note">
+            <span>0{styleIndex + 1}</span>
+            <span>{theme.title} / STYLE EDITION</span>
           </div>
-          <div className="aveart-style-controls">
-            <label className="aveart-style-search">
-              <Search size={15} />
-              <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search this style" />
-            </label>
+          <span className="aveart-world-hero-monogram" aria-hidden="true">A.</span>
+        </div>
+      </section>
+
+      <nav className="aveart-world-quick-nav" aria-label={theme.title + ' sections'}>
+        <span>EXPLORE THIS WORLD</span>
+        <button type="button" onClick={() => document.getElementById('aveart-world-story')?.scrollIntoView({ behavior: 'smooth' })}>The point of view</button>
+        <button type="button" onClick={scrollToProducts}>Shop the edit</button>
+        <button type="button" onClick={() => document.getElementById('aveart-world-lookbook')?.scrollIntoView({ behavior: 'smooth' })}>Lookbook</button>
+        <button type="button" onClick={() => onNavigate('catalog')}>Full collection <ArrowUpRight size={13} /></button>
+      </nav>
+
+      <section id="aveart-world-story" className="aveart-world-story">
+        <div className="aveart-world-story-copy">
+          <p className="aveart-world-kicker">THE {theme.title.toUpperCase()} POINT OF VIEW</p>
+          <h2>{theme.storyHeading}</h2>
+          <p>{theme.storyCopy}</p>
+          <div className="aveart-world-feature-tags">
+            {theme.featuredCategories.map((item) => <span key={item}>{item}</span>)}
+          </div>
+          <button type="button" className="aveart-world-text-link" onClick={scrollToProducts}>
+            Explore the pieces <ArrowRight size={15} />
+          </button>
+        </div>
+        <figure className="aveart-world-story-visual">
+          <img src={theme.detailImage} alt={theme.title + ' style details'} loading="lazy" decoding="async" />
+          <figcaption><span>01 / DETAILS</span><span>{theme.categoryIntro}</span></figcaption>
+        </figure>
+        <div className="aveart-world-story-index" aria-hidden="true">A / 0{styleIndex + 1}</div>
+      </section>
+
+      <section className="aveart-world-category-band" aria-label="Browse product categories">
+        <div>
+          <p className="aveart-world-kicker">A MORE PERSONAL EDIT</p>
+          <h2>Explore by category</h2>
+          <p>{theme.categoryIntro}</p>
+        </div>
+        <div className="aveart-world-category-links">
+          {categories.length > 1 ? categories.slice(1).map((item) => (
+            <button key={item} type="button" className={category === item ? 'active' : ''} onClick={() => { setCategory(item); scrollToProducts(); }}>
+              {item}<ArrowUpRight size={13} />
+            </button>
+          )) : (
+            <span>New categories will appear as products are added to this edit.</span>
+          )}
+          <button type="button" className="aveart-world-all-category" onClick={() => { setCategory('all'); scrollToProducts(); }}>
+            View all pieces <ArrowRight size={14} />
+          </button>
+        </div>
+      </section>
+
+      <section id="aveart-style-products" className="aveart-world-collection">
+        <div className="aveart-world-collection-heading">
+          <div>
+            <p className="aveart-world-kicker">THE {theme.title.toUpperCase()} COLLECTION</p>
+            <h2>Selected for this world.</h2>
+            <p>{styleProducts.length} pieces currently assigned to this edit</p>
+          </div>
+          <span className="aveart-world-collection-index">0{styleIndex + 1} <i /> 08</span>
+        </div>
+
+        <div className="aveart-world-toolbar">
+          <label className="aveart-style-search">
+            <Search size={15} />
+            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={'Search ' + theme.title.toLowerCase()} aria-label={'Search ' + theme.title} />
+          </label>
+          <div className="aveart-world-toolbar-right">
             <label className="aveart-style-select">
               <SlidersHorizontal size={14} />
-              <select value={category} onChange={(event) => setCategory(event.target.value)}>
+              <select value={category} onChange={(event) => setCategory(event.target.value)} aria-label="Filter by category">
                 {categories.map((item) => <option key={item} value={item}>{item === 'all' ? 'All categories' : item}</option>)}
               </select>
             </label>
@@ -258,12 +311,50 @@ export const StyleExperienceView: React.FC<StyleExperienceViewProps> = ({
             <h3>{styleProducts.length ? 'No pieces match these filters.' : 'This edit is being prepared.'}</h3>
             <p>{styleProducts.length
               ? 'Try another search or category to explore this style.'
-              : 'Products appear here when their style is assigned in the AVEART product panel.'}</p>
+              : 'Products appear here when their style is assigned in the AVEART product panel and made available in the public catalogue.'}</p>
             {styleProducts.length > 0 && (
               <button type="button" onClick={() => { setSearch(''); setCategory('all'); setSort('featured'); }}>Reset filters</button>
             )}
+            {!styleProducts.length && (
+              <button type="button" onClick={() => onNavigate('catalog')}>Explore the full catalogue <ArrowRight size={14} /></button>
+            )}
           </div>
         )}
+      </section>
+
+      <section id="aveart-world-lookbook" className="aveart-world-lookbook">
+        <div className="aveart-world-lookbook-heading">
+          <p className="aveart-world-kicker">A WAY TO WEAR IT</p>
+          <h2>See the style in a new light.</h2>
+          <p>Explore the mood, the textures and the combinations that define this edit.</p>
+        </div>
+        <div className="aveart-world-lookbook-grid">
+          <figure className="aveart-world-lookbook-main">
+            <img src={theme.detailImage} alt={theme.title + ' editorial lookbook'} loading="lazy" decoding="async" />
+            <figcaption><span>01 / THE MOOD</span><strong>{theme.title}, considered.</strong></figcaption>
+          </figure>
+          <figure className="aveart-world-lookbook-secondary">
+            <img src={theme.heroImage} alt={theme.title + ' collection inspiration'} loading="lazy" decoding="async" />
+            <figcaption><span>02 / THE EXPRESSION</span><strong>{theme.tagline}</strong></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="aveart-world-next">
+        <div>
+          <p className="aveart-world-kicker">THE AVEART STYLE EDITION</p>
+          <h2>One wardrobe.<br /><em>More than one point of view.</em></h2>
+        </div>
+        <div className="aveart-world-next-links">
+          {FASHION_STYLES.filter((style) => style.slug !== theme.slug).slice(0, 4).map((style) => (
+            <button key={style.slug} type="button" onClick={() => onNavigate('style', style.slug)}>
+              <span>{style.title}</span><ArrowUpRight size={15} />
+            </button>
+          ))}
+          <button type="button" className="aveart-world-all-styles" onClick={() => onNavigate('styles')}>
+            Explore all style worlds <ArrowRight size={15} />
+          </button>
+        </div>
       </section>
     </div>
   );
