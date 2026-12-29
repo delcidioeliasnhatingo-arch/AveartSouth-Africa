@@ -428,7 +428,7 @@ export const StyleExperienceView: React.FC<StyleExperienceViewProps> = ({
   );
 
   const renderLookbook = () => (
-    <section id="aveart-style-lookbook" className={'aveart-world-lookbook-template aveart-world-lookbook-' + theme.layout}>
+    <section id="aveart-style-lookbook" className={'aveart-world-lookbook-template aveart-world-lookbook-' + theme.layout + ' aveart-world-lookbook-' + theme.slug}>
       <div className="aveart-world-lookbook-heading">
         <div><p className="aveart-world-kicker">A WAY TO WEAR IT / {theme.title.toUpperCase()}</p><h2>{theme.slug === 'minimalist' ? <>A study in<br /><em>considered style.</em></> : theme.slug === 'streetwear' ? <>The look is<br /><em>the attitude.</em></> : theme.slug === 'old-money' ? <>The art of<br /><em>understatement.</em></> : theme.slug === 'y2k' ? <>A little more<br /><em>personality.</em></> : theme.slug === 'elegant-chic' ? <>The finishing<br /><em>touch.</em></> : theme.slug === 'casual' ? <>Naturally<br /><em>put together.</em></> : theme.slug === 'business-casual' ? <>Made for every<br /><em>part of your day.</em></> : <>Find your<br /><em>own rhythm.</em></>}</h2></div>
         <p>{theme.storyCopy}</p>
@@ -442,7 +442,7 @@ export const StyleExperienceView: React.FC<StyleExperienceViewProps> = ({
   );
 
   const renderCollection = () => (
-    <section id="aveart-style-products" className={'aveart-world-collection-template aveart-world-products-' + theme.layout}>
+    <section id="aveart-style-products" className={'aveart-world-collection-template aveart-world-products-' + theme.layout + ' aveart-world-products-' + theme.slug}>
       <div className="aveart-world-collection-heading">
         <div>
           <p className="aveart-world-kicker">THE {theme.title.toUpperCase()} COLLECTION</p>
