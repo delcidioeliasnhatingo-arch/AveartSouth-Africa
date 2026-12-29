@@ -2490,7 +2490,7 @@
 .aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] .text-[#87977D] {
   color: var(--style-accent) !important;
 }
-.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] .bg-rose-50\\/70 {
+.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] [class*="bg-rose-50"] {
   background: var(--style-surface) !important;
   border-color: var(--style-border) !important;
 }
