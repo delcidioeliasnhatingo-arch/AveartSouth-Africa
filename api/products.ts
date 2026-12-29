@@ -83,8 +83,9 @@ function normalizeProduct(raw: any, includeGallery = false) {
   const totalStock = Number(product.total_stock ?? product.stock_quantity ?? product.stock ?? product.inventory_quantity ?? 0) || variantStock;
   const title = String(product.title ?? product.name ?? "AVEART Product");
   const fallbackSlug = title.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const baseSlug = String(product.slug || fallbackSlug);
   const idSuffix = String(product.id ?? "").replace(/-/g, "").slice(-6).toLowerCase();
-  const slug = String(product.slug || (idSuffix ? `${fallbackSlug}-${idSuffix}` : fallbackSlug));
+  const slug = idSuffix ? `${baseSlug}-${idSuffix}` : baseSlug;
 
   const cleanProduct = { ...product };
   delete cleanProduct.imageUrl;
@@ -123,19 +124,15 @@ export default async function handler(req: any, res: any) {
     // Read the public catalogue straight from PostgREST. Avoid the old RPC/Cloudflare
     // proxy path, which was timing out while serializing large base64 product images.
     // The gallery JSON is excluded to avoid sending duplicate image payloads; the primary image URL is retained.
-    // Use the narrowly-scoped SECURITY DEFINER RPC. The anon role must not
-    // receive SELECT on public.products, because that table contains private fields.
-    const response = await fetch(`${supabaseUrl}/rest/v1/rpc/get_public_products`, {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        apikey: supabaseKey,
-        Authorization: `Bearer ${supabaseKey}`,
-      },
-      body: JSON.stringify({ product_id: null }),
+    const query = new URLSearchParams({
+      select: "id,name,slug,description,description_sections,category,gender,price,stock,sku,status,image_url,sizes,colors,variants,color_variants,tags,created_at",
+      status: "in.(active,ativo,published)",
+      order: "created_at.desc",
+    });
+    const response = await fetch(`${supabaseUrl}/rest/v1/products?${query.toString()}`, {
+      headers: { Accept: "application/json", apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` },
       cache: "no-store",
-    });;
+    });
     const responseText = await response.text();
     if (!response.ok) throw new Error(`Supabase products query returned ${response.status}: ${responseText.slice(0, 400)}`);
     const payload = JSON.parse(responseText);

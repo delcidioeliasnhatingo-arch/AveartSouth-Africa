@@ -69,7 +69,7 @@ function normalizeProduct(raw: any) {
     title: product.title ?? product.name ?? "",
     description: descriptionForProduct(product),
     images: Array.isArray(product.images) ? product.images.filter((image: any) => typeof image === "string" && image.trim()) : (product.imageUrl || product.image_url ? [product.imageUrl || product.image_url] : []),
-    slug: product.slug || (String(product.name ?? product.title ?? product.id ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + String(product.id ?? "").replace(/-/g, "").slice(-6).toLowerCase()),
+    slug: (String(product.slug || String(product.name ?? product.title ?? product.id ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")) + "-" + String(product.id ?? "").replace(/-/g, "").slice(-6).toLowerCase()),
     base_price: Number(product.base_price ?? product.price ?? 0),
     primary_image: product.primary_image ?? product.imageUrl ?? product.image_url ?? (Array.isArray(product.images) ? product.images[0] : ""),
     total_stock: totalStock,
@@ -105,19 +105,18 @@ export default async function handler(req: any, res: any) {
     const supabaseKey = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || "";
     if (!supabaseUrl || !supabaseKey) throw new Error("Supabase public configuration is missing.");
 
-    // Resolve the product through the same public-only RPC as the catalogue.
-    // This avoids granting anonymous users direct table access.
-    const response = await fetch(`${supabaseUrl}/rest/v1/rpc/get_public_products`, {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        apikey: supabaseKey,
-        Authorization: `Bearer ${supabaseKey}`,
-      },
-      body: JSON.stringify({ product_id: slug }),
+    const columns = "id,name,slug,description,description_sections,category,price,stock,sku,status,image_url,images,sizes,colors,variants,color_variants,created_at";
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(slug);
+    const query = new URLSearchParams({
+      select: columns,
+      status: "in.(active,ativo,published)",
+      ...(isUuid ? { id: `eq.${slug}` } : { slug: `eq.${slug}` }),
+      limit: "1",
+    });
+    const response = await fetch(`${supabaseUrl}/rest/v1/products?${query.toString()}`, {
+      headers: { Accept: "application/json", apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` },
       cache: "no-store",
-    });;
+    });
     const responseText = await response.text();
     if (!response.ok) throw new Error(`Supabase product query returned ${response.status}: ${responseText.slice(0, 400)}`);
     const rows = JSON.parse(responseText);
