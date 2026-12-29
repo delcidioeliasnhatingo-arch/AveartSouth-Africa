@@ -1569,3 +1569,17 @@ footer.aveart-reference-footer {
   .aveart-style-product-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
   .aveart-style-page .aveart-reference-product-card > div:last-child { padding: 8px !important; }
 }
+
+
+/* Style themes override the base AVEART footer as well as the catalogue shell. */
+.aveart-store-theme #aveart-footer.aveart-reference-footer {
+  background: var(--style-surface) !important;
+  color: var(--style-text) !important;
+}
+.aveart-store-theme #aveart-footer .aveart-footer-wordmark,
+.aveart-store-theme #aveart-footer .aveart-footer-column h3 { color: var(--style-text) !important; }
+.aveart-store-theme #aveart-footer .aveart-footer-column > button,
+.aveart-store-theme #aveart-footer .aveart-footer-brand > p,
+.aveart-store-theme #aveart-footer .aveart-footer-bottom,
+.aveart-store-theme #aveart-footer .aveart-footer-bottom > span { color: var(--style-muted) !important; }
+.aveart-store-theme #aveart-footer .aveart-footer-bottom { border-color: var(--style-border) !important; }
