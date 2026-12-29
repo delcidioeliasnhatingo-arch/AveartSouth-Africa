@@ -136,8 +136,8 @@ export const StyleExperienceView: React.FC<StyleExperienceViewProps> = ({
       <div className="aveart-style-directory">
         <section className="aveart-style-directory-intro">
           <p className="aveart-style-eyebrow">AVEART / STYLE EDITION</p>
-          <h1>Find the style that feels like you.</h1>
-          <p>One store. Different points of view. Explore the edits and discover the pieces that match your own expression.</p>
+          <h1>One wardrobe.<br /><em>Many expressions.</em></h1>
+          <p>Explore every style edition. Choose a point of view, then discover the pieces selected for it.</p>
         </section>
         <div className="aveart-style-directory-grid">
           {FASHION_STYLES.map((style, index) => (
@@ -148,6 +148,7 @@ export const StyleExperienceView: React.FC<StyleExperienceViewProps> = ({
               style={{ background: style.palette.preview, color: style.palette.text }}
               onClick={() => onNavigate('style', style.slug)}
             >
+              <img src={style.heroImage} alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ objectPosition: style.imagePosition }} />
               <span className="aveart-style-directory-index">{String(index + 1).padStart(2, '0')} / STYLE EDITION</span>
               <strong>{style.title}</strong>
               <span>{style.tagline}</span>
@@ -198,7 +199,8 @@ export const StyleExperienceView: React.FC<StyleExperienceViewProps> = ({
           </button>
         </div>
         <div className="aveart-style-hero-art" aria-hidden="true">
-          <span className="aveart-style-art-index">0{FASHION_STYLES.findIndex((item) => item.slug === theme.slug) + 1}</span>
+          <img src={theme.heroImage} alt="" loading="eager" decoding="async" style={{ objectPosition: theme.imagePosition }} />
+          <span className="aveart-style-art-index">0{FASHION_STYLES.findIndex((item) => item.slug === theme.slug) + 1} / 08</span>
           <span className="aveart-style-art-name">{theme.title}</span>
           <span className="aveart-style-art-mark">A.</span>
         </div>
@@ -256,7 +258,7 @@ export const StyleExperienceView: React.FC<StyleExperienceViewProps> = ({
             <h3>{styleProducts.length ? 'No pieces match these filters.' : 'This edit is being prepared.'}</h3>
             <p>{styleProducts.length
               ? 'Try another search or category to explore this style.'
-              : 'Products will appear here as soon as this style is assigned to them in the AVEART product panel.'}</p>
+              : 'Products appear here when their style is assigned in the AVEART product panel.'}</p>
             {styleProducts.length > 0 && (
               <button type="button" onClick={() => { setSearch(''); setCategory('all'); setSort('featured'); }}>Reset filters</button>
             )}
