@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight, Truck, ShieldCheck, Heart } from 'lucide-react';
 import { Product } from '../types/index.ts';
 import { ProductCard } from '../components/ProductCard.tsx';
+import { FASHION_STYLES } from '../data/styleThemes.ts';
 
 import heroImage from '../assets/images/Editorial streetwear com duplas e sombras diagonais.png';
 const womenImage = 'https://www.kassandrajade.com/cdn/shop/files/Generated_Image_April_11_2026_-_11_56PM_1.jpg?v=1776069022&width=1500';
@@ -242,6 +243,31 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
             <span className="aveart-category-overlay" />
             <span className="aveart-category-copy"><strong>Accessories</strong><span>↗</span></span>
           </button>
+        </div>
+      </section>
+
+
+      <section className="aveart-reference-section aveart-style-discovery" aria-labelledby="aveart-explore-styles">
+        <div className="aveart-section-heading">
+          <div><p className="aveart-eyebrow">Find your aesthetic</p><h2 id="aveart-explore-styles">Explore by Style</h2></div>
+          <button className="aveart-text-link" onClick={() => onNavigate('styles')}>Explore all styles ↗</button>
+        </div>
+        <div className="aveart-style-discovery-grid">
+          {FASHION_STYLES.map((style, index) => (
+            <button
+              key={style.slug}
+              type="button"
+              className={`aveart-style-discovery-card aveart-style-tile--${style.layout}`}
+              style={{ background: style.palette.preview, color: style.palette.text }}
+              onClick={() => onNavigate('style', style.slug)}
+            >
+              <span className="aveart-style-tile-index">{String(index + 1).padStart(2, '0')}</span>
+              <span className="aveart-style-tile-label">{style.eyebrow}</span>
+              <strong>{style.title}</strong>
+              <span className="aveart-style-tile-tagline">{style.tagline}</span>
+              <span className="aveart-style-tile-link">Explore style ↗</span>
+            </button>
+          ))}
         </div>
       </section>
 

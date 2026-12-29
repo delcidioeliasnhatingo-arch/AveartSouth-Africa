@@ -10,6 +10,7 @@ import { trackStoreActivity } from './utils/storeActivity.ts';
 
 const HomeView = React.lazy(() => import('./views/HomeView.tsx').then((m) => ({ default: m.HomeView })));
 const CatalogView = React.lazy(() => import('./views/CatalogView.tsx').then((m) => ({ default: m.CatalogView })));
+const StyleExperienceView = React.lazy(() => import('./views/StyleExperienceView.tsx').then((m) => ({ default: m.StyleExperienceView })));
 const ProductDetailView = React.lazy(() => import('./views/ProductDetailView.tsx').then((m) => ({ default: m.ProductDetailView })));
 const CheckoutView = React.lazy(() => import('./views/CheckoutView.tsx').then((m) => ({ default: m.CheckoutView })));
 const OrderConfirmationView = React.lazy(() => import('./views/OrderConfirmationView.tsx').then((m) => ({ default: m.OrderConfirmationView })));
@@ -52,6 +53,8 @@ export default function App() {
     window.location.pathname.replace(/\/+$/, '') === '/payment-return' ? 'payment-return' : 'home'
   );
   const [viewParam, setViewParam] = useState<string | undefined>(undefined);
+  const [previousView, setPreviousView] = useState<string>('catalog');
+  const [previousParam, setPreviousParam] = useState<string | undefined>(undefined);
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
 
   // Scroll to top on view change
@@ -65,6 +68,10 @@ export default function App() {
   };
 
   const handleSelectProduct = (slug: string) => {
+    if (currentView !== 'product') {
+      setPreviousView(currentView);
+      setPreviousParam(viewParam);
+    }
     setCurrentView('product');
     setViewParam(slug);
   };
@@ -74,13 +81,18 @@ export default function App() {
     setCurrentView('confirmation');
   };
 
+  const activeThemeSlug = currentView === 'style'
+    ? viewParam
+    : currentView === 'product' && previousView === 'style' ? previousParam : undefined;
+  const themeClassName = activeThemeSlug ? `aveart-store-theme aveart-style-${activeThemeSlug}` : '';
+
   return (
     <AuthProvider>
       <CartProvider>
         <ActivityHeartbeat currentView={currentView} viewParam={viewParam} />
-        <div className="min-h-screen w-full flex flex-col bg-[#F8FAFC] text-[#0F172A] overflow-x-hidden">
+        <div className={`min-h-screen w-full flex flex-col bg-[#F8FAFC] text-[#0F172A] overflow-x-hidden ${themeClassName}`}>
           <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-white focus:px-4 focus:py-3 focus:text-black focus:shadow-lg">Skip to content</a>
-          <Navbar currentView={currentView} currentParam={viewParam} onNavigate={handleNavigate} />
+          <Navbar currentView={currentView === 'product' && previousView === 'style' ? 'style' : currentView} currentParam={currentView === 'product' && previousView === 'style' ? previousParam : viewParam} onNavigate={handleNavigate} />
 
           <main id="main-content" tabIndex={-1} className="flex-1 w-full outline-none">
             <React.Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center text-sm text-slate-500">Loading collection…</div>}>
@@ -90,6 +102,14 @@ export default function App() {
 
             {currentView === 'home' && (
               <HomeView onNavigate={handleNavigate} onBuyNow={() => setCurrentView('checkout')} />
+            )}
+
+            {currentView === 'styles' && (
+              <StyleExperienceView onNavigate={handleNavigate} onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
+            )}
+
+            {currentView === 'style' && (
+              <StyleExperienceView styleSlug={viewParam} onNavigate={handleNavigate} onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
             )}
 
             {currentView === 'catalog' && (
@@ -115,7 +135,7 @@ export default function App() {
             {currentView === 'product' && viewParam && (
               <ProductDetailView
                 slug={viewParam}
-                onBack={() => setCurrentView('catalog')}
+                onBack={() => { setCurrentView(previousView || 'catalog'); setViewParam(previousParam); }}
                 onSelectProduct={handleSelectProduct}
                 onNavigateToCategory={(cat) => handleNavigate('catalog_category', cat)}
                 onBuyNow={() => setCurrentView('checkout')}

@@ -29,6 +29,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, currentParam, onNav
   const navItems = [
     { label: 'Home', view: 'home', active: currentView === 'home' },
     { label: 'Shop all', view: 'catalog', active: isShopActive },
+    { label: 'Styles', view: 'styles', active: currentView === 'styles' || currentView === 'style' },
     { label: 'Women', view: 'catalog_gender', param: 'women', active: currentView === 'catalog_gender' && currentParam === 'women' },
     { label: 'Men', view: 'catalog_gender', param: 'men', active: currentView === 'catalog_gender' && currentParam === 'men' },
     { label: 'Our story', view: 'atelier', active: currentView === 'atelier' },
