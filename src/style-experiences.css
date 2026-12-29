@@ -2442,8 +2442,8 @@
   background: var(--style-text) !important;
   color: var(--style-surface) !important;
 }
-.aveart-store-theme .aveart-style-checkout .text-[#65775D],
-.aveart-store-theme .aveart-style-checkout .text-[#87977D] {
+.aveart-store-theme .aveart-style-checkout [class*="text-[#65775D]"],
+.aveart-store-theme .aveart-style-checkout [class*="text-[#87977D]"] {
   color: var(--style-accent) !important;
 }
 .aveart-store-theme .aveart-style-checkout .bg-rose-50 {
@@ -2486,8 +2486,8 @@
   background: var(--style-text) !important;
   color: var(--style-surface) !important;
 }
-.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] .text-[#65775D],
-.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] .text-[#87977D] {
+.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] [class*="text-[#65775D]"],
+.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] [class*="text-[#87977D]"] {
   color: var(--style-accent) !important;
 }
 .aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] [class*="bg-rose-50"] {
