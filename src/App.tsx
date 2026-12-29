@@ -56,6 +56,7 @@ export default function App() {
   const [viewParam, setViewParam] = useState<string | undefined>(undefined);
   const [previousView, setPreviousView] = useState<string>('catalog');
   const [previousParam, setPreviousParam] = useState<string | undefined>(undefined);
+  const [styleContextSlug, setStyleContextSlug] = useState<string | undefined>(undefined);
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
 
   useEffect(() => {
@@ -63,6 +64,11 @@ export default function App() {
   }, [currentView, viewParam]);
 
   const handleNavigate = (view: string, param?: string) => {
+    if (view === 'style' && param) {
+      setStyleContextSlug(param);
+    } else if (view === 'home' || view === 'styles' || view === 'admin' || view === 'payment-return') {
+      setStyleContextSlug(undefined);
+    }
     setCurrentView(view);
     setViewParam(param);
   };
@@ -81,9 +87,10 @@ export default function App() {
     setCurrentView('confirmation');
   };
 
-  const activeThemeSlug = currentView === 'style'
-    ? viewParam
-    : currentView === 'product' && previousView === 'style' ? previousParam : undefined;
+  // Preserve the selected editorial world through product details, the shared bag,
+  // checkout, confirmation, account and order tracking. It is cleared only when the
+  // shopper deliberately returns to the main AVEART home or all-styles directory.
+  const activeThemeSlug = styleContextSlug;
   const activeTheme = activeThemeSlug ? getFashionStyle(activeThemeSlug) : undefined;
   const themeClassName = activeThemeSlug ? 'aveart-store-theme aveart-style-' + activeThemeSlug : '';
   const themeVariables = activeTheme ? {
@@ -105,6 +112,7 @@ export default function App() {
           <Navbar
             currentView={currentView === 'product' && previousView === 'style' ? 'style' : currentView}
             currentParam={currentView === 'product' && previousView === 'style' ? previousParam : viewParam}
+            styleSlug={activeThemeSlug}
             onNavigate={handleNavigate}
           />
 
@@ -112,7 +120,7 @@ export default function App() {
             <React.Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center text-sm text-slate-500">Loading collection…</div>}>
               <div key={currentView + ':' + (viewParam || '')} className="aveart-page-transition">
                 {currentView === 'payment-return' && (
-                  <PaymentReturnView onNavigateHome={() => setCurrentView('home')} />
+                  <PaymentReturnView onNavigateHome={() => handleNavigate('home')} />
                 )}
                 {currentView === 'home' && (
                   <HomeView onNavigate={handleNavigate} onBuyNow={() => setCurrentView('checkout')} />
@@ -148,12 +156,14 @@ export default function App() {
                   />
                 )}
                 {currentView === 'checkout' && (
-                  <CheckoutView onBackToBag={() => setCurrentView('catalog')} onOrderComplete={handleOrderComplete} />
+                  <div className="aveart-style-checkout">
+                    <CheckoutView onBackToBag={() => setCurrentView('catalog')} onOrderComplete={handleOrderComplete} />
+                  </div>
                 )}
                 {currentView === 'confirmation' && confirmedOrder && (
                   <OrderConfirmationView
                     order={confirmedOrder}
-                    onNavigateHome={() => setCurrentView('home')}
+                    onNavigateHome={() => handleNavigate('home')}
                     onTrackOrder={(num) => handleNavigate('track', num)}
                   />
                 )}
@@ -164,13 +174,13 @@ export default function App() {
                   <OrderTrackingView initialOrderNumber={viewParam} />
                 )}
                 {currentView === 'policy' && (
-                  <PolicyView initialTab={viewParam || 'shipping'} onNavigateCatalog={() => setCurrentView('catalog')} />
+                  <PolicyView initialTab={viewParam || 'shipping'} onNavigateCatalog={() => handleNavigate('catalog')} />
                 )}
                 {currentView === 'atelier' && (
-                  <AtelierView onNavigateCatalog={() => setCurrentView('catalog')} />
+                  <AtelierView onNavigateCatalog={() => handleNavigate('catalog')} />
                 )}
                 {currentView === 'admin' && (
-                  <AdminHubView onNavigateHome={() => setCurrentView('home')} />
+                  <AdminHubView onNavigateHome={() => handleNavigate('home')} />
                 )}
               </div>
             </React.Suspense>

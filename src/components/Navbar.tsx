@@ -8,16 +8,17 @@ import { getFashionStyle } from '../data/styleThemes.ts';
 interface NavbarProps {
   currentView: string;
   currentParam?: string;
+  styleSlug?: string;
   onNavigate: (view: string, param?: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ currentView, currentParam, onNavigate }) => {
+export const Navbar: React.FC<NavbarProps> = ({ currentView, currentParam, styleSlug, onNavigate }) => {
   const { user } = useAuth();
   const { openDrawer, totalItemCount } = useCart();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
-  const activeStyle = currentView === 'style' ? getFashionStyle(currentParam) : undefined;
+  const activeStyle = getFashionStyle(styleSlug) || (currentView === 'style' ? getFashionStyle(currentParam) : undefined);
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
@@ -38,11 +39,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, currentParam, onNav
     { label: 'Delivery', view: 'policy', param: 'shipping', active: currentView === 'policy' && (!currentParam || currentParam === 'shipping') },
   ];
   const styleNavItems = activeStyle ? [
-    { label: 'The edit', view: 'style', param: activeStyle.slug, active: true },
-    { label: 'Shop all', view: 'catalog', active: false },
+    { label: 'The edit', view: 'style', param: activeStyle.slug, active: currentView === 'style' },
+    { label: 'Shop all', view: 'catalog', active: isShopActive },
     { label: 'All styles', view: 'styles', active: false },
-    { label: 'Women', view: 'catalog_gender', param: 'women', active: false },
-    { label: 'Men', view: 'catalog_gender', param: 'men', active: false },
+    { label: 'Women', view: 'catalog_gender', param: 'women', active: currentView === 'catalog_gender' && currentParam === 'women' },
+    { label: 'Men', view: 'catalog_gender', param: 'men', active: currentView === 'catalog_gender' && currentParam === 'men' },
   ] : [];
   const navItems = activeStyle ? styleNavItems : standardNavItems;
 

@@ -1,0 +1,81 @@
+/* A style world stays present through the shared AVEART checkout. */
+.aveart-style-checkout {
+  min-height: 60vh;
+  padding: 1px 0 28px;
+  background: var(--style-bg);
+  color: var(--style-text);
+}
+.aveart-style-checkout .bg-white {
+  border-color: var(--style-border) !important;
+  border-radius: 2px !important;
+  background: var(--style-surface) !important;
+  color: var(--style-text) !important;
+  box-shadow: 0 8px 24px rgba(40,34,27,.035) !important;
+}
+.aveart-style-checkout .bg-slate-50,
+.aveart-style-checkout .bg-slate-100 {
+  background: color-mix(in srgb, var(--style-bg) 72%, var(--style-surface)) !important;
+}
+.aveart-style-checkout .border-slate-100,
+.aveart-style-checkout .border-slate-200,
+.aveart-style-checkout .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--style-border) !important;
+}
+.aveart-style-checkout h2,
+.aveart-style-checkout h3,
+.aveart-style-checkout h4,
+.aveart-style-checkout .text-slate-900,
+.aveart-style-checkout .text-slate-800,
+.aveart-style-checkout .text-slate-700 {
+  color: var(--style-text) !important;
+}
+.aveart-style-checkout .text-slate-600,
+.aveart-style-checkout .text-slate-500 {
+  color: var(--style-muted) !important;
+}
+.aveart-style-checkout input,
+.aveart-style-checkout select,
+.aveart-style-checkout textarea {
+  border-color: var(--style-border) !important;
+  border-radius: 2px !important;
+  background: var(--style-bg) !important;
+  color: var(--style-text) !important;
+  box-shadow: none !important;
+}
+.aveart-style-checkout input:focus,
+.aveart-style-checkout select:focus,
+.aveart-style-checkout textarea:focus {
+  border-color: var(--style-accent) !important;
+  outline: 1px solid var(--style-accent) !important;
+  outline-offset: 1px;
+}
+.aveart-style-checkout form > button[type="submit"],
+.aveart-style-checkout .max-w-3xl > button {
+  min-height: 50px;
+  border: 1px solid var(--style-accent) !important;
+  border-radius: 2px !important;
+  background: var(--style-accent) !important;
+  color: var(--style-accent-text) !important;
+  box-shadow: none !important;
+  letter-spacing: .12em;
+  transition: transform .25s ease, opacity .25s ease, background .25s ease;
+}
+.aveart-style-checkout form > button[type="submit"]:hover,
+.aveart-style-checkout .max-w-3xl > button:hover {
+  transform: translateY(-1px);
+  opacity: .88;
+}
+.aveart-style-checkout .text-\[\#65775D\] {
+  color: var(--style-accent) !important;
+}
+@media (max-width: 640px) {
+  .aveart-style-checkout > .max-w-7xl {
+    padding: 20px 14px 32px;
+  }
+  .aveart-style-checkout .bg-white {
+    padding: 16px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aveart-style-checkout button { transition: none !important; }
+}
