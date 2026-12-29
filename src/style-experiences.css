@@ -2377,3 +2377,144 @@
   .aveart-style-global-header[data-style="y2k"] .aveart-style-nav-link { min-height: 30px; padding: 0 9px; }
   .aveart-style-page--distinct .aveart-world-category-label { min-height: 51px; }
 }
+
+
+/* Shared commerce surfaces follow the active editorial world without touching logic. */
+.aveart-store-theme .aveart-style-checkout {
+  min-height: 65vh;
+  background: var(--style-bg);
+  color: var(--style-text);
+}
+.aveart-store-theme .aveart-style-checkout > div {
+  color: var(--style-text);
+}
+.aveart-store-theme .aveart-style-checkout h2,
+.aveart-store-theme .aveart-style-checkout h3,
+.aveart-store-theme .aveart-style-checkout h4,
+.aveart-store-theme .aveart-style-checkout .text-slate-900,
+.aveart-store-theme .aveart-style-checkout .text-gray-900 {
+  color: var(--style-text) !important;
+}
+.aveart-store-theme .aveart-style-checkout .text-slate-700,
+.aveart-store-theme .aveart-style-checkout .text-slate-600,
+.aveart-store-theme .aveart-style-checkout .text-slate-500 {
+  color: var(--style-muted) !important;
+}
+.aveart-store-theme .aveart-style-checkout .bg-white {
+  background: var(--style-surface) !important;
+}
+.aveart-store-theme .aveart-style-checkout .bg-slate-50,
+.aveart-store-theme .aveart-style-checkout .bg-slate-100 {
+  background: color-mix(in srgb, var(--style-bg) 74%, var(--style-surface)) !important;
+}
+.aveart-store-theme .aveart-style-checkout .border-slate-200,
+.aveart-store-theme .aveart-style-checkout .border-slate-100 {
+  border-color: var(--style-border) !important;
+}
+.aveart-store-theme .aveart-style-checkout input,
+.aveart-store-theme .aveart-style-checkout textarea,
+.aveart-store-theme .aveart-style-checkout select {
+  color: var(--style-text) !important;
+  border-color: var(--style-border) !important;
+  border-radius: 2px !important;
+  box-shadow: none;
+}
+.aveart-store-theme .aveart-style-checkout input:focus,
+.aveart-store-theme .aveart-style-checkout textarea:focus,
+.aveart-store-theme .aveart-style-checkout select:focus {
+  border-color: var(--style-accent) !important;
+  --tw-ring-color: var(--style-accent) !important;
+}
+.aveart-store-theme .aveart-style-checkout input::placeholder,
+.aveart-store-theme .aveart-style-checkout textarea::placeholder {
+  color: var(--style-muted);
+  opacity: .72;
+}
+.aveart-store-theme .aveart-style-checkout button[class*="bg-[#87977D]"],
+.aveart-store-theme .aveart-style-checkout button[class*="bg-[#65775D]"] {
+  background: var(--style-accent) !important;
+  color: var(--style-accent-text) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.aveart-store-theme .aveart-style-checkout button[class*="bg-[#87977D]"]:hover,
+.aveart-store-theme .aveart-style-checkout button[class*="bg-[#65775D]"]:hover {
+  background: var(--style-text) !important;
+  color: var(--style-surface) !important;
+}
+.aveart-store-theme .aveart-style-checkout .text-[#65775D],
+.aveart-store-theme .aveart-style-checkout .text-[#87977D] {
+  color: var(--style-accent) !important;
+}
+.aveart-store-theme .aveart-style-checkout .bg-rose-50 {
+  background: color-mix(in srgb, var(--style-surface) 70%, #f5e8e5) !important;
+}
+.aveart-store-theme .aveart-style-checkout .border-rose-200 {
+  border-color: color-mix(in srgb, var(--style-border) 60%, #d8aaa1) !important;
+}
+.aveart-store-theme .aveart-style-checkout .shadow-sm,
+.aveart-store-theme .aveart-style-checkout .shadow-lg {
+  box-shadow: 0 8px 28px rgba(40,34,27,.045) !important;
+}
+.aveart-store-theme .aveart-style-checkout .rounded-2xl,
+.aveart-store-theme .aveart-style-checkout .rounded-xl {
+  border-radius: 2px !important;
+}
+
+/* Shopping bag: keep controls, totals and discount behavior, soften the shared chrome. */
+.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] .bg-slate-50 {
+  background: color-mix(in srgb, var(--style-bg) 72%, var(--style-surface)) !important;
+}
+.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] .border-slate-200,
+.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] .border-slate-100 {
+  border-color: var(--style-border) !important;
+}
+.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] .text-slate-900 {
+  color: var(--style-text) !important;
+}
+.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] .text-slate-500,
+.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] .text-slate-600 {
+  color: var(--style-muted) !important;
+}
+.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] button[class*="bg-[#87977D]"] {
+  background: var(--style-accent) !important;
+  color: var(--style-accent-text) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] button[class*="bg-[#87977D]"]:hover {
+  background: var(--style-text) !important;
+  color: var(--style-surface) !important;
+}
+.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] .text-[#65775D],
+.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] .text-[#87977D] {
+  color: var(--style-accent) !important;
+}
+.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] .bg-rose-50\\/70 {
+  background: var(--style-surface) !important;
+  border-color: var(--style-border) !important;
+}
+.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] input {
+  border-color: var(--style-border) !important;
+  border-radius: 2px !important;
+  background: var(--style-bg) !important;
+  color: var(--style-text) !important;
+}
+.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] input:focus {
+  --tw-ring-color: var(--style-accent) !important;
+}
+.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] .rounded-xl,
+.aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] .rounded-lg {
+  border-radius: 2px !important;
+}
+@media (max-width: 760px) {
+  .aveart-store-theme .aveart-style-checkout > div { padding: 24px 15px; }
+  .aveart-store-theme .aveart-style-checkout form > div,
+  .aveart-store-theme .aveart-style-checkout > div > div > div { padding: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aveart-store-theme .aveart-style-checkout *,
+  .aveart-store-theme [role="dialog"][aria-labelledby="shopping-bag-title"] * {
+    transition-duration: .01ms !important;
+  }
+}
