@@ -48,40 +48,6 @@ function inferAudience(product: any): 'women' | 'men' | 'unisex' | '' {
 }
 
 
-const PUBLIC_PRODUCTS_URL = 'https://aveart-products-public.delcidioeliasnhatingo.workers.dev/api/products';
-
-async function fetchPublicProduct(slug: string, signal?: AbortSignal): Promise<Product> {
-  const encodedSlug = encodeURIComponent(slug);
-  const endpoints = [
-    PUBLIC_PRODUCTS_URL + '/' + encodedSlug,
-    '/api/products/' + encodedSlug,
-  ];
-  let lastError: unknown;
-
-  for (const endpoint of endpoints) {
-    try {
-      const response = await fetch(endpoint, {
-        signal,
-        headers: { Accept: 'application/json' },
-      });
-      if (!response.ok) {
-        lastError = new Error('Product service returned HTTP ' + response.status);
-        continue;
-      }
-      const data = await response.json();
-      if (data && typeof data === 'object' && !Array.isArray(data) && !data.error) {
-        return data as Product;
-      }
-      lastError = new Error('Product service returned an invalid product response');
-    } catch (error: any) {
-      if (error?.name === 'AbortError') throw error;
-      lastError = error;
-    }
-  }
-
-  throw lastError instanceof Error ? lastError : new Error('Unable to load this product');
-}
-
 export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
   slug,
   onBack,
@@ -110,13 +76,13 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
   // 1. Fetch Product Details
   useEffect(() => {
-    const controller = new AbortController();
     setLoading(true);
-    setError(null);
-
-    fetchPublicProduct(slug, controller.signal)
+    fetch(`/api/products/${slug}`)
+      .then((res) => {
+        if (!res.ok) throw new Error('Product not found in fashion catalog.');
+        return res.json();
+      })
       .then((data) => {
-        if (controller.signal.aborted) return;
         setProduct(data);
         if (data.variants && data.variants.length > 0) {
           const primary = data.variants.find((variant: ProductVariant) => variant.is_primary === true || Number(variant.is_primary) === 1);
@@ -152,6 +118,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           setSelectedColor('');
         }
 
+        // Add to Recently Viewed in localStorage
         try {
           const stored = localStorage.getItem(RECENTLY_VIEWED_KEY);
           const slugs: string[] = stored ? JSON.parse(stored) : [];
@@ -162,13 +129,9 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         }
       })
       .catch((err) => {
-        if (!controller.signal.aborted) setError(err.message);
+        setError(err.message);
       })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
-
-    return () => controller.abort();
+      .finally(() => setLoading(false));
   }, [slug]);
 
   // 2. Fetch Recommendations based on current product and active recommendation type
@@ -184,7 +147,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         if (otherSlugs.length > 0) {
           Promise.all(
             otherSlugs.slice(0, 4).map((s) =>
-              fetchPublicProduct(s).catch(() => null)
+              fetch(`/api/products/${s}`).then((r) => (r.ok ? r.json() : null))
             )
           ).then((items) => {
             setRecentProducts(items.filter(Boolean));

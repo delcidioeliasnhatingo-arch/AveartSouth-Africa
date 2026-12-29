@@ -127,7 +127,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     setIsCalculating(true);
     try {
-      const res = await fetch('https://aveart-api.delcidioeliasnhatingo.workers.dev/api/cart/calculate', {
+      const res = await fetch('/api/cart/calculate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
