@@ -7,6 +7,7 @@ import { CartDrawer } from './components/CartDrawer.tsx';
 import { Order } from './types/index.ts';
 import { CookieConsent } from './components/CookieConsent.tsx';
 import { trackStoreActivity } from './utils/storeActivity.ts';
+import { getFashionStyle } from './data/styleThemes.ts';
 
 const HomeView = React.lazy(() => import('./views/HomeView.tsx').then((m) => ({ default: m.HomeView })));
 const CatalogView = React.lazy(() => import('./views/CatalogView.tsx').then((m) => ({ default: m.CatalogView })));
@@ -57,7 +58,6 @@ export default function App() {
   const [previousParam, setPreviousParam] = useState<string | undefined>(undefined);
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
 
-  // Scroll to top on view change
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [currentView, viewParam]);
@@ -84,103 +84,101 @@ export default function App() {
   const activeThemeSlug = currentView === 'style'
     ? viewParam
     : currentView === 'product' && previousView === 'style' ? previousParam : undefined;
-  const themeClassName = activeThemeSlug ? `aveart-store-theme aveart-style-${activeThemeSlug}` : '';
+  const activeTheme = activeThemeSlug ? getFashionStyle(activeThemeSlug) : undefined;
+  const themeClassName = activeThemeSlug ? 'aveart-store-theme aveart-style-' + activeThemeSlug : '';
+  const themeVariables = activeTheme ? {
+    '--style-bg': activeTheme.palette.background,
+    '--style-surface': activeTheme.palette.surface,
+    '--style-text': activeTheme.palette.text,
+    '--style-muted': activeTheme.palette.muted,
+    '--style-accent': activeTheme.palette.accent,
+    '--style-accent-text': activeTheme.palette.accentText,
+    '--style-border': activeTheme.palette.border,
+  } as React.CSSProperties : undefined;
 
   return (
     <AuthProvider>
       <CartProvider>
         <ActivityHeartbeat currentView={currentView} viewParam={viewParam} />
-        <div className={`min-h-screen w-full flex flex-col bg-[#F8FAFC] text-[#0F172A] overflow-x-hidden ${themeClassName}`}>
+        <div style={themeVariables} className={'min-h-screen w-full flex flex-col bg-[#F8FAFC] text-[#0F172A] overflow-x-hidden ' + themeClassName}>
           <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-white focus:px-4 focus:py-3 focus:text-black focus:shadow-lg">Skip to content</a>
-          <Navbar currentView={currentView === 'product' && previousView === 'style' ? 'style' : currentView} currentParam={currentView === 'product' && previousView === 'style' ? previousParam : viewParam} onNavigate={handleNavigate} />
+          <Navbar
+            currentView={currentView === 'product' && previousView === 'style' ? 'style' : currentView}
+            currentParam={currentView === 'product' && previousView === 'style' ? previousParam : viewParam}
+            onNavigate={handleNavigate}
+          />
 
           <main id="main-content" tabIndex={-1} className="flex-1 w-full outline-none">
             <React.Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center text-sm text-slate-500">Loading collection…</div>}>
-            <div key={`${currentView}:${viewParam || ''}`} className="aveart-page-transition">
-            {currentView === 'payment-return' && (
-              <PaymentReturnView onNavigateHome={() => setCurrentView('home')} />
-            )}
-
-            {currentView === 'home' && (
-              <HomeView onNavigate={handleNavigate} onBuyNow={() => setCurrentView('checkout')} />
-            )}
-
-            {currentView === 'styles' && (
-              <StyleExperienceView onNavigate={handleNavigate} onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
-            )}
-
-            {currentView === 'style' && (
-              <StyleExperienceView styleSlug={viewParam} onNavigate={handleNavigate} onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
-            )}
-
-            {currentView === 'catalog' && (
-              <CatalogView initialSearch={viewParam} onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
-            )}
-
-            {currentView === 'catalog_new' && (
-              <CatalogView onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
-            )}
-
-            {currentView === 'catalog_gender' && (
-              <CatalogView initialGender={viewParam as any} onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
-            )}
-
-            {currentView === 'catalog_sale' && (
-              <CatalogView initialSale={true} onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
-            )}
-
-            {currentView === 'catalog_category' && (
-              <CatalogView initialCategory={viewParam} onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
-            )}
-
-            {currentView === 'product' && viewParam && (
-              <ProductDetailView
-                slug={viewParam}
-                onBack={() => { setCurrentView(previousView || 'catalog'); setViewParam(previousParam); }}
-                onSelectProduct={handleSelectProduct}
-                onNavigateToCategory={(cat) => handleNavigate('catalog_category', cat)}
-                onBuyNow={() => setCurrentView('checkout')}
-              />
-            )}
-
-            {currentView === 'checkout' && (
-              <CheckoutView onBackToBag={() => setCurrentView('catalog')} onOrderComplete={handleOrderComplete} />
-            )}
-
-            {currentView === 'confirmation' && confirmedOrder && (
-              <OrderConfirmationView
-                order={confirmedOrder}
-                onNavigateHome={() => setCurrentView('home')}
-                onTrackOrder={(num) => handleNavigate('track', num)}
-              />
-            )}
-
-            {currentView === 'account' && (
-              <CustomerAccountView onTrackOrder={(num) => handleNavigate('track', num)} />
-            )}
-
-            {currentView === 'track' && (
-              <OrderTrackingView initialOrderNumber={viewParam} />
-            )}
-
-            {currentView === 'policy' && (
-              <PolicyView initialTab={viewParam || 'shipping'} onNavigateCatalog={() => setCurrentView('catalog')} />
-            )}
-
-            {currentView === 'atelier' && (
-              <AtelierView onNavigateCatalog={() => setCurrentView('catalog')} />
-            )}
-
-            {currentView === 'admin' && (
-              <AdminHubView onNavigateHome={() => setCurrentView('home')} />
-            )}
-            </div>
+              <div key={currentView + ':' + (viewParam || '')} className="aveart-page-transition">
+                {currentView === 'payment-return' && (
+                  <PaymentReturnView onNavigateHome={() => setCurrentView('home')} />
+                )}
+                {currentView === 'home' && (
+                  <HomeView onNavigate={handleNavigate} onBuyNow={() => setCurrentView('checkout')} />
+                )}
+                {currentView === 'styles' && (
+                  <StyleExperienceView onNavigate={handleNavigate} onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
+                )}
+                {currentView === 'style' && (
+                  <StyleExperienceView styleSlug={viewParam} onNavigate={handleNavigate} onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
+                )}
+                {currentView === 'catalog' && (
+                  <CatalogView initialSearch={viewParam} onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
+                )}
+                {currentView === 'catalog_new' && (
+                  <CatalogView onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
+                )}
+                {currentView === 'catalog_gender' && (
+                  <CatalogView initialGender={viewParam as any} onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
+                )}
+                {currentView === 'catalog_sale' && (
+                  <CatalogView initialSale={true} onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
+                )}
+                {currentView === 'catalog_category' && (
+                  <CatalogView initialCategory={viewParam} onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
+                )}
+                {currentView === 'product' && viewParam && (
+                  <ProductDetailView
+                    slug={viewParam}
+                    onBack={() => { setCurrentView(previousView || 'catalog'); setViewParam(previousParam); }}
+                    onSelectProduct={handleSelectProduct}
+                    onNavigateToCategory={(cat) => handleNavigate('catalog_category', cat)}
+                    onBuyNow={() => setCurrentView('checkout')}
+                  />
+                )}
+                {currentView === 'checkout' && (
+                  <CheckoutView onBackToBag={() => setCurrentView('catalog')} onOrderComplete={handleOrderComplete} />
+                )}
+                {currentView === 'confirmation' && confirmedOrder && (
+                  <OrderConfirmationView
+                    order={confirmedOrder}
+                    onNavigateHome={() => setCurrentView('home')}
+                    onTrackOrder={(num) => handleNavigate('track', num)}
+                  />
+                )}
+                {currentView === 'account' && (
+                  <CustomerAccountView onTrackOrder={(num) => handleNavigate('track', num)} />
+                )}
+                {currentView === 'track' && (
+                  <OrderTrackingView initialOrderNumber={viewParam} />
+                )}
+                {currentView === 'policy' && (
+                  <PolicyView initialTab={viewParam || 'shipping'} onNavigateCatalog={() => setCurrentView('catalog')} />
+                )}
+                {currentView === 'atelier' && (
+                  <AtelierView onNavigateCatalog={() => setCurrentView('catalog')} />
+                )}
+                {currentView === 'admin' && (
+                  <AdminHubView onNavigateHome={() => setCurrentView('home')} />
+                )}
+              </div>
             </React.Suspense>
           </main>
 
           <CartDrawer onNavigateToCheckout={() => setCurrentView('checkout')} />
           <CookieConsent onNavigate={handleNavigate} />
-          <Footer onNavigate={handleNavigate} />
+          <Footer onNavigate={handleNavigate} styleSlug={activeThemeSlug} />
         </div>
       </CartProvider>
     </AuthProvider>
