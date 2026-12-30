@@ -32,6 +32,7 @@ interface CatalogViewProps {
   initialGender?: 'women' | 'men' | 'accessories' | 'all';
   initialSearch?: string;
   initialSale?: boolean;
+  initialSort?: string;
   onSelectProduct: (slug: string) => void;
   onBuyNow: () => void;
 }
@@ -41,6 +42,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   initialGender,
   initialSearch,
   initialSale,
+  initialSort,
   onSelectProduct,
   onBuyNow,
 }) => {
@@ -61,7 +63,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>(initialSearch || '');
   const [inStockOnly, setInStockOnly] = useState<boolean>(false);
   const [onlySale, setOnlySale] = useState<boolean>(initialSale || false);
-  const [sortOption, setSortOption] = useState<string>('featured');
+  const [sortOption, setSortOption] = useState<string>(initialSort || 'featured');
   const [priceRange, setPriceRange] = useState<string>('all');
 
   useEffect(() => {
