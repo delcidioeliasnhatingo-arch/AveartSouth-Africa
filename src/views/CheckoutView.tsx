@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ShieldCheck, Lock, CreditCard, AlertCircle, ArrowLeft, CheckCircle2, Building2, Truck } from 'lucide-react';
+import { ShieldCheck, Lock, CreditCard, AlertCircle, ArrowLeft, CheckCircle2, Building2, Truck, PackageCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useCart } from '../context/CartContext.tsx';
 import { Order, formatZAR } from '../types/index.ts';
@@ -328,6 +328,22 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({ onBackToBag, onOrder
             )}
           </div>
 
+          {/* Conversion trust strip: reassurance right above the pay button */}
+          <div className="grid grid-cols-3 gap-2" aria-label="Checkout assurances">
+            <div className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white py-3 px-1 text-center">
+              <Lock className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+              <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wide text-slate-600">Secure checkout</span>
+            </div>
+            <div className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white py-3 px-1 text-center">
+              <Truck className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+              <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wide text-slate-600">Free SA delivery</span>
+            </div>
+            <div className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white py-3 px-1 text-center">
+              <PackageCheck className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+              <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wide text-slate-600">Order tracking</span>
+            </div>
+          </div>
+
           {/* Primary Action Button */}
           <button
             type="submit"
@@ -344,9 +360,16 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({ onBackToBag, onOrder
             </span>
           </button>
 
-          <div className="text-center text-xs text-slate-500 font-medium flex items-center justify-center gap-2 px-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            <span>You’ll be redirected to Debito Pay to complete your payment.</span>
+          <div className="space-y-3 text-center">
+            <div className="text-xs text-slate-500 font-medium flex items-center justify-center gap-2 px-2">
+              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+              <span>You’ll be redirected to Debito Pay to complete your payment.</span>
+            </div>
+            <div className="flex items-center justify-center gap-2" aria-label="Accepted payment methods">
+              <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-slate-600"><CreditCard className="h-3 w-3" aria-hidden="true" />Card</span>
+              <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-slate-600"><Building2 className="h-3 w-3" aria-hidden="true" />Instant EFT</span>
+              <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-slate-600"><ShieldCheck className="h-3 w-3" aria-hidden="true" />Debito Pay</span>
+            </div>
           </div>
         </form>
 
@@ -421,6 +444,11 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({ onBackToBag, onOrder
               <span className="font-mono tabular-nums text-xl text-[#65775D] font-black">
                 {formatZAR(calculation?.totalAmount || 0)}
               </span>
+            </div>
+
+            <div className="flex items-center gap-2 rounded-xl bg-[#F0F3ED] border border-[#DCE4D7] px-3.5 py-2.5 text-[10px] font-bold text-[#4A5A44]">
+              <Truck className="h-3.5 w-3.5 shrink-0 text-[#65775D]" aria-hidden="true" />
+              <span>Free delivery to anywhere in South Africa is already included in this total.</span>
             </div>
           </div>
         </div>

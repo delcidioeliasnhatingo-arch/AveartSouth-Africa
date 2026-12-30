@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Search, ShoppingCart, User as UserIcon, Shield, X } from 'lucide-react';
+import { Search, ShoppingCart, User as UserIcon, Shield, X, Heart } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useCart } from '../context/CartContext.tsx';
+import { useWishlist } from '../utils/wishlist.ts';
 import { Logo } from './Logo.tsx';
 
 interface NavbarProps {
@@ -13,6 +14,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ currentView, currentParam, onNavigate }) => {
   const { user } = useAuth();
   const { openDrawer, totalItemCount } = useCart();
+  const wishlistSlugs = useWishlist();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -112,6 +114,25 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, currentParam, onNav
                 ${currentView === 'account' ? 'bg-[#f1f1ee] text-black' : 'text-[#343434] hover:bg-[#f4f4f1] hover:text-black'}`}
             >
               <UserIcon className="h-[19px] w-[19px]" strokeWidth={1.7} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('wishlist')}
+              aria-label={`Wishlist, ${wishlistSlugs.length} saved pieces`}
+              title="Wishlist"
+              className={`relative flex h-10 w-10 items-center justify-center rounded-full transition-colors
+                ${currentView === 'wishlist' ? 'bg-[#f1f1ee] text-black' : 'text-[#343434] hover:bg-[#f4f4f1] hover:text-black'}`}
+            >
+              <Heart
+                className={`h-[19px] w-[19px] ${wishlistSlugs.length ? 'fill-[#C94F4F] text-[#C94F4F]' : ''}`}
+                strokeWidth={1.7}
+              />
+              {wishlistSlugs.length > 0 && (
+                <span className="absolute right-0 top-0 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#C94F4F] px-1 text-[9px] font-bold text-white">
+                  {wishlistSlugs.length}
+                </span>
+              )}
             </button>
 
             <button
