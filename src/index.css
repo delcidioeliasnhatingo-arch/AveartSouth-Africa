@@ -1355,3 +1355,642 @@ footer.aveart-reference-footer {
     white-space: nowrap !important;
   }
 }
+
+
+/* AVEART — reference-led storefront system (brand palette retained) */
+.aveart-reference-home-v2 {
+  --aveart-ref-paper: #f7f7f5;
+  --aveart-ref-ink: #161714;
+  --aveart-ref-muted: #70736d;
+  --aveart-ref-line: #e7e8e3;
+  width: 100%;
+  background: #fff;
+  color: var(--aveart-ref-ink);
+  padding-bottom: 12px;
+}
+.aveart-reference-home-v2 button { cursor: pointer; }
+.aveart-reference-search {
+  width: min(100% - 36px, 1260px);
+  margin: 18px auto 16px;
+}
+.aveart-reference-search-form {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 6px 5px 17px;
+  background: #f5f6f3;
+  border: 1px solid #eceee9;
+  border-radius: 9px;
+  color: #666b63;
+}
+.aveart-reference-search-form input {
+  min-width: 0;
+  flex: 1;
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-family: inherit;
+  font-size: 13px;
+  color: #171914;
+}
+.aveart-reference-search-form input::placeholder { color: #8b8e87; }
+.aveart-reference-filter-button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 0 16px;
+  background: #111 !important;
+  color: #fff !important;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.aveart-reference-hero-v2 {
+  min-height: 0 !important;
+  height: clamp(280px, 37vw, 460px);
+  margin: 0 auto;
+  background: #e9e9e4 !important;
+  border-radius: 12px;
+  width: min(100% - 36px, 1260px);
+  align-items: center;
+}
+.aveart-reference-hero-v2 .aveart-reference-hero-image {
+  object-fit: cover;
+  object-position: center 38%;
+}
+.aveart-reference-hero-v2 .aveart-reference-hero-shade {
+  background: linear-gradient(90deg, rgb(10 11 10 / .70) 0%, rgb(10 11 10 / .40) 48%, rgb(10 11 10 / .04) 100%);
+}
+.aveart-reference-hero-v2 .aveart-reference-hero-content {
+  width: calc(100% - 88px);
+  padding: 40px 0;
+  margin: 0 auto;
+}
+.aveart-reference-hero-v2 .aveart-eyebrow {
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: .18em;
+  line-height: 1.4;
+}
+.aveart-reference-hero-v2 h1 {
+  max-width: 620px;
+  margin: 12px 0 0;
+  color: #fff;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: .98;
+}
+.aveart-reference-hero-v2 .aveart-hero-copy {
+  max-width: 410px;
+  margin: 14px 0 0;
+  color: rgb(255 255 255 / .88);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.aveart-reference-hero-v2 .aveart-primary-button {
+  min-height: 45px;
+  margin-top: 21px;
+  padding: 0 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #111;
+  border-radius: 6px;
+  background: #111;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.aveart-reference-categories,
+.aveart-reference-products-section,
+.aveart-reference-home-v2 > .aveart-reference-benefits {
+  width: min(100% - 36px, 1260px);
+  margin: 0 auto;
+}
+.aveart-reference-categories { padding: 28px 0 8px; }
+.aveart-reference-section-heading {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 17px;
+}
+.aveart-reference-section-heading h2 {
+  margin: 0;
+  color: #171914;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+.aveart-reference-section-heading .aveart-eyebrow {
+  margin: 0 0 5px;
+  color: #777b73;
+  font-size: 9px;
+  letter-spacing: .16em;
+  line-height: 1.3;
+}
+.aveart-reference-section-heading > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  padding: 5px 0;
+  background: transparent;
+  color: #6d716a;
+  font-size: 11px;
+  font-weight: 600;
+}
+.aveart-reference-category-rail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+.aveart-reference-category {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  color: #3d403a;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+.aveart-reference-category-image {
+  width: 100%;
+  max-width: 104px;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #f4f4f1;
+  border: 1px solid #edeee9;
+  border-radius: 9px;
+  color: #666b63;
+}
+.aveart-reference-category-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+.aveart-reference-products-section { padding: 36px 0 10px; }
+.aveart-reference-product-grid,
+.aveart-reference-home-v2 .aveart-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+.aveart-reference-product-skeleton {
+  width: 100%;
+  aspect-ratio: .72;
+  border-radius: 8px;
+  background: linear-gradient(100deg,#f0f0ed 25%,#f8f8f6 40%,#f0f0ed 60%);
+  background-size: 220% 100%;
+  animation: aveart-ref-skeleton 1.4s ease infinite;
+}
+@keyframes aveart-ref-skeleton { to { background-position-x: -220%; } }
+.aveart-reference-empty {
+  margin: 0;
+  padding: 30px 10px;
+  color: #777b73;
+  font-size: 13px;
+}
+.aveart-reference-home-v2 .aveart-reference-benefits {
+  margin-top: 38px;
+  padding: 20px 0 10px;
+  border-top: 1px solid #e9eae5;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.aveart-reference-home-v2 .aveart-benefit {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #282b25;
+}
+.aveart-reference-home-v2 .aveart-benefit > svg { flex: 0 0 auto; color: #343831; }
+.aveart-reference-home-v2 .aveart-benefit > div { display: grid; gap: 3px; }
+.aveart-reference-home-v2 .aveart-benefit strong { font-size: 11px; font-weight: 700; }
+.aveart-reference-home-v2 .aveart-benefit span { color: #777b73; font-size: 10px; line-height: 1.4; }
+
+/* Compact AVEART header and four-item mobile tab bar */
+.aveart-announcement { padding-top: 7px !important; padding-bottom: 7px !important; }
+.aveart-site-header { z-index: 40; }
+.aveart-site-header-row { min-height: 68px !important; }
+.aveart-mobile-bottom-nav { display: none; }
+@media (max-width: 767px) {
+  .aveart-announcement { font-size: 8px !important; letter-spacing: .10em !important; }
+  .aveart-site-header-row {
+    min-height: 58px !important;
+    padding-left: 15px !important;
+    padding-right: 13px !important;
+  }
+  .aveart-site-header-row > button:first-child { gap: 6px !important; }
+  .aveart-site-header-row > button:first-child > span { font-size: 17px !important; letter-spacing: .14em !important; }
+  .aveart-site-header-row > button[aria-label="Search catalog"],
+  .aveart-site-header-row > button[aria-label="Customer account"],
+  .aveart-site-header-row > button[aria-label^="Wishlist"] { display: none !important; }
+  .aveart-site-header-row > button[aria-label^="Shopping bag"] {
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    background: #f3f4f1 !important;
+    border-radius: 50% !important;
+  }
+  .aveart-site-header-row > button[aria-label^="Shopping bag"] svg { width: 18px; height: 18px; }
+  .aveart-mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    min-height: calc(61px + env(safe-area-inset-bottom));
+    padding: 7px 9px calc(7px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    gap: 4px;
+    background: rgb(255 255 255 / .98);
+    border-top: 1px solid #e8e9e4;
+    box-shadow: 0 -4px 18px rgb(0 0 0 / .055);
+  }
+  .aveart-mobile-bottom-nav > button {
+    position: relative;
+    min-width: 0;
+    min-height: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 2px 0;
+    background: transparent;
+    color: #666a63;
+    font-size: 9px;
+    font-weight: 600;
+  }
+  .aveart-mobile-bottom-nav > button[aria-current="page"] { color: #111; }
+  .aveart-mobile-bottom-nav > button[aria-current="page"] svg { stroke-width: 2.3; }
+  .aveart-mobile-cart-icon { position: relative; display: inline-flex; }
+  .aveart-mobile-cart-icon i {
+    position: absolute;
+    top: -6px;
+    right: -9px;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: #111;
+    color: #fff;
+    font-size: 8px;
+    font-style: normal;
+    font-weight: 700;
+  }
+  #main-content { padding-bottom: 76px !important; }
+  .aveart-reference-search {
+    width: calc(100% - 28px);
+    margin: 13px auto 12px;
+  }
+  .aveart-reference-search-form {
+    min-height: 47px;
+    gap: 9px;
+    padding-left: 12px;
+    border-radius: 7px;
+  }
+  .aveart-reference-search-form input { font-size: 11px; }
+  .aveart-reference-filter-button {
+    min-height: 36px;
+    gap: 5px;
+    padding: 0 11px;
+    border-radius: 6px;
+    font-size: 10px;
+  }
+  .aveart-reference-hero-v2 {
+    width: calc(100% - 28px);
+    height: clamp(230px, 67vw, 310px);
+    min-height: 230px !important;
+    border-radius: 9px;
+  }
+  .aveart-reference-hero-v2 .aveart-reference-hero-image { object-position: 57% center; }
+  .aveart-reference-hero-v2 .aveart-reference-hero-shade {
+    background: linear-gradient(90deg,rgb(10 11 10 / .66),rgb(10 11 10 / .23) 70%,rgb(10 11 10 / .05));
+  }
+  .aveart-reference-hero-v2 .aveart-reference-hero-content {
+    width: calc(100% - 34px);
+    padding: 24px 0;
+  }
+  .aveart-reference-hero-v2 .aveart-eyebrow { font-size: 8px; letter-spacing: .13em; }
+  .aveart-reference-hero-v2 h1 { margin-top: 9px; font-size: clamp(30px, 8vw, 42px) !important; line-height: 1.02; }
+  .aveart-reference-hero-v2 .aveart-hero-copy {
+    max-width: 245px;
+    margin-top: 9px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+  .aveart-reference-hero-v2 .aveart-primary-button {
+    min-height: 37px;
+    margin-top: 13px;
+    padding: 0 13px;
+    font-size: 9px;
+  }
+  .aveart-reference-categories,
+  .aveart-reference-products-section,
+  .aveart-reference-home-v2 > .aveart-reference-benefits { width: calc(100% - 28px); }
+  .aveart-reference-categories { padding-top: 21px; padding-bottom: 3px; }
+  .aveart-reference-section-heading { margin-bottom: 12px; gap: 8px; }
+  .aveart-reference-section-heading h2 { font-size: 17px; }
+  .aveart-reference-section-heading .aveart-eyebrow { font-size: 8px; margin-bottom: 4px; }
+  .aveart-reference-section-heading > button { font-size: 10px; }
+  .aveart-reference-category-rail {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 1px 1px 7px;
+    margin-right: -3px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .aveart-reference-category-rail::-webkit-scrollbar { display: none; }
+  .aveart-reference-category { width: 61px; flex: 0 0 61px; gap: 6px; font-size: 9px; }
+  .aveart-reference-category-image { width: 61px; max-width: 61px; border-radius: 7px; }
+  .aveart-reference-products-section { padding-top: 27px; padding-bottom: 3px; }
+  .aveart-reference-product-grid,
+  .aveart-reference-home-v2 .aveart-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .aveart-reference-home-v2 .aveart-reference-product-card {
+    border-radius: 8px !important;
+    border-color: #ecece8 !important;
+    box-shadow: none !important;
+  }
+  .aveart-reference-home-v2 .aveart-reference-product-card > div:first-child { aspect-ratio: 1 / 1 !important; }
+  .aveart-reference-home-v2 .aveart-reference-product-card > div:last-child { padding: 8px !important; }
+  .aveart-reference-home-v2 .aveart-reference-product-card h3 { font-size: 11px !important; }
+  .aveart-reference-home-v2 .aveart-reference-product-card > div:last-child > div:nth-child(2) span { font-size: 12px !important; }
+  .aveart-reference-home-v2 .aveart-reference-product-card > div:last-child > div:nth-child(3) button {
+    min-height: 33px !important;
+    height: 33px !important;
+    font-size: 8px !important;
+  }
+  .aveart-reference-home-v2 .aveart-reference-benefits {
+    margin-top: 28px;
+    padding: 17px 0 8px;
+    gap: 6px;
+  }
+  .aveart-reference-home-v2 .aveart-benefit {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+    text-align: center;
+  }
+  .aveart-reference-home-v2 .aveart-benefit > svg { width: 19px; height: 19px; }
+  .aveart-reference-home-v2 .aveart-benefit > div { gap: 2px; }
+  .aveart-reference-home-v2 .aveart-benefit strong { font-size: 9px; }
+  .aveart-reference-home-v2 .aveart-benefit span { font-size: 8px; line-height: 1.3; white-space: normal; }
+}
+
+/* Product detail: large clean gallery, selectable thumbnails, compact selection panel */
+.aveart-reference-product-page { max-width: 1320px !important; }
+.aveart-product-back { display: none; }
+.aveart-product-thumb-rail {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  z-index: 4;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: calc(100% - 28px);
+  overflow: hidden;
+}
+.aveart-product-thumb-rail button,
+.aveart-product-thumb-rail > span {
+  width: 58px;
+  height: 68px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border: 1px solid #e1e2dd;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / .09);
+}
+.aveart-product-thumb-rail button[aria-pressed="true"] { border: 2px solid #151613; }
+.aveart-product-thumb-rail img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.aveart-product-thumb-rail > span {
+  display: grid;
+  place-items: center;
+  color: #171914;
+  font-size: 12px;
+  font-weight: 700;
+}
+.aveart-product-purchase-card { border-radius: 12px !important; }
+.aveart-product-purchase-card h1 { letter-spacing: -.035em; }
+.aveart-product-actions button { border-radius: 7px !important; }
+.aveart-product-actions button:disabled { opacity: .45; }
+.aveart-product-description { border-radius: 12px !important; }
+@media (min-width: 768px) {
+  .aveart-product-detail-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.1fr) minmax(360px, .9fr) !important;
+    align-items: start;
+    column-gap: clamp(24px, 4vw, 52px) !important;
+    row-gap: 26px !important;
+  }
+  .aveart-product-gallery-column,
+  .aveart-product-purchase-column { display: contents !important; }
+  .aveart-product-gallery { grid-column: 1; grid-row: 1; aspect-ratio: 4 / 5 !important; border: 0 !important; border-radius: 12px !important; background: #f5f5f2 !important; }
+  .aveart-product-main-image { padding: 10px; object-fit: contain !important; }
+  .aveart-product-description { grid-column: 1; grid-row: 2; margin: 0 !important; }
+  .aveart-product-purchase-card { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+}
+@media (max-width: 767px) {
+  .aveart-reference-product-page {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 0 190px !important;
+    overflow: visible !important;
+    gap: 0 !important;
+  }
+  .aveart-reference-product-page > div:first-child:not(.aveart-product-detail-layout) { display: none !important; }
+  .aveart-product-detail-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+  }
+  .aveart-product-gallery-column,
+  .aveart-product-purchase-column { display: contents !important; }
+  .aveart-product-gallery {
+    order: 1;
+    width: 100%;
+    height: min(116vw, 540px);
+    min-height: 330px;
+    aspect-ratio: 4 / 5 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #f4f4f1 !important;
+    box-shadow: none !important;
+  }
+  .aveart-product-main-image { padding: 12px 58px 12px 12px; object-fit: contain !important; }
+  .aveart-product-back {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    z-index: 6;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgb(255 255 255 / .94);
+    color: #171914;
+    box-shadow: 0 2px 9px rgb(0 0 0 / .09);
+  }
+  .aveart-product-thumb-rail { right: 10px; gap: 7px; max-height: calc(100% - 80px); }
+  .aveart-product-thumb-rail button,
+  .aveart-product-thumb-rail > span { width: 47px; height: 57px; border-radius: 7px; }
+  .aveart-product-gallery > button[aria-label="Previous product photo"],
+  .aveart-product-gallery > button[aria-label="Next product photo"] { width: 32px !important; height: 32px !important; }
+  .aveart-product-gallery > button[aria-label="Previous product photo"] { left: 8px !important; }
+  .aveart-product-gallery > button[aria-label="Next product photo"] { right: 8px !important; }
+  .aveart-product-gallery > span[aria-live="polite"] { display: none; }
+  .aveart-product-gallery-column { display: contents !important; }
+  .aveart-product-purchase-card {
+    order: 2;
+    margin: 0 !important;
+    padding: 19px 16px 16px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    gap: 15px !important;
+  }
+  .aveart-product-purchase-card h1 { font-size: 25px !important; line-height: 1.12 !important; }
+  .aveart-product-purchase-card > div:first-child > div:first-child { font-size: 9px !important; }
+  .aveart-product-purchase-card .font-mono.text-3xl { font-size: 25px !important; }
+  .aveart-product-purchase-card .!w-11,
+  .aveart-product-purchase-card button[style*="clip-path"] { width: 42px !important; height: 42px !important; }
+  .aveart-product-description {
+    order: 3;
+    margin: 0 14px !important;
+    padding: 17px !important;
+    border: 1px solid #e8e9e4 !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+  }
+  .aveart-product-actions { padding-top: 0 !important; }
+  .aveart-product-action-row {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(67px + env(safe-area-inset-bottom));
+    z-index: 35;
+    display: grid !important;
+    grid-template-columns: 76px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 7px !important;
+    padding: 9px;
+    border: 1px solid #e7e8e3;
+    border-radius: 12px;
+    background: rgb(255 255 255 / .98);
+    box-shadow: 0 8px 28px rgb(0 0 0 / .14);
+  }
+  .aveart-product-action-row > div:first-child {
+    height: 42px !important;
+    padding: 0 5px !important;
+    border-radius: 7px !important;
+  }
+  .aveart-product-action-row > div:first-child button { padding: 0 7px !important; }
+  .aveart-product-action-row > div:first-child span { padding: 0 4px !important; }
+  .aveart-product-action-row > button {
+    min-width: 0;
+    height: 42px !important;
+    padding: 0 5px !important;
+    border-radius: 7px !important;
+    font-size: 9px !important;
+    letter-spacing: 0 !important;
+  }
+  .aveart-product-action-row > button:first-of-type {
+    border: 1px solid #111 !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .aveart-product-action-row > button:last-of-type {
+    background: #111 !important;
+    color: #fff !important;
+  }
+  .aveart-product-actions > div:last-child { display: none !important; }
+  .aveart-product-purchase-card .grid.grid-cols-4,
+  .aveart-product-purchase-card .grid.grid-cols-5 { gap: 7px !important; }
+}
+
+/* Cart drawer follows the reference bottom-sheet interaction on phones */
+.aveart-cart-handle { display: none; }
+@media (max-width: 767px) {
+  .aveart-cart-overlay { z-index: 60 !important; }
+  .aveart-cart-overlay > div:first-child { background: rgb(0 0 0 / .48) !important; backdrop-filter: blur(2px); }
+  .aveart-cart-position {
+    position: absolute !important;
+    inset: auto 0 0 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    display: block !important;
+    padding: 0 !important;
+  }
+  .aveart-cart-panel {
+    width: 100% !important;
+    max-width: none !important;
+    height: min(79dvh, 690px) !important;
+    border: 0 !important;
+    border-radius: 23px 23px 0 0 !important;
+    overflow: hidden !important;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -10px 35px rgb(0 0 0 / .18) !important;
+  }
+  .aveart-cart-handle {
+    width: 42px;
+    height: 4px;
+    flex: 0 0 auto;
+    display: block;
+    margin: 10px auto 3px;
+    border-radius: 999px;
+    background: #d5d6d1;
+  }
+  .aveart-cart-header { padding: 12px 17px 13px !important; }
+  .aveart-cart-header h2 { font-size: 19px !important; }
+  .aveart-cart-items { padding: 14px 15px !important; gap: 9px !important; }
+  .aveart-cart-item { gap: 11px !important; padding: 9px !important; border-radius: 9px !important; }
+  .aveart-cart-item > div:first-child { width: 66px !important; height: 76px !important; border-radius: 7px !important; }
+  .aveart-cart-item h4 { font-size: 12px !important; }
+  .aveart-cart-item p { font-size: 10px !important; }
+  .aveart-cart-summary {
+    padding: 12px 15px 14px !important;
+    gap: 9px !important;
+    box-shadow: 0 -4px 14px rgb(0 0 0 / .04) !important;
+  }
+  .aveart-cart-summary form { gap: 7px !important; }
+  .aveart-cart-summary input { min-height: 37px !important; font-size: 10px !important; }
+  .aveart-cart-summary > div { gap: 6px !important; font-size: 11px !important; }
+  .aveart-cart-summary > button { min-height: 45px !important; padding: 10px !important; border-radius: 7px !important; font-size: 12px !important; }
+  .aveart-cart-summary > div:last-child { font-size: 10px !important; }
+}
