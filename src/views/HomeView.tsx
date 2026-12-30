@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Truck, ShieldCheck, Heart } from 'lucide-react';
+import { ArrowRight, Truck, ShieldCheck, Heart, Check, PackageCheck } from 'lucide-react';
 import { Product } from '../types/index.ts';
 import { ProductCard } from '../components/ProductCard.tsx';
 
@@ -131,7 +131,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
       <section className="aveart-reference-hero">
         <img key={heroSlides[activeHeroSlide].image} src={heroSlides[activeHeroSlide].image} alt={heroSlides[activeHeroSlide].alt} className="aveart-reference-hero-image aveart-hero-slide-fade" loading="eager" fetchPriority="high" decoding="async" />
         <div className="aveart-hero-slide-indicators" aria-label={`Slide ${activeHeroSlide + 1} of ${heroSlides.length}`}>
-          {heroSlides.map((slide, index) => <span key={slide.alt} className={index === activeHeroSlide ? "aveart-hero-dot active" : "aveart-hero-dot"} />)}
+          {heroSlides.map((slide, index) => <span key={slide.alt} className={index === activeHeroSlide ? "aveart-hero-dot active" : "aveart-hero-dot" />)}
         </div>
         <div className="aveart-reference-hero-shade" />
         <div className="aveart-reference-hero-content">
@@ -141,7 +141,18 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
           <button className="aveart-primary-button" onClick={() => onNavigate('catalog')}>
             Shop the collection <ArrowRight size={16} />
           </button>
+          <ul className="mt-6 flex list-none flex-wrap items-center gap-x-6 gap-y-2.5 p-0" aria-label="Shopping assurances">
+            <li className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.07em] text-[#F0F1EC] sm:text-[11px]"><Check size={13} strokeWidth={2.4} aria-hidden="true" />Free SA delivery</li>
+            <li className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.07em] text-[#F0F1EC] sm:text-[11px]"><ShieldCheck size={13} strokeWidth={2.2} aria-hidden="true" />Secure checkout</li>
+            <li className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.07em] text-[#F0F1EC] sm:text-[11px]"><PackageCheck size={13} strokeWidth={2.2} aria-hidden="true" />Track every order</li>
+          </ul>
         </div>
+      </section>
+
+      <section className="aveart-reference-benefits" aria-label="Shopping information">
+        <div className="aveart-benefit" aria-label="Free South African delivery. No delivery fee at checkout."><Truck size={23} strokeWidth={1.6} aria-hidden="true" /><div><strong>Free SA delivery</strong><span>No delivery fee at checkout</span></div></div>
+        <div className="aveart-benefit" aria-label="Clear, simple checkout. Review your total before payment."><ShieldCheck size={23} strokeWidth={1.6} aria-hidden="true" /><div><strong>Clear, simple checkout</strong><span>Review your total before payment</span></div></div>
+        <div className="aveart-benefit" aria-label="Order visibility. Track your order online."><Heart size={23} strokeWidth={1.6} aria-hidden="true" /><div><strong>Order visibility</strong><span>Track your order online</span></div></div>
       </section>
 
       <section className="aveart-reference-section" aria-labelledby="aveart-new-arrivals">
@@ -210,6 +221,29 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
         </section>
       )}
 
+      <section className="aveart-reference-section" aria-labelledby="aveart-how-it-works">
+        <div className="aveart-section-heading centered">
+          <div><p className="aveart-eyebrow">Simple &amp; secure</p><h2 id="aveart-how-it-works">How it works</h2></div>
+        </div>
+        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+          <div className="grid content-start gap-3 rounded-2xl border border-[#E5E8E2] bg-[#F7F8F5] p-6 text-left">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#78936A] text-[13px] font-bold text-[#78936A]" aria-hidden="true">1</span>
+            <strong className="text-[15px] text-[#242824]">Choose your pieces</strong>
+            <p className="m-0 max-w-[340px] text-[13px] leading-[1.8] text-[#70756E]">Browse women's, men's and accessories and find your fit with the South African sizing guide.</p>
+          </div>
+          <div className="grid content-start gap-3 rounded-2xl border border-[#E5E8E2] bg-[#F7F8F5] p-6 text-left">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#78936A] text-[13px] font-bold text-[#78936A]" aria-hidden="true">2</span>
+            <strong className="text-[15px] text-[#242824]">Pay securely</strong>
+            <p className="m-0 max-w-[340px] text-[13px] leading-[1.8] text-[#70756E]">Check out in minutes with Debito Pay — card or Instant EFT, with your total shown before you pay.</p>
+          </div>
+          <div className="grid content-start gap-3 rounded-2xl border border-[#E5E8E2] bg-[#F7F8F5] p-6 text-left">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#78936A] text-[13px] font-bold text-[#78936A]" aria-hidden="true">3</span>
+            <strong className="text-[15px] text-[#242824]">Delivered to your door</strong>
+            <p className="m-0 max-w-[340px] text-[13px] leading-[1.8] text-[#70756E]">Free delivery across South Africa. Follow your parcel at every step with online order tracking.</p>
+          </div>
+        </div>
+      </section>
+
       <section className="aveart-reference-editorial">
         <div className="aveart-editorial-image-wrap">
           <img src={womenImage} alt="AVEART women's collection in a neutral flat lay" loading="lazy" decoding="async" />
@@ -263,21 +297,25 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
         </div>
       </section>
 
-      <section className="aveart-reference-newsletter">
+      <section className="aveart-reference-newsletter" aria-labelledby="aveart-closing-cta">
         <div className="aveart-newsletter-inner">
           <p className="aveart-eyebrow">The AVEART edit</p>
-          <h2>Style, your way.</h2>
-          <p>Browse contemporary pieces for everyday moments and find the styles that feel right for you.</p>
-          <button type="button" className="aveart-primary-button" onClick={() => onNavigate('catalog')}>
-            Shop the collection <ArrowRight size={16} />
-          </button>
+          <h2 id="aveart-closing-cta">Ready to refresh<br />your wardrobe?</h2>
+          <p>Browse contemporary pieces for everyday moments — with free South African delivery on every order.</p>
+          <div className="flex flex-wrap items-stretch justify-center gap-3 sm:gap-4" style={{ marginTop: 28 }}>
+            <button type="button" className="aveart-primary-button" style={{ marginTop: 0 }} onClick={() => onNavigate('catalog_gender', 'women')}>
+              Shop Women <ArrowRight size={16} />
+            </button>
+            <button type="button" className="aveart-outline-button" style={{ marginTop: 0 }} onClick={() => onNavigate('catalog_gender', 'men')}>
+              Shop Men <ArrowRight size={15} />
+            </button>
+          </div>
+          <ul className="mt-7 flex list-none flex-wrap items-center justify-center gap-x-6 gap-y-2.5 p-0" aria-label="Shopping assurances">
+            <li className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.09em] text-[#70756E]"><Truck size={13} strokeWidth={2.2} aria-hidden="true" />Free delivery nationwide</li>
+            <li className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.09em] text-[#70756E]"><ShieldCheck size={13} strokeWidth={2.2} aria-hidden="true" />Secure Debito Pay checkout</li>
+            <li className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.09em] text-[#70756E]"><Heart size={13} strokeWidth={2.2} aria-hidden="true" />Easy order tracking</li>
+          </ul>
         </div>
-      </section>
-
-      <section className="aveart-reference-benefits" aria-label="Shopping information">
-        <div className="aveart-benefit" aria-label="Free South African delivery. No delivery fee at checkout."><Truck size={23} strokeWidth={1.6} aria-hidden="true" /><div><strong>Free SA delivery</strong><span>No delivery fee at checkout</span></div></div>
-        <div className="aveart-benefit" aria-label="Clear, simple checkout. Review your total before payment."><ShieldCheck size={23} strokeWidth={1.6} aria-hidden="true" /><div><strong>Clear, simple checkout</strong><span>Review your total before payment</span></div></div>
-        <div className="aveart-benefit" aria-label="Order visibility. Track your order online."><Heart size={23} strokeWidth={1.6} aria-hidden="true" /><div><strong>Order visibility</strong><span>Track your order online</span></div></div>
       </section>
     </div>
   );

@@ -62,6 +62,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, onB
     ? Number(primaryVariant.sale_price ?? primaryVariant.price ?? (product.base_price + Number(primaryVariant.price_offset || 0)))
     : product.base_price;
   const hasDiscount = Boolean(product.original_price && product.original_price > cardPrice);
+  const discountPercent = hasDiscount
+    ? Math.round(((Number(product.original_price) - cardPrice) / Number(product.original_price)) * 100)
+    : 0;
 
   const allVariants = product.variants || [];
   // Keep every configured size visible so sold-out sizes can be shown as unavailable.
@@ -160,9 +163,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, onB
         {isOutOfStock ? (
           <div className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-slate-800 text-white text-[9px] sm:text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md shadow-sm">Sold Out</div>
         ) : hasDiscount ? (
-          <div className="absolute top-3 left-3 bg-rose-500 text-white text-[9px] sm:text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-sm">Sale</div>
+          <div className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-rose-500 text-white text-[9px] sm:text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-sm">
+            {discountPercent > 0 ? `Sale · −${discountPercent}%` : 'Sale'}
+          </div>
         ) : isLowStock ? (
-          <div className="absolute top-3 left-3 bg-amber-500 text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">Only {totalStock} left</div>
+          <div className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-amber-500 text-white text-[9px] sm:text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-sm">Only {totalStock} left</div>
         ) : null}
       </div>
 
@@ -188,6 +193,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, onB
           <div className="flex items-baseline gap-1.5">
             {hasDiscount && <span className="font-sans tabular-nums text-[10px] sm:text-xs text-slate-400 line-through">{formatZAR(product.original_price!)}</span>}
             <span className={'font-sans tabular-nums text-[13px] sm:text-base font-extrabold ' + (hasDiscount ? 'text-[#65775D]' : 'text-slate-900')}>{formatZAR(cardPrice)}</span>
+            {hasDiscount && discountPercent > 0 && <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide text-white bg-[#65775D] rounded-full px-1.5 py-0.5 leading-none">−{discountPercent}%</span>}
           </div>
           <span className="text-[10px] sm:text-xs font-bold text-rose-600 group-hover:text-[#52664A] flex items-center gap-1">View <span aria-hidden="true">→</span></span>
         </div>
