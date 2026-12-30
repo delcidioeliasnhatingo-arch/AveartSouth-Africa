@@ -246,7 +246,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
     ...selectedColorGallery,
     ...selectedVariantGallery,
     selectedVariant?.image_url,
-  ].filter((image): image is string => Boolean(image))));
+  ].filter((image): image is string => Boolean(image)));
   const generalGallery = Array.from(new Set([
     ...(Array.isArray((product as Product & { images?: string[] }).images)
       ? (product as Product & { images?: string[] }).images!.filter(Boolean)
@@ -288,7 +288,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
   );
 
   return (
-    <div className="aveart-reference-product-page w-full max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 py-8 space-y-16">
+    <div className="aveart-reference-product-page w-full max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pt-8 pb-24 lg:pt-8 lg:pb-8 space-y-16">
       
       {/* Breadcrumb Navigation */}
       <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
@@ -823,6 +823,33 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         )}
 
       </section>
+
+      {/* Mobile sticky buy bar — keeps price & checkout always one tap away */}
+      {product && (
+        <div className="fixed inset-x-0 bottom-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-6px_20px_rgba(0,0,0,0.10)] px-4 py-3 flex items-center gap-3" aria-label="Quick purchase">
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] font-bold uppercase tracking-wide text-slate-500 truncate">{product.title}</p>
+            <div className="flex items-baseline gap-2">
+              {hasDiscount && (
+                <span className="text-[11px] text-slate-400 line-through font-mono tabular-nums">{formatZAR(compareAtPrice)}</span>
+              )}
+              <span className="text-base font-black text-slate-900 font-mono tabular-nums">{formatZAR(currentPrice)}</span>
+            </div>
+          </div>
+          {isOutOfStock ? (
+            <span className="px-4 py-3 rounded-xl bg-slate-100 text-slate-500 text-[10px] font-extrabold uppercase tracking-wide">Sold out</span>
+          ) : (
+            <>
+              <button type="button" onClick={handleAddToCart} className="h-11 px-4 border border-slate-300 rounded-xl text-[10px] font-extrabold uppercase tracking-wide text-slate-900 bg-white hover:bg-slate-50 cursor-pointer">
+                Add
+              </button>
+              <button type="button" onClick={handleBuyNow} className="h-11 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-extrabold uppercase tracking-wide shadow-md cursor-pointer">
+                Buy Now
+              </button>
+            </>
+          )}
+        </div>
+      )}
 
     </div>
   );
