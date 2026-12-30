@@ -98,7 +98,7 @@ export default function App() {
             )}
 
             {currentView === 'catalog_new' && (
-              <CatalogView onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
+              <CatalogView initialSort="newest" onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
             )}
 
             {currentView === 'catalog_gender' && (
