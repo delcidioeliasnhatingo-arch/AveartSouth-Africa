@@ -635,7 +635,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
                   {product.sizes.map((sz) => {
                     const isAvailable = product.variants?.some(
-                      (v) => v.size === sz && v.stock_quantity > 0
+                      (v) => v.size === sz && (!selectedColor || v.color === selectedColor) && v.stock_quantity > 0
                     );
                     return (
                       <button
