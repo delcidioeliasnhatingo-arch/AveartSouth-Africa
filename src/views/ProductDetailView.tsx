@@ -351,7 +351,8 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               );
             }}
           >
-            <button type="button" className="aveart-product-back" onClick={onBack} aria-label="Back to the collection"><ArrowLeft size={19} /></button>\n            {activeGalleryImage ? (
+            <button type="button" className="aveart-product-back" onClick={onBack} aria-label="Back to the collection"><ArrowLeft size={19} /></button>
+            {activeGalleryImage ? (
               <img
                 src={activeGalleryImage}
                 alt={`${product.title} — photo ${safeImageIndex + 1} of ${galleryImages.length}`}
@@ -363,7 +364,15 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 Product image unavailable
               </div>
             )}
-            <div className="aveart-product-thumb-rail" aria-label="More product photos">\n              {galleryImages.slice(0, 4).map((image, index) => (\n                <button key={image + index} type="button" onClick={() => setActiveImageIndex(index)} aria-label={`View product photo ${index + 1}`} aria-pressed={safeImageIndex === index}>\n                  <img src={image} alt="" loading="lazy" decoding="async" />\n                </button>\n              ))}\n              {galleryImages.length > 4 && <span>+{galleryImages.length - 4}</span>}\n            </div>\n            {galleryImages.length > 1 && (
+            <div className="aveart-product-thumb-rail" aria-label="More product photos">
+              {galleryImages.slice(0, 4).map((image, index) => (
+                <button key={image + index} type="button" onClick={() => setActiveImageIndex(index)} aria-label={`View product photo ${index + 1}`} aria-pressed={safeImageIndex === index}>
+                  <img src={image} alt="" loading="lazy" decoding="async" />
+                </button>
+              ))}
+              {galleryImages.length > 4 && <span>+{galleryImages.length - 4}</span>}
+            </div>
+            {galleryImages.length > 1 && (
               <>
                 <button
                   type="button"
