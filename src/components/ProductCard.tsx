@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { flushSync } from 'react-dom';
+import { Heart } from 'lucide-react';
 import { Product, formatZAR } from '../types/index.ts';
 import { useCart } from '../context/CartContext.tsx';
+import { isWishlisted, toggleWishlist } from '../utils/wishlist.ts';
 
 interface ProductCardProps {
   product: Product;
@@ -45,6 +47,20 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, onB
   const [selectedColor, setSelectedColor] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [selectedVariants, setSelectedVariants] = useState<Array<{ variant: NonNullable<Product['variants']>[number]; quantity: number }>>([]);
+  const [justAdded, setJustAdded] = useState(false);
+  const [isWished, setIsWished] = useState(() => isWishlisted(product.slug));
+
+  // Keep the heart in sync when the wishlist changes elsewhere in the app.
+  useEffect(() => {
+    const sync = () => setIsWished(isWishlisted(product.slug));
+    window.addEventListener('aveart:wishlist-changed', sync);
+    return () => window.removeEventListener('aveart:wishlist-changed', sync);
+  }, [product.slug]);
+
+  const handleToggleWishlist = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsWished(toggleWishlist(product.slug));
+  };
 
   const primaryVariant = product.variants?.find((variant) => variant.is_primary === true || Number(variant.is_primary) === 1)
     || product.variants?.[0];
@@ -145,6 +161,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, onB
       }, { openDrawer: false }));
     });
     setSelectorOpen(false);
+    if (selectionAction === 'cart') {
+      setJustAdded(true);
+      window.setTimeout(() => setJustAdded(false), 1800);
+    }
     if (selectionAction === 'buy') onBuyNow();
   };
 
@@ -159,7 +179,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, onB
         ) : (
           <div className="w-full h-full flex items-center justify-center px-4 text-center text-xs text-slate-400">Product image unavailable</div>
         )}
-        {audienceTag && <span className="absolute top-2 right-2 sm:top-3 sm:right-3 z-[1] bg-white/95 text-slate-900 border border-slate-200 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-extrabold tracking-[0.14em] shadow-sm">{audienceTag}</span>}
+        {audienceTag && <span className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 z-[1] bg-white/95 text-slate-900 border border-slate-200 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-extrabold tracking-[0.14em] shadow-sm">{audienceTag}</span>}
+        <button
+          type="button"
+          onClick={handleToggleWishlist}
+          aria-label={isWished ? `Remove ${product.title} from wishlist` : `Save ${product.title} to wishlist`}
+          aria-pressed={isWished}
+          title={isWished ? 'Remove from wishlist' : 'Save to wishlist'}
+          className="absolute top-2 right-2 sm:top-3 sm:right-3 z-[2] grid h-9 w-9 place-items-center rounded-full bg-white/95 border border-slate-200 text-slate-700 shadow-sm transition-transform hover:scale-105 cursor-pointer"
+        >
+          <Heart className={`h-[17px] w-[17px] ${isWished ? 'fill-[#C94F4F] text-[#C94F4F]' : ''}`} strokeWidth={1.8} />
+        </button>
         {isOutOfStock ? (
           <div className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-slate-800 text-white text-[9px] sm:text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md shadow-sm">Sold Out</div>
         ) : hasDiscount ? (
@@ -200,7 +230,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, onB
 
         {!isOutOfStock && (
           <div className="grid grid-cols-2 gap-1 sm:gap-2 pt-0.5 sm:pt-1">
-            <button type="button" onClick={(e) => openSelector(e, 'cart')} className="min-h-8 sm:min-h-10 px-1 sm:px-2 py-1 sm:py-2 border border-[#87977D] text-[#52664A] hover:bg-[#f0f3ed] text-[8px] sm:text-xs font-extrabold uppercase tracking-normal sm:tracking-wide rounded-md sm:rounded-lg transition-colors cursor-pointer">Add to Cart</button>
+            <button type="button" onClick={(e) => openSelector(e, 'cart')} className={`min-h-8 sm:min-h-10 px-1 sm:px-2 py-1 sm:py-2 border text-[8px] sm:text-xs font-extrabold uppercase tracking-normal sm:tracking-wide rounded-md sm:rounded-lg transition-colors cursor-pointer ${justAdded ? 'border-[#65775D] bg-[#65775D] text-white' : 'border-[#87977D] text-[#52664A] hover:bg-[#f0f3ed]'}`}>{justAdded ? 'Added ✓' : 'Add to Cart'}</button>
             <button type="button" onClick={(e) => openSelector(e, 'buy')} className="min-h-9 sm:min-h-10 px-1 sm:px-2 py-1.5 sm:py-2 bg-[#87977D] hover:bg-[#65775D] text-white text-[9px] sm:text-xs font-extrabold uppercase tracking-wide rounded-lg transition-colors cursor-pointer">Buy Now</button>
           </div>
         )}
