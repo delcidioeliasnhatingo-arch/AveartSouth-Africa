@@ -1889,7 +1889,6 @@ footer.aveart-reference-footer {
   .aveart-product-purchase-card h1 { font-size: 25px !important; line-height: 1.12 !important; }
   .aveart-product-purchase-card > div:first-child > div:first-child { font-size: 9px !important; }
   .aveart-product-purchase-card .font-mono.text-3xl { font-size: 25px !important; }
-  .aveart-product-purchase-card .!w-11,
   .aveart-product-purchase-card button[style*="clip-path"] { width: 42px !important; height: 42px !important; }
   .aveart-product-description {
     order: 3;
