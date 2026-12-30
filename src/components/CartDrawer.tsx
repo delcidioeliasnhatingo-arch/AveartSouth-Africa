@@ -41,7 +41,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onNavigateToCheckout }) 
       />
 
       <div className="aveart-cart-position fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div role="dialog" aria-modal="true" aria-labelledby="shopping-bag-title" className="aveart-cart-panel w-screen max-w-md bg-white border-l border-slate-200 flex flex-col shadow-2xl">\n          <div className="aveart-cart-handle" aria-hidden="true" />
+        <div role="dialog" aria-modal="true" aria-labelledby="shopping-bag-title" className="aveart-cart-panel w-screen max-w-md bg-white border-l border-slate-200 flex flex-col shadow-2xl">
+          <div className="aveart-cart-handle" aria-hidden="true" />
           
           {/* Header */}
           <div className="aveart-cart-header p-6 border-b border-slate-200 flex items-center justify-between">
