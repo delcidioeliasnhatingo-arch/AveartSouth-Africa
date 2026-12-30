@@ -652,7 +652,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
             {/* Quantity Stepper & Add to Bag CTA */}
             <div className="aveart-product-actions space-y-3 pt-2">
-              <div className="flex items-center gap-3">
+              <div className="aveart-product-action-row flex items-center gap-3">
                 <div className="flex items-center border border-slate-200 rounded-xl bg-slate-50 h-12 px-3">
                   <button
                     type="button"
