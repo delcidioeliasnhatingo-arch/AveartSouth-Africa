@@ -246,7 +246,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
     ...selectedColorGallery,
     ...selectedVariantGallery,
     selectedVariant?.image_url,
-  ].filter((image): image is string => Boolean(image)));
+  ].filter((image): image is string => Boolean(image))));
   const generalGallery = Array.from(new Set([
     ...(Array.isArray((product as Product & { images?: string[] }).images)
       ? (product as Product & { images?: string[] }).images!.filter(Boolean)
