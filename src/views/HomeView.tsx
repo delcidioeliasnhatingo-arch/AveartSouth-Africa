@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Truck, ShieldCheck, Heart, Check, PackageCheck } from 'lucide-react';
+import { ArrowRight, Truck, ShieldCheck, Heart, Check, PackageCheck, Timer } from 'lucide-react';
 import { Product } from '../types/index.ts';
 import { ProductCard } from '../components/ProductCard.tsx';
 
@@ -33,6 +33,25 @@ async function fetchProductsWithFallback(url: string, signal: AbortSignal): Prom
   throw lastError instanceof Error ? lastError : new Error('Unable to load AVEART products');
 }
 
+// Real weekly rhythm for the offers shelf: discounted pieces are genuine catalogue
+// items, and the selection refreshes every Monday — the countdown ends Sunday 23:59.
+function msUntilSundayEnd(now: number): number {
+  const date = new Date(now);
+  const end = new Date(date);
+  end.setHours(23, 59, 59, 999);
+  const daysUntilSunday = (7 - date.getDay()) % 7;
+  end.setDate(end.getDate() + daysUntilSunday);
+  return Math.max(0, end.getTime() - now);
+}
+
+function formatCountdown(ms: number): string {
+  const totalMinutes = Math.floor(ms / 60000);
+  const days = Math.floor(totalMinutes / 1440);
+  const hours = Math.floor((totalMinutes % 1440) / 60);
+  const minutes = totalMinutes % 60;
+  return `${days}d ${hours}h ${minutes}m`;
+}
+
 interface HomeViewProps {
   onNavigate: (view: string, param?: string) => void;
   onBuyNow: () => void;
@@ -52,6 +71,13 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
   });
   const [activeTab, setActiveTab] = useState<'all' | 'women' | 'men' | 'accessories'>('all');
   const [activeHeroSlide, setActiveHeroSlide] = useState(0);
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    const tick = window.setInterval(() => setNow(Date.now()), 30000);
+    return () => window.clearInterval(tick);
+  }, []);
+  const offerCountdown = formatCountdown(msUntilSundayEnd(now));
 
   const heroSlides = [
     { image: heroImage, alt: 'AVEART neutral capsule wardrobe collection flat lay' },
@@ -155,6 +181,27 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
         <div className="aveart-benefit" aria-label="Order visibility. Track your order online."><Heart size={23} strokeWidth={1.6} aria-hidden="true" /><div><strong>Order visibility</strong><span>Track your order online</span></div></div>
       </section>
 
+      <nav className="w-full border-y border-[#E7E9E3] bg-white" aria-label="Shop quick links">
+        <div className="mx-auto flex w-full max-w-[1320px] items-center gap-2.5 overflow-x-auto px-6 py-3.5 sm:px-8" style={{ scrollbarWidth: 'none' }}>
+          {([
+            ['New in', 'catalog_new', ''],
+            ['Women', 'catalog_gender', 'women'],
+            ['Men', 'catalog_gender', 'men'],
+            ['Accessories', 'catalog_gender', 'accessories'],
+            ['On sale', 'catalog_sale', ''],
+          ] as const).map(([label, view, param]) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => onNavigate(view, param || undefined)}
+              className="shrink-0 rounded-full border border-[#E7E9E3] bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-[0.09em] text-[#3F443C] transition-colors hover:border-[#87977D] hover:bg-[#F7F8F5] hover:text-[#4A5A44] cursor-pointer"
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </nav>
+
       <section className="aveart-reference-section" aria-labelledby="aveart-new-arrivals">
         <div className="aveart-section-heading">
           <div><p className="aveart-eyebrow">Just added</p><h2 id="aveart-new-arrivals">New Arrivals</h2></div>
@@ -200,8 +247,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
       {specialOffers.length > 0 && (
         <section className="aveart-reference-section" aria-labelledby="aveart-special-offers">
           <div className="aveart-section-heading">
-            <div><p className="aveart-eyebrow">Selected savings</p><h2 id="aveart-special-offers">Special Offers</h2></div>
-            <button className="aveart-text-link" onClick={() => onNavigate('catalog', 'sale')}>View all offers ↗</button>
+            <div><p className="aveart-eyebrow">Selected savings · new edit every Monday</p><h2 id="aveart-special-offers">Special Offers</h2></div>
+            <div className="flex flex-col items-end gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD6D6] bg-[#FBF2F2] px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-[0.08em] text-[#8A3A3A]">
+                <Timer size={12} strokeWidth={2.2} aria-hidden="true" />
+                Ends Sunday · {offerCountdown}
+              </span>
+              <button className="aveart-text-link" onClick={() => onNavigate('catalog', 'sale')}>View all offers ↗</button>
+            </div>
           </div>
           <div className="aveart-product-grid">
             {specialOffers.map((product) => <ProductCard key={product.id} product={product} onSelect={(slug) => onNavigate('product', slug)} onBuyNow={onBuyNow} />)}
