@@ -33,18 +33,19 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onNavigateToCheckout }) 
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden">
+    <div className="aveart-cart-overlay fixed inset-0 z-50 overflow-hidden">
       {/* Backdrop */}
       <div
         onClick={closeDrawer}
         className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity"
       />
 
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div role="dialog" aria-modal="true" aria-labelledby="shopping-bag-title" className="w-screen max-w-md bg-white border-l border-slate-200 flex flex-col shadow-2xl">
+      <div className="aveart-cart-position fixed inset-y-0 right-0 max-w-full flex pl-10">
+        <div role="dialog" aria-modal="true" aria-labelledby="shopping-bag-title" className="aveart-cart-panel w-screen max-w-md bg-white border-l border-slate-200 flex flex-col shadow-2xl">
+          <div className="aveart-cart-handle" aria-hidden="true" />
           
           {/* Header */}
-          <div className="p-6 border-b border-slate-200 flex items-center justify-between">
+          <div className="aveart-cart-header p-6 border-b border-slate-200 flex items-center justify-between">
             <div>
               <h2 id="shopping-bag-title" className="text-xl font-extrabold text-slate-900">
                 Your Shopping Bag
@@ -71,7 +72,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onNavigateToCheckout }) 
           </div>
 
           {/* Items List */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-3">
+          <div className="aveart-cart-items flex-1 overflow-y-auto p-6 space-y-3">
             {items.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-12">
                 <p className="text-lg font-bold text-slate-900 mb-2">Your Bag is Empty</p>
@@ -87,7 +88,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onNavigateToCheckout }) 
               </div>
             ) : (
               (calculation?.lineItems || items).map((item: any) => (
-                <div key={item.variantId} className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex gap-4">
+                <div key={item.variantId} className="aveart-cart-item p-3 bg-slate-50 rounded-xl border border-slate-200 flex gap-4">
                   {/* Thumbnail (3:4 ratio) */}
                   <div className="w-20 h-24 bg-slate-200 rounded-lg overflow-hidden shrink-0 border border-slate-200">
                     <img
@@ -155,7 +156,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onNavigateToCheckout }) 
 
           {/* Bag Footer with Totals and Checkout Button */}
           {items.length > 0 && (
-            <div className="p-6 bg-white border-t border-slate-200 space-y-4 shadow-lg">
+            <div className="aveart-cart-summary p-6 bg-white border-t border-slate-200 space-y-4 shadow-lg">
               
               {/* Promo Code Form */}
               <form onSubmit={handleApplyDiscount} className="flex gap-2">
