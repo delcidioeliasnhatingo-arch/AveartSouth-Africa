@@ -176,7 +176,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
     setSelectedSize(sz);
     if (!product?.variants) return;
     const matchingColour = product.variants.find((v) => v.size === sz && (!selectedColor || v.color === selectedColor) && v.stock_quantity > 0);
-    const fallback = matchingColour || product.variants.find((v) => v.size === sz && v.stock_quantity > 0) || product.variants.find((v) => v.size === sz);
+    const fallback = matchingColour || product.variants.find((v) => v.size === sz && (!selectedColor || v.color === selectedColor) && v.stock_quantity > 0) || product.variants.find((v) => v.size === sz);
     if (fallback) {
       setSelectedVariant(fallback);
       if (fallback.color) setSelectedColor(fallback.color);
@@ -315,12 +315,12 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
       </div>
 
       {/* Main PDP Grid: Gallery (Left) vs Purchase Module (Right) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="aveart-product-detail-layout grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         
         {/* Left Column: High-Res Fashion Imagery */}
-        <div className="lg:col-span-7 space-y-4">
+        <div className="aveart-product-gallery-column lg:col-span-7 space-y-4">
           <div
-            className="relative aspect-[3/4] bg-slate-100 rounded-xl overflow-hidden border border-slate-200 shadow-sm touch-pan-y"
+            className="aveart-product-gallery relative aspect-[3/4] bg-slate-100 rounded-xl overflow-hidden border border-slate-200 shadow-sm touch-pan-y"
             role="region"
             aria-label="Product photo carousel"
             tabIndex={0}
@@ -351,19 +351,19 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               );
             }}
           >
-            {activeGalleryImage ? (
+            <button type="button" className="aveart-product-back" onClick={onBack} aria-label="Back to the collection"><ArrowLeft size={19} /></button>\n            {activeGalleryImage ? (
               <img
                 src={activeGalleryImage}
                 alt={`${product.title} — photo ${safeImageIndex + 1} of ${galleryImages.length}`}
                 draggable={false}
-                className="w-full h-full object-cover object-top select-none"
+                className="aveart-product-main-image w-full h-full object-contain object-center select-none"
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center text-xs text-slate-400">
                 Product image unavailable
               </div>
             )}
-            {galleryImages.length > 1 && (
+            <div className="aveart-product-thumb-rail" aria-label="More product photos">\n              {galleryImages.slice(0, 4).map((image, index) => (\n                <button key={image + index} type="button" onClick={() => setActiveImageIndex(index)} aria-label={`View product photo ${index + 1}`} aria-pressed={safeImageIndex === index}>\n                  <img src={image} alt="" loading="lazy" decoding="async" />\n                </button>\n              ))}\n              {galleryImages.length > 4 && <span>+{galleryImages.length - 4}</span>}\n            </div>\n            {galleryImages.length > 1 && (
               <>
                 <button
                   type="button"
@@ -418,7 +418,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             ) : null}
           </div>
           {/* Product Description and expandable details */}
-          <section className="p-6 bg-white border border-slate-200 rounded-xl space-y-4 shadow-sm">
+          <section className="aveart-product-description p-6 bg-white border border-slate-200 rounded-xl space-y-4 shadow-sm">
             <div>
               <h2 className="text-xs uppercase tracking-wider text-slate-900 font-bold">
                 Product Description
@@ -522,8 +522,8 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         </div>
 
         {/* Right Column: Contiguous Purchase Module */}
-        <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
-          <div className="bg-white border border-slate-200 p-8 rounded-xl shadow-sm space-y-6">
+        <div className="aveart-product-purchase-column lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+          <div className="aveart-product-purchase-card bg-white border border-slate-200 p-8 rounded-xl shadow-sm space-y-6">
             
             {/* Header / Brand metadata */}
             <div>
@@ -651,7 +651,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             )}
 
             {/* Quantity Stepper & Add to Bag CTA */}
-            <div className="space-y-3 pt-2">
+            <div className="aveart-product-actions space-y-3 pt-2">
               <div className="flex items-center gap-3">
                 <div className="flex items-center border border-slate-200 rounded-xl bg-slate-50 h-12 px-3">
                   <button
