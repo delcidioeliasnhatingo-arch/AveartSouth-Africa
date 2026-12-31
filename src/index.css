@@ -2271,3 +2271,48 @@ footer.aveart-reference-footer {
   #aveart-footer .aveart-footer-compact-links button { font-size: 9px; }
   #aveart-footer .aveart-footer-bottom { padding: 8px 12px !important; }
 }
+
+
+/* Compact policy preview: useful information is visible without a tall footer. */
+#aveart-footer .aveart-footer-policy-preview {
+  width: min(100% - 36px, 1120px);
+  margin: 0 auto;
+  padding: 9px 0 11px;
+  border-top: 1px solid #292929;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 18px;
+}
+#aveart-footer .aveart-footer-policy-preview button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+#aveart-footer .aveart-footer-policy-preview strong {
+  color: #f4f4f4;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+#aveart-footer .aveart-footer-policy-preview span {
+  color: #aaa;
+  font-size: 9px;
+  line-height: 1.35;
+}
+#aveart-footer .aveart-footer-policy-preview button:hover strong { color: #fff; text-decoration: underline; }
+@media (max-width: 640px) {
+  #aveart-footer .aveart-footer-policy-preview {
+    width: calc(100% - 32px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 14px;
+    padding: 8px 0 10px;
+  }
+  #aveart-footer .aveart-footer-policy-preview strong,
+  #aveart-footer .aveart-footer-policy-preview span { font-size: 8px; }
+}
