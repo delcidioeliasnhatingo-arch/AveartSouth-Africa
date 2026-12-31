@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Filter, SlidersHorizontal, RotateCcw, Search } from 'lucide-react';
-import { Product, Category, formatZAR } from '../types/index.ts';
+import { Product, formatZAR } from '../types/index.ts';
 import { ProductCard } from '../components/ProductCard.tsx';
 
 const PUBLIC_PRODUCTS_URL = 'https://aveart-products-public.delcidioeliasnhatingo.workers.dev/api/products';
@@ -51,7 +51,6 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     try { const value = localStorage.getItem(initialProductsKey); const parsed = value ? JSON.parse(value) : []; return Array.isArray(parsed) ? parsed.filter((product: any) => hasProductImage(product)) : []; }
     catch { return []; }
   });
-  const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(() => {
     try { return !Array.isArray(JSON.parse(localStorage.getItem(initialProductsKey) || 'null')); }
     catch { return true; }
@@ -65,13 +64,6 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   const [onlySale, setOnlySale] = useState<boolean>(initialSale || false);
   const [sortOption, setSortOption] = useState<string>(initialSort || 'featured');
   const [priceRange, setPriceRange] = useState<string>('all');
-
-  useEffect(() => {
-    fetch('/api/categories')
-      .then((r) => r.json())
-      .then((data) => setCategories(data))
-      .catch((err) => console.error('Error fetching categories:', err));
-  }, []);
 
   useEffect(() => {
     if (initialGender) setSelectedGender(initialGender);
@@ -185,7 +177,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               : "All Fashion Categories"}
           </h1>
           <p className="text-sm text-slate-500 mt-1 max-w-xl font-medium">
-            Contemporary silhouettes made for comfort and personal style. All prices in South African Rand (ZAR), VAT included.
+            Contemporary pieces made for personal style. All prices are shown in South African Rand (ZAR).
           </p>
         </div>
 
