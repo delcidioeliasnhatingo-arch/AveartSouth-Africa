@@ -2051,7 +2051,7 @@ footer.aveart-reference-footer {
 .aveart-reference-home .aveart-reference-product-card { background: var(--aveart-beige) !important; border-color: #d9d0c3 !important; color: #171717 !important; }
 .aveart-reference-home .aveart-reference-product-card h3,
 .aveart-reference-home .aveart-reference-product-card p,
-.aveart-reference-home .aveart-reference-product-card span { color: #171717; }
+.aveart-reference-home .aveart-reference-product-card > div:last-child span { color: #171717; }
 .aveart-reference-home .aveart-reference-product-skeleton { background: linear-gradient(100deg,#262626 25%,#343434 40%,#262626 60%) !important; }
 .aveart-reference-home .aveart-reference-empty { color: #c8c0b5 !important; }
 .aveart-reference-home .aveart-benefit { color: var(--aveart-beige) !important; }
