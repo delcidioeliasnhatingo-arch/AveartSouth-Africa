@@ -2139,3 +2139,9 @@ footer.aveart-reference-footer {
   .aveart-product-purchase-actions > button { font-size: 7.5px !important; }
   .aveart-recommendation-grid > .aveart-reference-product-card { flex-basis: 72%; max-width: 72%; }
 }
+
+/* Keep the compact footer variant exclusive to narrow screens. */
+#aveart-footer .aveart-footer-mobile { display: none; }
+@media (max-width: 640px) {
+  #aveart-footer .aveart-footer-mobile { display: block !important; }
+}
