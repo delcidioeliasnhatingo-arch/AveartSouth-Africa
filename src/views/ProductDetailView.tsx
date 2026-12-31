@@ -7,7 +7,7 @@ import {
   AlertCircle,
   ShoppingBag,
   Zap,
-  RotateCcw,
+  PackageCheck,
   Heart,
   Share2,
   ChevronLeft,
@@ -62,6 +62,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
   const [selectedColor, setSelectedColor] = useState<string>('');
   const [quantity, setQuantity] = useState<number>(1);
   const [detailsExpanded, setDetailsExpanded] = useState(false);
+  const [sizeInfoExpanded, setSizeInfoExpanded] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -565,8 +566,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 <span>{product.gender}</span>
                 <span aria-hidden="true">·</span>
                 <span>{product.category_name}</span>
-                <span aria-hidden="true">·</span>
-                <span>{product.artisan}</span>
+
               </div>
               <h1 className="text-2xl sm:text-3xl text-slate-900 font-black leading-tight [text-wrap:balance]">
                 {product.title}
@@ -606,7 +606,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 ) : (
                   <span className="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full flex items-center gap-1">
                     <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>In Stock · Ready to Ship</span>
+                    <span>In Stock</span>
                   </span>
                 )}
               </div>
@@ -655,7 +655,16 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   <span className="uppercase tracking-wider font-bold text-slate-700">
                     Select Size
                   </span>
-                  <span className="text-xs text-emerald-700 font-bold cursor-pointer hover:underline">South African Sizing Guide</span>
+                  {descriptionSections?.sizing_information && (
+                    <button
+                      type="button"
+                      onClick={() => setSizeInfoExpanded((expanded) => !expanded)}
+                      aria-expanded={sizeInfoExpanded}
+                      className="text-xs font-bold text-slate-700 underline underline-offset-4 hover:text-black"
+                    >
+                      {sizeInfoExpanded ? 'Hide size details' : 'View size details'}
+                    </button>
+                  )}
                 </div>
                 <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
                   {product.sizes.map((sz) => {
@@ -681,6 +690,11 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     );
                   })}
                 </div>
+                {sizeInfoExpanded && descriptionSections?.sizing_information && (
+                  <p className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs leading-relaxed text-slate-600">
+                    {descriptionSections.sizing_information}
+                  </p>
+                )}
               </div>
             )}
 
@@ -732,16 +746,16 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               {/* Trust Markers */}
               <div className="pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600 font-medium">
                 <div className="flex items-center gap-2.5">
-                  <Truck className="w-4 h-4 text-emerald-700 shrink-0" />
-                  <span>Free Express Courier in South Africa over R 1,000</span>
+                  <Truck className="w-4 h-4 shrink-0" />
+                  <span>Free delivery across South Africa</span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <RotateCcw className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>14-day hassle-free South African returns & exchanges</span>
+                  <ShieldCheck className="w-4 h-4 shrink-0" />
+                  <span>Review your total before payment</span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-indigo-600 shrink-0" />
-                  <span>Secure Debito Pay, Instant EFT & Card Checkout</span>
+                  <PackageCheck className="w-4 h-4 shrink-0" />
+                  <span>Track your order online</span>
                 </div>
               </div>
             </div>
