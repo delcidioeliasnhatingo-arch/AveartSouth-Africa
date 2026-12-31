@@ -2145,3 +2145,42 @@ footer.aveart-reference-footer {
 @media (max-width: 640px) {
   #aveart-footer .aveart-footer-mobile { display: block !important; }
 }
+
+
+/* Final mobile polish: make category browsing horizontal and keep the homepage focused. */
+@media (max-width: 640px) {
+  .aveart-reference-home .aveart-category-section {
+    padding-top: 28px !important;
+    padding-bottom: 30px !important;
+  }
+  .aveart-reference-home .aveart-primary-categories-grid {
+    display: flex !important;
+    width: 100%;
+    gap: 12px !important;
+    overflow-x: auto !important;
+    padding: 0 1px 8px !important;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .aveart-reference-home .aveart-primary-categories-grid::-webkit-scrollbar { display: none; }
+  .aveart-reference-home .aveart-primary-categories-grid > .aveart-category-card {
+    flex: 0 0 76%;
+    max-width: 76%;
+    aspect-ratio: 4 / 3 !important;
+    scroll-snap-align: start;
+  }
+  .aveart-reference-home .aveart-primary-categories-grid .aveart-category-copy {
+    right: 16px !important;
+    bottom: 16px !important;
+    left: 16px !important;
+  }
+  .aveart-product-trust {
+    gap: 10px !important;
+  }
+  .aveart-product-trust-item {
+    align-items: flex-start;
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+  }
+}
