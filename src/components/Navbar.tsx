@@ -56,19 +56,19 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, currentParam, onNav
 
   return (
     <>
-      <div className="w-full bg-black px-3 py-2 text-center text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
+      <div className="aveart-announcement w-full bg-black px-3 py-2 text-center text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
         <span>Free delivery in South Africa</span>
         <span className="mx-2 text-white/50">·</span>
         <span className="text-white/75">Discover the new season</span>
       </div>
 
-      <header className="sticky top-0 z-40 w-full border-b border-[#e9e9e6] bg-white/95 shadow-[0_2px_12px_rgba(0,0,0,0.035)] backdrop-blur-md">
-        <div className="mx-auto flex min-h-[66px] w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:min-h-[76px] sm:px-7 lg:px-10">
+      <header className="aveart-site-header sticky top-0 z-40 w-full border-b border-[#e9e9e6] bg-white/95 shadow-[0_2px_12px_rgba(0,0,0,0.035)] backdrop-blur-md">
+        <div className="aveart-header-main mx-auto flex min-h-[66px] w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:min-h-[76px] sm:px-7 lg:px-10">
           <button
             type="button"
             onClick={() => onNavigate('home')}
             aria-label="AVEART home"
-            className="group flex shrink-0 items-center gap-2 text-left text-black transition-opacity hover:opacity-70"
+            className="aveart-brand-button group flex shrink-0 items-center gap-2 text-left text-black transition-opacity hover:opacity-70"
           >
             <Logo size="clamp(36px, 3vw, 48px)" className="h-auto max-h-[30px] sm:max-h-[34px] object-contain" />
             <span className="text-[17px] font-bold tracking-[0.12em] sm:text-[20px] sm:tracking-[0.15em]">AVEART</span>
@@ -78,7 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, currentParam, onNav
             {renderNavItems()}
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
+          <div className="aveart-header-actions ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
             <button
               type="button"
               onClick={() => setIsSearchOpen(true)}
@@ -132,8 +132,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, currentParam, onNav
           </div>
         </div>
 
-        <nav aria-label="Mobile navigation" className="border-t border-[#f0f0ed] lg:hidden">
-          <div className="mx-auto flex w-full max-w-[1440px] items-center justify-center gap-5 overflow-x-auto px-4 scrollbar-none sm:gap-8">
+        <nav aria-label="Mobile navigation" className="aveart-mobile-nav border-t border-[#f0f0ed] lg:hidden">
+          <div className="aveart-mobile-nav-items mx-auto flex w-full max-w-[1440px] items-center justify-center gap-5 overflow-x-auto px-4 scrollbar-none sm:gap-8">
             {renderNavItems(true)}
           </div>
         </nav>
