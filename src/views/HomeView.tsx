@@ -144,15 +144,15 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
         </div>
       </section>
 
-      <section className="aveart-reference-section" aria-labelledby="aveart-new-arrivals">
+      <section id="aveart-new-arrivals-section" className="aveart-reference-section" aria-labelledby="aveart-new-arrivals">
         <div className="aveart-section-heading">
           <div><p className="aveart-eyebrow">Just added</p><h2 id="aveart-new-arrivals">New Arrivals</h2></div>
           <button className="aveart-text-link" onClick={() => onNavigate('catalog')}>Shop new pieces ↗</button>
         </div>
         {loading ? (
-          <div className="aveart-product-grid">{[1, 2, 3, 4].map((item) => <div key={item} className="aveart-product-skeleton" />)}</div>
+          <div className="aveart-product-grid aveart-new-arrivals-grid">{[1, 2, 3, 4].map((item) => <div key={item} className="aveart-product-skeleton" />)}</div>
         ) : newArrivals.length ? (
-          <div className="aveart-product-grid">
+          <div className="aveart-product-grid aveart-new-arrivals-grid">
             {newArrivals.map((product) => <ProductCard key={product.id} product={product} onSelect={(slug) => onNavigate('product', slug)} onBuyNow={onBuyNow} />)}
           </div>
         ) : (
@@ -160,7 +160,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
         )}
       </section>
 
-      <section className="aveart-reference-section" id="the-collection">
+      <section className="aveart-reference-section aveart-collection-section" id="the-collection">
         <div className="aveart-section-heading">
           <div><p className="aveart-eyebrow">The edit</p><h2>The Collection</h2></div>
           <button className="aveart-text-link" onClick={() => onNavigate('catalog')}>Explore all pieces ↗</button>
@@ -171,9 +171,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
           ))}
         </div>
         {loading ? (
-          <div className="aveart-product-grid">{[1, 2, 3, 4].map((item) => <div key={item} className="aveart-product-skeleton" />)}</div>
+          <div className="aveart-product-grid aveart-collection-grid">{[1, 2, 3, 4].map((item) => <div key={item} className="aveart-product-skeleton" />)}</div>
         ) : filteredProducts.length ? (
-          <div className="aveart-product-grid">
+          <div className="aveart-product-grid aveart-collection-grid">
             {filteredProducts.slice(0, 8).map((product) => (
               <ProductCard key={product.id} product={product} onSelect={(slug) => onNavigate('product', slug)} onBuyNow={onBuyNow} />
             ))}
@@ -187,30 +187,30 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
       </section>
 
       {specialOffers.length > 0 && (
-        <section className="aveart-reference-section" aria-labelledby="aveart-special-offers">
+        <section id="aveart-special-offers-section" className="aveart-reference-section" aria-labelledby="aveart-special-offers">
           <div className="aveart-section-heading">
             <div><p className="aveart-eyebrow">Selected savings</p><h2 id="aveart-special-offers">Special Offers</h2></div>
             <button className="aveart-text-link" onClick={() => onNavigate('catalog', 'sale')}>View all offers ↗</button>
           </div>
-          <div className="aveart-product-grid">
+          <div className="aveart-product-grid aveart-offers-grid">
             {specialOffers.map((product) => <ProductCard key={product.id} product={product} onSelect={(slug) => onNavigate('product', slug)} onBuyNow={onBuyNow} />)}
           </div>
         </section>
       )}
 
       {featuredPicks.length > 0 && (
-        <section className="aveart-reference-section" aria-labelledby="aveart-featured-picks">
+        <section id="aveart-featured-picks-section" className="aveart-reference-section" aria-labelledby="aveart-featured-picks">
           <div className="aveart-section-heading">
             <div><p className="aveart-eyebrow">Chosen for the edit</p><h2 id="aveart-featured-picks">Featured Picks</h2></div>
             <button className="aveart-text-link" onClick={() => onNavigate('catalog')}>Explore all pieces ↗</button>
           </div>
-          <div className="aveart-product-grid">
+          <div className="aveart-product-grid aveart-featured-grid">
             {featuredPicks.map((product) => <ProductCard key={product.id} product={product} onSelect={(slug) => onNavigate('product', slug)} onBuyNow={onBuyNow} />)}
           </div>
         </section>
       )}
 
-      <section className="aveart-reference-editorial">
+      <section id="aveart-editorial-section" className="aveart-reference-editorial">
         <div className="aveart-editorial-image-wrap">
           <img src={womenImage} alt="AVEART women's collection in a neutral flat lay" loading="lazy" decoding="async" />
         </div>
@@ -222,11 +222,11 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
         </div>
       </section>
 
-      <section className="aveart-reference-section aveart-category-section">
+      <section id="aveart-category-section" className="aveart-reference-section aveart-category-section">
         <div className="aveart-section-heading centered">
           <div><p className="aveart-eyebrow">Find your fit</p><h2>Shop by category</h2></div>
         </div>
-        <div className="aveart-category-grid">
+        <div className="aveart-category-grid aveart-primary-categories-grid">
           <button className="aveart-category-card" onClick={() => onNavigate('catalog_gender', 'women')}>
             <img src={womenImage} alt="Women's fashion collection" loading="lazy" decoding="async" />
             <span className="aveart-category-overlay" />
@@ -245,7 +245,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
         </div>
       </section>
 
-      <section className="aveart-reference-section" aria-labelledby="aveart-style-inspiration">
+      <section id="aveart-style-inspiration-section" className="aveart-reference-section" aria-labelledby="aveart-style-inspiration">
         <div className="aveart-section-heading">
           <div><p className="aveart-eyebrow">Ideas for everyday</p><h2 id="aveart-style-inspiration">Style Inspiration</h2></div>
         </div>
@@ -263,7 +263,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
         </div>
       </section>
 
-      <section className="aveart-reference-newsletter">
+      <section id="aveart-newsletter-section" className="aveart-reference-newsletter">
         <div className="aveart-newsletter-inner">
           <p className="aveart-eyebrow">The AVEART edit</p>
           <h2>Style, your way.</h2>
@@ -274,7 +274,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
         </div>
       </section>
 
-      <section className="aveart-reference-benefits" aria-label="Shopping information">
+      <section id="aveart-benefits-section" className="aveart-reference-benefits" aria-label="Shopping information">
         <div className="aveart-benefit" aria-label="Free South African delivery. No delivery fee at checkout."><Truck size={23} strokeWidth={1.6} aria-hidden="true" /><div><strong>Free SA delivery</strong><span>No delivery fee at checkout</span></div></div>
         <div className="aveart-benefit" aria-label="Clear, simple checkout. Review your total before payment."><ShieldCheck size={23} strokeWidth={1.6} aria-hidden="true" /><div><strong>Clear, simple checkout</strong><span>Review your total before payment</span></div></div>
         <div className="aveart-benefit" aria-label="Order visibility. Track your order online."><Heart size={23} strokeWidth={1.6} aria-hidden="true" /><div><strong>Order visibility</strong><span>Track your order online</span></div></div>
