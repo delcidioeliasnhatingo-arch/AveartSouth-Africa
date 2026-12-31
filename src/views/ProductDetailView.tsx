@@ -315,12 +315,12 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
       </div>
 
       {/* Main PDP Grid: Gallery (Left) vs Purchase Module (Right) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="aveart-product-layout grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         
         {/* Left Column: High-Res Fashion Imagery */}
-        <div className="lg:col-span-7 space-y-4">
+        <div className="aveart-product-gallery-column lg:col-span-7 space-y-4">
           <div
-            className="relative aspect-[3/4] bg-slate-100 rounded-xl overflow-hidden border border-slate-200 shadow-sm touch-pan-y"
+            className="aveart-product-gallery-media relative aspect-[3/4] bg-slate-100 rounded-xl overflow-hidden border border-slate-200 shadow-sm touch-pan-y"
             role="region"
             aria-label="Product photo carousel"
             tabIndex={0}
@@ -418,7 +418,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             ) : null}
           </div>
           {/* Product Description and expandable details */}
-          <section className="p-6 bg-white border border-slate-200 rounded-xl space-y-4 shadow-sm">
+          <section className="aveart-product-description p-6 bg-white border border-slate-200 rounded-xl space-y-4 shadow-sm">
             <div>
               <h2 className="text-xs uppercase tracking-wider text-slate-900 font-bold">
                 Product Description
@@ -522,8 +522,8 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         </div>
 
         {/* Right Column: Contiguous Purchase Module */}
-        <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
-          <div className="bg-white border border-slate-200 p-8 rounded-xl shadow-sm space-y-6">
+        <div className="aveart-product-purchase-column lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+          <div className="aveart-product-purchase-card bg-white border border-slate-200 p-8 rounded-xl shadow-sm space-y-6">
             
             {/* Header / Brand metadata */}
             <div>
@@ -623,7 +623,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   </span>
                   <span className="text-xs text-emerald-700 font-bold cursor-pointer hover:underline">South African Sizing Guide</span>
                 </div>
-                <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
+                <div className="aveart-product-size-grid grid grid-cols-4 sm:grid-cols-5 gap-2">
                   {product.sizes.map((sz) => {
                     const isAvailable = product.variants?.some(
                       (v) => v.size === sz && v.stock_quantity > 0
@@ -652,7 +652,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
             {/* Quantity Stepper & Add to Bag CTA */}
             <div className="space-y-3 pt-2">
-              <div className="flex items-center gap-3">
+              <div className="aveart-product-purchase-actions flex items-center gap-3">
                 <div className="flex items-center border border-slate-200 rounded-xl bg-slate-50 h-12 px-3">
                   <button
                     type="button"
@@ -807,7 +807,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="aveart-recommendation-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {displayedRecommendations.map((rec) => (
               <ProductCard
                 key={rec.id}
