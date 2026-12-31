@@ -1355,3 +1355,400 @@ footer.aveart-reference-footer {
     white-space: nowrap !important;
   }
 }
+
+
+/* AVEART mobile refinement — section order, calmer product rhythm and concise footer */
+@media (max-width: 640px) {
+  .aveart-reference-home {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* A shorter, more direct first screen */
+  .aveart-reference-home .aveart-reference-hero {
+    order: 0;
+    min-height: clamp(390px, 110vw, 455px) !important;
+    max-height: 455px;
+  }
+  .aveart-reference-hero-image { object-position: 60% center !important; }
+  .aveart-reference-hero-content {
+    width: calc(100% - 36px) !important;
+    padding: 48px 0 54px !important;
+  }
+  .aveart-reference-home .aveart-reference-hero-content h1 {
+    max-width: 300px;
+    font-size: clamp(42px, 11vw, 52px) !important;
+    line-height: .98 !important;
+    letter-spacing: .01em !important;
+  }
+  .aveart-reference-home .aveart-reference-hero-content .aveart-eyebrow {
+    margin-bottom: 11px !important;
+    font-size: 8px !important;
+  }
+  .aveart-reference-home .aveart-hero-copy {
+    max-width: 300px;
+    margin-top: 15px !important;
+    font-size: 11px !important;
+    line-height: 1.6 !important;
+  }
+  .aveart-reference-home .aveart-primary-button {
+    min-height: 41px !important;
+    margin-top: 19px !important;
+    padding: 0 15px !important;
+    font-size: 9px !important;
+  }
+  .aveart-hero-slide-indicators { bottom: 14px !important; }
+
+  /* Quick category access comes before the product grids */
+  #aveart-category-section { order: 1; }
+  #aveart-new-arrivals-section { order: 2; }
+  .aveart-collection-section { order: 3; }
+  #aveart-editorial-section { order: 4; }
+  #aveart-special-offers-section { order: 5; }
+  #aveart-featured-picks-section { order: 6; }
+  #aveart-newsletter-section { order: 7; }
+  #aveart-benefits-section { order: 8; }
+
+  /* The second inspiration grid repeats the same category destinations.
+     Keep it on desktop; on mobile the compact category strip is clearer. */
+  #aveart-style-inspiration-section { display: none !important; }
+
+  .aveart-reference-home .aveart-reference-section {
+    width: calc(100% - 32px) !important;
+    padding: 25px 0 27px !important;
+  }
+  .aveart-reference-home .aveart-section-heading {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-end !important;
+    justify-content: space-between !important;
+    gap: 9px !important;
+    margin-bottom: 14px !important;
+  }
+  .aveart-reference-home .aveart-section-heading > div { min-width: 0; }
+  .aveart-reference-home .aveart-section-heading .aveart-eyebrow {
+    margin-bottom: 5px !important;
+    font-size: 8px !important;
+  }
+  .aveart-reference-home .aveart-section-heading h2 {
+    font-size: 21px !important;
+    line-height: 1.12 !important;
+    font-weight: 700 !important;
+  }
+  .aveart-reference-home .aveart-section-heading .aveart-text-link {
+    max-width: 46%;
+    padding: 4px 0 !important;
+    font-size: 8px !important;
+    line-height: 1.35 !important;
+    text-align: right;
+    white-space: normal;
+  }
+
+  /* Filters stay in one tidy, swipeable row */
+  .aveart-reference-home .aveart-filter-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 7px !important;
+    margin: 0 0 14px !important;
+    padding: 1px 0 5px;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .aveart-reference-home .aveart-filter-row::-webkit-scrollbar,
+  .aveart-primary-categories-grid::-webkit-scrollbar { display: none; }
+  .aveart-reference-home .aveart-filter {
+    flex: 0 0 auto;
+    padding: 7px 10px !important;
+    font-size: 9px !important;
+  }
+
+  /* Two balanced columns, square imagery and legible action buttons */
+  .aveart-reference-home .aveart-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .aveart-reference-home .aveart-reference-product-card {
+    min-width: 0 !important;
+    align-self: start !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+  }
+  .aveart-reference-home .aveart-reference-product-card > div:first-child {
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+  }
+  .aveart-reference-home .aveart-reference-product-card > div:first-child > img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+  .aveart-reference-home .aveart-reference-product-card > div:last-child {
+    min-width: 0;
+    padding: 8px 8px 9px !important;
+    gap: 6px !important;
+  }
+  .aveart-reference-home .aveart-reference-product-card h3,
+  .aveart-reference-home .aveart-reference-product-card h4 {
+    min-height: 28px !important;
+    max-height: 2.6em !important;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+  .aveart-reference-home .aveart-reference-product-card [aria-label="Available colour variants"] {
+    gap: 5px !important;
+    margin-top: 4px !important;
+  }
+  .aveart-reference-home .aveart-reference-product-card [aria-label="Available colour variants"] > span {
+    width: 17px !important;
+    height: 17px !important;
+  }
+  .aveart-reference-home .aveart-reference-product-card > div:last-child > div:nth-child(2) {
+    padding-top: 5px !important;
+    gap: 4px !important;
+  }
+  .aveart-reference-home .aveart-reference-product-card > div:last-child > div:nth-child(2) span {
+    font-size: 11px !important;
+  }
+  .aveart-reference-home .aveart-reference-product-card > div:last-child > div:nth-child(3) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+  .aveart-reference-home .aveart-reference-product-card > div:last-child > div:nth-child(3) button {
+    min-width: 0 !important;
+    min-height: 34px !important;
+    height: 34px !important;
+    padding: 4px 3px !important;
+    font-size: 8.5px !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+    border-radius: 3px !important;
+  }
+
+  /* Show a curated number of items in each mobile section; full lists remain
+     available from the existing section links and on larger screens. */
+  .aveart-collection-grid > :nth-child(n + 5) { display: none !important; }
+  .aveart-offers-grid > :nth-child(n + 3),
+  .aveart-featured-grid > :nth-child(n + 3) { display: none !important; }
+
+  /* Three categories become a compact horizontal browse strip */
+  #aveart-category-section {
+    width: 100% !important;
+    padding: 22px 0 23px !important;
+  }
+  #aveart-category-section .aveart-section-heading {
+    width: calc(100% - 32px);
+    margin: 0 auto 13px !important;
+    justify-content: center !important;
+    text-align: center;
+  }
+  #aveart-category-section .aveart-section-heading h2 { font-size: 21px !important; }
+  .aveart-primary-categories-grid {
+    display: flex !important;
+    gap: 9px !important;
+    width: 100%;
+    padding: 0 16px 5px;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .aveart-primary-categories-grid .aveart-category-card {
+    flex: 0 0 42%;
+    width: 42%;
+    height: auto !important;
+    aspect-ratio: 4 / 5 !important;
+    scroll-snap-align: start;
+    border-radius: 4px !important;
+  }
+  .aveart-primary-categories-grid .aveart-category-card > img {
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+  }
+  .aveart-primary-categories-grid .aveart-category-copy {
+    right: 7px !important;
+    bottom: 7px !important;
+    left: 7px !important;
+    min-height: 38px;
+    padding: 8px 9px !important;
+  }
+  .aveart-primary-categories-grid .aveart-category-copy strong {
+    font-size: 13px !important;
+  }
+  .aveart-primary-categories-grid .aveart-category-copy > span {
+    font-size: 13px !important;
+  }
+
+  /* Editorial image and copy use a shorter mobile rhythm */
+  .aveart-reference-editorial {
+    grid-template-columns: 1fr !important;
+    min-height: 0 !important;
+  }
+  .aveart-editorial-image-wrap,
+  .aveart-editorial-image-wrap img {
+    width: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    height: 210px !important;
+  }
+  .aveart-editorial-copy { padding: 22px 18px 25px !important; }
+  .aveart-editorial-copy .aveart-eyebrow { margin-bottom: 8px !important; }
+  .aveart-editorial-copy h2 { font-size: 27px !important; line-height: 1.08 !important; }
+  .aveart-editorial-copy > p:not(.aveart-eyebrow) {
+    margin: 10px 0 0 !important;
+    font-size: 11px !important;
+    line-height: 1.6 !important;
+  }
+  .aveart-editorial-copy .aveart-outline-button {
+    min-height: 38px !important;
+    margin-top: 14px !important;
+    padding: 0 13px !important;
+    font-size: 8px !important;
+  }
+
+  /* A shorter closing banner keeps the benefits row close to the footer */
+  .aveart-newsletter-inner {
+    width: calc(100% - 32px) !important;
+    padding: 28px 0 30px !important;
+  }
+  .aveart-newsletter-inner .aveart-eyebrow { margin-bottom: 7px !important; font-size: 8px !important; }
+  .aveart-newsletter-inner h2 { font-size: 25px !important; }
+  .aveart-newsletter-inner > p:not(.aveart-eyebrow):not(.aveart-newsletter-success) {
+    margin-top: 9px !important;
+    font-size: 11px !important;
+    line-height: 1.55 !important;
+  }
+  .aveart-newsletter-inner .aveart-primary-button {
+    min-height: 39px !important;
+    margin-top: 14px !important;
+  }
+
+  /* Keep the three reassurance points compact and readable */
+  .aveart-reference-home .aveart-reference-benefits {
+    order: 8;
+    width: calc(100% - 32px) !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    padding: 13px 0 !important;
+  }
+  .aveart-reference-home .aveart-benefit {
+    min-width: 0 !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    text-align: center !important;
+  }
+  .aveart-reference-home .aveart-benefit > svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  .aveart-reference-home .aveart-benefit strong { display: none !important; }
+  .aveart-reference-home .aveart-benefit span {
+    max-width: 108px;
+    white-space: normal !important;
+    font-size: 8px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Compact mobile footer: tap-open groups instead of a long list of links */
+  #aveart-footer .aveart-footer-desktop { display: none !important; }
+  #aveart-footer .aveart-footer-mobile {
+    display: block !important;
+    width: calc(100% - 32px);
+    margin: 0 auto;
+    padding: 15px 0 5px;
+  }
+  #aveart-footer .aveart-footer-mobile-brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 9px;
+  }
+  #aveart-footer .aveart-footer-mobile-brand .aveart-footer-wordmark {
+    min-height: 0 !important;
+    gap: 6px !important;
+    font-size: 14px !important;
+  }
+  #aveart-footer .aveart-footer-mobile-brand .aveart-footer-logo {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  #aveart-footer .aveart-footer-mobile-brand > p {
+    flex: 1 1 100%;
+    max-width: 100%;
+    margin: 0 !important;
+    color: #bdbdbd !important;
+    font-size: 9px !important;
+    line-height: 1.45 !important;
+  }
+  #aveart-footer .aveart-footer-mobile-groups {
+    margin-top: 11px;
+    border-top: 1px solid #303030;
+  }
+  #aveart-footer .aveart-footer-mobile-group {
+    border-bottom: 1px solid #303030;
+  }
+  #aveart-footer .aveart-footer-mobile-group > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 34px;
+    padding: 7px 1px;
+    color: #fff;
+    cursor: pointer;
+    list-style: none;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  #aveart-footer .aveart-footer-mobile-group > summary::-webkit-details-marker { display: none; }
+  #aveart-footer .aveart-footer-mobile-group > summary::after {
+    content: '+';
+    color: #bdbdbd;
+    font-size: 15px;
+    font-weight: 400;
+  }
+  #aveart-footer .aveart-footer-mobile-group[open] > summary::after { content: '−'; }
+  #aveart-footer .aveart-footer-mobile-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px 10px;
+    padding: 2px 0 10px;
+  }
+  #aveart-footer .aveart-footer-mobile-links > button {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 27px;
+    padding: 3px 0;
+    border: 0;
+    background: transparent;
+    color: #c7c7c7;
+    font-size: 10px;
+    line-height: 1.35;
+    text-align: left;
+  }
+  #aveart-footer .aveart-footer-mobile-links > button:hover { color: #fff; }
+  #aveart-footer .aveart-footer-bottom {
+    width: calc(100% - 32px) !important;
+    padding: 9px 0 11px !important;
+    gap: 8px !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center;
+    font-size: 8px !important;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 380px) {
+  .aveart-reference-home .aveart-reference-product-card > div:last-child > div:nth-child(3) button {
+    font-size: 8px !important;
+  }
+  .aveart-primary-categories-grid .aveart-category-card { flex-basis: 44%; width: 44%; }
+  #aveart-footer .aveart-footer-bottom { font-size: 7.5px !important; }
+}
