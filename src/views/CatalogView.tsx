@@ -166,7 +166,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
     <div className="aveart-reference-catalog w-full max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 py-8 space-y-8">
       
       {/* Header & Market Indicator */}
-      <div className="border-b border-slate-200 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="aveart-catalog-heading border-b border-slate-200 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <span className="text-xs uppercase tracking-wider text-emerald-700 font-extrabold flex items-center gap-1.5">
             <span>Fashion Catalog · South Africa (ZAR)</span>
@@ -197,7 +197,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       </div>
 
       {/* Primary Gender & Department Segmented Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+      <div className="aveart-catalog-departments flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
         <button
           onClick={() => {
             setSelectedGender('all');
@@ -274,11 +274,11 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       </div>
 
       {/* Filter and Sort Toolbar */}
-      <div className="bg-white p-4 border border-slate-200 rounded-lg flex flex-wrap items-center justify-between gap-4 shadow-sm">
+      <div className="aveart-catalog-toolbar bg-white p-4 border border-slate-200 rounded-lg flex flex-wrap items-center justify-between gap-4 shadow-sm">
         
         {/* Left: Search & Quick Filters */}
-        <div className="flex flex-wrap items-center gap-3 flex-1 min-w-[280px]">
-          <div className="relative flex-1 max-w-xs">
+        <div className="aveart-catalog-controls flex flex-wrap items-center gap-3 flex-1 min-w-[280px]">
+          <div className="aveart-catalog-search relative flex-1 max-w-xs">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -293,7 +293,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           <select
             value={priceRange}
             onChange={(e) => setPriceRange(e.target.value)}
-            className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#87977D] cursor-pointer"
+            className="aveart-catalog-price-filter bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#87977D] cursor-pointer"
           >
             <option value="all">All Prices (ZAR)</option>
             <option value="under1000">Under R 1,000</option>
@@ -302,7 +302,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           </select>
 
           {/* In Stock Only Checkbox */}
-          <label className="flex items-center gap-2 text-xs text-slate-700 font-bold cursor-pointer select-none">
+          <label className="aveart-catalog-stock-filter flex items-center gap-2 text-xs text-slate-700 font-bold cursor-pointer select-none">
             <input
               type="checkbox"
               checked={inStockOnly}
@@ -314,8 +314,8 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         </div>
 
         {/* Right: Sort & Reset */}
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 text-xs text-slate-600">
+        <div className="aveart-catalog-sort-controls flex items-center gap-3">
+          <div className="aveart-catalog-sort flex items-center gap-2 text-xs text-slate-600">
             <span className="hidden sm:inline font-bold">Sort by:</span>
             <select
               value={sortOption}
@@ -344,7 +344,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
 
       {/* Product Grid Area: 4 columns desktop, 3 tablet, 2 mobile */}
       {loading ? (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="aveart-catalog-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
             <div key={i} className="aspect-[3/4] bg-white border border-slate-200 rounded-lg animate-pulse" />
           ))}
@@ -366,7 +366,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="aveart-catalog-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {products.map((product) => (
             <ProductCard
               key={product.id}
