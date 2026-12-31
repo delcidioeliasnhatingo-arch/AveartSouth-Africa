@@ -2184,3 +2184,90 @@ footer.aveart-reference-footer {
     line-height: 1.4 !important;
   }
 }
+
+
+/* AVEART footer: deliberately short, with only essential navigation. */
+#aveart-footer.aveart-footer-compact {
+  padding: 15px 0 0 !important;
+  min-height: 0 !important;
+  background: #000 !important;
+  color: #fff !important;
+}
+#aveart-footer .aveart-footer-compact-main {
+  width: min(100% - 36px, 1120px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 22px;
+  padding: 0 0 13px;
+}
+#aveart-footer .aveart-footer-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff !important;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  white-space: nowrap;
+}
+#aveart-footer .aveart-footer-logo { width: 19px !important; height: 19px !important; color: #fff !important; }
+#aveart-footer .aveart-footer-compact-tagline {
+  margin: 0;
+  color: #bbb !important;
+  font-size: 10px;
+  line-height: 1.4;
+}
+#aveart-footer .aveart-footer-compact-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+}
+#aveart-footer .aveart-footer-compact-links button {
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: #ddd !important;
+  font-size: 10px;
+}
+#aveart-footer .aveart-footer-bottom {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 9px 18px 10px !important;
+  border-top: 1px solid #333 !important;
+  justify-content: center !important;
+  text-align: center;
+  font-size: 9px !important;
+}
+#aveart-footer .aveart-footer-bottom > span:last-child { display: none !important; }
+@media (max-width: 640px) {
+  #aveart-footer.aveart-footer-compact { padding-top: 12px !important; }
+  #aveart-footer .aveart-footer-compact-main {
+    width: calc(100% - 32px);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 5px 12px;
+    padding-bottom: 10px;
+  }
+  #aveart-footer .aveart-footer-wordmark { font-size: 13px; }
+  #aveart-footer .aveart-footer-logo { width: 17px !important; height: 17px !important; }
+  #aveart-footer .aveart-footer-compact-tagline {
+    font-size: 9px;
+    text-align: right;
+  }
+  #aveart-footer .aveart-footer-compact-links {
+    grid-column: 1 / -1;
+    justify-content: center;
+    gap: 4px 18px;
+    padding-top: 5px;
+  }
+  #aveart-footer .aveart-footer-compact-links button { font-size: 9px; }
+  #aveart-footer .aveart-footer-bottom { padding: 8px 12px !important; }
+}
