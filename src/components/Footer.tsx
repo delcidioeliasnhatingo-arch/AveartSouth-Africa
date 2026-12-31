@@ -87,7 +87,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => (
     </div>
 
     <div className="aveart-footer-bottom">
-      <span>© 2026 AVEART. All rights reserved.</span>
+      <span>© {new Date().getFullYear()} AVEART. All rights reserved.</span>
       <span>STYLE EDITION</span>
     </div>
   </footer>
