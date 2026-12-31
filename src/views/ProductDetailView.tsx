@@ -7,7 +7,7 @@ import {
   AlertCircle,
   ShoppingBag,
   Zap,
-  PackageCheck,
+  RotateCcw,
   Heart,
   Share2,
   ChevronLeft,
@@ -18,7 +18,6 @@ import {
 import { Product, ProductVariant, formatZAR } from '../types/index.ts';
 import { useCart } from '../context/CartContext.tsx';
 import { ProductCard } from '../components/ProductCard.tsx';
-import { trackStoreActivity } from '../utils/storeActivity.ts';
 
 interface ProductDetailViewProps {
   slug: string;
@@ -62,7 +61,6 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
   const [selectedColor, setSelectedColor] = useState<string>('');
   const [quantity, setQuantity] = useState<number>(1);
   const [detailsExpanded, setDetailsExpanded] = useState(false);
-  const [sizeInfoExpanded, setSizeInfoExpanded] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -178,7 +176,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
     setSelectedSize(sz);
     if (!product?.variants) return;
     const matchingColour = product.variants.find((v) => v.size === sz && (!selectedColor || v.color === selectedColor) && v.stock_quantity > 0);
-    const fallback = matchingColour || product.variants.find((v) => v.size === sz && (!selectedColor || v.color === selectedColor) && v.stock_quantity > 0) || product.variants.find((v) => v.size === sz);
+    const fallback = matchingColour || product.variants.find((v) => v.size === sz && v.stock_quantity > 0) || product.variants.find((v) => v.size === sz);
     if (fallback) {
       setSelectedVariant(fallback);
       if (fallback.color) setSelectedColor(fallback.color);
@@ -261,18 +259,6 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
   const handleAddToCart = () => {
     if (!selectedVariant || isOutOfStock) return;
-    trackStoreActivity('add_to_cart', {
-      currentView: 'product',
-      productId: String(product.id),
-      productName: product.title,
-      variantId: String(selectedVariant.id),
-      variantName: selectedVariant.name || [selectedSize, selectedColor].filter(Boolean).join(' / '),
-      size: selectedSize || selectedVariant.size || '',
-      color: selectedColor || selectedVariant.color || '',
-      quantity,
-      value: Number((currentPrice * quantity).toFixed(2)),
-      stage: 'cart',
-    });
     addItem(selectedVariant.id, quantity, {
       productTitle: product.title,
       variantName: selectedVariant.name,
@@ -287,18 +273,6 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
   const handleBuyNow = () => {
     if (!selectedVariant || isOutOfStock) return;
-    trackStoreActivity('buy_now_clicked', {
-      currentView: 'product',
-      productId: String(product.id),
-      productName: product.title,
-      variantId: String(selectedVariant.id),
-      variantName: selectedVariant.name || [selectedSize, selectedColor].filter(Boolean).join(' / '),
-      size: selectedSize || selectedVariant.size || '',
-      color: selectedColor || selectedVariant.color || '',
-      quantity,
-      value: Number((currentPrice * quantity).toFixed(2)),
-      stage: 'checkout_intent',
-    });
     handleAddToCart();
     onBuyNow();
   };
@@ -314,7 +288,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
   );
 
   return (
-    <div className="aveart-reference-product-page w-full max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pt-8 pb-24 lg:pt-8 lg:pb-8 space-y-16">
+    <div className="aveart-reference-product-page w-full max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 py-8 space-y-16">
       
       {/* Breadcrumb Navigation */}
       <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
@@ -341,12 +315,12 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
       </div>
 
       {/* Main PDP Grid: Gallery (Left) vs Purchase Module (Right) */}
-      <div className="aveart-product-detail-layout grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         
         {/* Left Column: High-Res Fashion Imagery */}
-        <div className="aveart-product-gallery-column lg:col-span-7 space-y-4">
+        <div className="lg:col-span-7 space-y-4">
           <div
-            className="aveart-product-gallery relative aspect-[3/4] bg-slate-100 rounded-xl overflow-hidden border border-slate-200 shadow-sm touch-pan-y"
+            className="relative aspect-[3/4] bg-slate-100 rounded-xl overflow-hidden border border-slate-200 shadow-sm touch-pan-y"
             role="region"
             aria-label="Product photo carousel"
             tabIndex={0}
@@ -377,27 +351,18 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               );
             }}
           >
-            <button type="button" className="aveart-product-back" onClick={onBack} aria-label="Back to the collection"><ArrowLeft size={19} /></button>
             {activeGalleryImage ? (
               <img
                 src={activeGalleryImage}
                 alt={`${product.title} — photo ${safeImageIndex + 1} of ${galleryImages.length}`}
                 draggable={false}
-                className="aveart-product-main-image w-full h-full object-contain object-center select-none"
+                className="w-full h-full object-cover object-top select-none"
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center text-xs text-slate-400">
                 Product image unavailable
               </div>
             )}
-            <div className="aveart-product-thumb-rail" aria-label="More product photos">
-              {galleryImages.slice(0, 4).map((image, index) => (
-                <button key={image + index} type="button" onClick={() => setActiveImageIndex(index)} aria-label={`View product photo ${index + 1}`} aria-pressed={safeImageIndex === index}>
-                  <img src={image} alt="" loading="lazy" decoding="async" />
-                </button>
-              ))}
-              {galleryImages.length > 4 && <span>+{galleryImages.length - 4}</span>}
-            </div>
             {galleryImages.length > 1 && (
               <>
                 <button
@@ -453,7 +418,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             ) : null}
           </div>
           {/* Product Description and expandable details */}
-          <section className="aveart-product-description p-6 bg-white border border-slate-200 rounded-xl space-y-4 shadow-sm">
+          <section className="p-6 bg-white border border-slate-200 rounded-xl space-y-4 shadow-sm">
             <div>
               <h2 className="text-xs uppercase tracking-wider text-slate-900 font-bold">
                 Product Description
@@ -557,8 +522,8 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         </div>
 
         {/* Right Column: Contiguous Purchase Module */}
-        <div className="aveart-product-purchase-column lg:col-span-5 lg:sticky lg:top-24 space-y-6">
-          <div className="aveart-product-purchase-card bg-white border border-slate-200 p-8 rounded-xl shadow-sm space-y-6">
+        <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+          <div className="bg-white border border-slate-200 p-8 rounded-xl shadow-sm space-y-6">
             
             {/* Header / Brand metadata */}
             <div>
@@ -566,7 +531,8 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 <span>{product.gender}</span>
                 <span aria-hidden="true">·</span>
                 <span>{product.category_name}</span>
-
+                <span aria-hidden="true">·</span>
+                <span>{product.artisan}</span>
               </div>
               <h1 className="text-2xl sm:text-3xl text-slate-900 font-black leading-tight [text-wrap:balance]">
                 {product.title}
@@ -606,7 +572,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 ) : (
                   <span className="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full flex items-center gap-1">
                     <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>In Stock</span>
+                    <span>In Stock · Ready to Ship</span>
                   </span>
                 )}
               </div>
@@ -655,21 +621,12 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   <span className="uppercase tracking-wider font-bold text-slate-700">
                     Select Size
                   </span>
-                  {descriptionSections?.sizing_information && (
-                    <button
-                      type="button"
-                      onClick={() => setSizeInfoExpanded((expanded) => !expanded)}
-                      aria-expanded={sizeInfoExpanded}
-                      className="text-xs font-bold text-slate-700 underline underline-offset-4 hover:text-black"
-                    >
-                      {sizeInfoExpanded ? 'Hide size details' : 'View size details'}
-                    </button>
-                  )}
+                  <span className="text-xs text-emerald-700 font-bold cursor-pointer hover:underline">South African Sizing Guide</span>
                 </div>
                 <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
                   {product.sizes.map((sz) => {
                     const isAvailable = product.variants?.some(
-                      (v) => v.size === sz && (!selectedColor || v.color === selectedColor) && v.stock_quantity > 0
+                      (v) => v.size === sz && v.stock_quantity > 0
                     );
                     return (
                       <button
@@ -690,17 +647,12 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     );
                   })}
                 </div>
-                {sizeInfoExpanded && descriptionSections?.sizing_information && (
-                  <p className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs leading-relaxed text-slate-600">
-                    {descriptionSections.sizing_information}
-                  </p>
-                )}
               </div>
             )}
 
             {/* Quantity Stepper & Add to Bag CTA */}
-            <div className="aveart-product-actions space-y-3 pt-2">
-              <div className="aveart-product-action-row flex items-center gap-3">
+            <div className="space-y-3 pt-2">
+              <div className="flex items-center gap-3">
                 <div className="flex items-center border border-slate-200 rounded-xl bg-slate-50 h-12 px-3">
                   <button
                     type="button"
@@ -746,16 +698,16 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               {/* Trust Markers */}
               <div className="pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600 font-medium">
                 <div className="flex items-center gap-2.5">
-                  <Truck className="w-4 h-4 shrink-0" />
-                  <span>Free delivery across South Africa</span>
+                  <Truck className="w-4 h-4 text-emerald-700 shrink-0" />
+                  <span>Free Express Courier in South Africa over R 1,000</span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <ShieldCheck className="w-4 h-4 shrink-0" />
-                  <span>Review your total before payment</span>
+                  <RotateCcw className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>14-day hassle-free South African returns & exchanges</span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <PackageCheck className="w-4 h-4 shrink-0" />
-                  <span>Track your order online</span>
+                  <ShieldCheck className="w-4 h-4 text-indigo-600 shrink-0" />
+                  <span>Secure Debito Pay, Instant EFT & Card Checkout</span>
                 </div>
               </div>
             </div>
@@ -871,33 +823,6 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         )}
 
       </section>
-
-      {/* Mobile sticky buy bar — keeps price & checkout always one tap away */}
-      {product && (
-        <div className="fixed inset-x-0 bottom-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-6px_20px_rgba(0,0,0,0.10)] px-4 py-3 flex items-center gap-3" aria-label="Quick purchase">
-          <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-bold uppercase tracking-wide text-slate-500 truncate">{product.title}</p>
-            <div className="flex items-baseline gap-2">
-              {hasDiscount && (
-                <span className="text-[11px] text-slate-400 line-through font-mono tabular-nums">{formatZAR(compareAtPrice)}</span>
-              )}
-              <span className="text-base font-black text-slate-900 font-mono tabular-nums">{formatZAR(currentPrice)}</span>
-            </div>
-          </div>
-          {isOutOfStock ? (
-            <span className="px-4 py-3 rounded-xl bg-slate-100 text-slate-500 text-[10px] font-extrabold uppercase tracking-wide">Sold out</span>
-          ) : (
-            <>
-              <button type="button" onClick={handleAddToCart} className="h-11 px-4 border border-slate-300 rounded-xl text-[10px] font-extrabold uppercase tracking-wide text-slate-900 bg-white hover:bg-slate-50 cursor-pointer">
-                Add
-              </button>
-              <button type="button" onClick={handleBuyNow} className="h-11 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-extrabold uppercase tracking-wide shadow-md cursor-pointer">
-                Buy Now
-              </button>
-            </>
-          )}
-        </div>
-      )}
 
     </div>
   );

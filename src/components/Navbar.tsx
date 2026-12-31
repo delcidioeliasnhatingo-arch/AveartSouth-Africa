@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { Search, ShoppingCart, ShoppingBag, User as UserIcon, Home as HomeIcon, Shield, X, Heart } from 'lucide-react';
+import { Search, ShoppingCart, User as UserIcon, Shield, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useCart } from '../context/CartContext.tsx';
-import { useWishlist } from '../utils/wishlist.ts';
 import { Logo } from './Logo.tsx';
 
 interface NavbarProps {
@@ -14,7 +13,6 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ currentView, currentParam, onNavigate }) => {
   const { user } = useAuth();
   const { openDrawer, totalItemCount } = useCart();
-  const wishlistSlugs = useWishlist();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -58,14 +56,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, currentParam, onNav
 
   return (
     <>
-      <div className="aveart-announcement w-full bg-black px-3 py-2 text-center text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
+      <div className="w-full bg-black px-3 py-2 text-center text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
         <span>Free delivery in South Africa</span>
         <span className="mx-2 text-white/50">·</span>
         <span className="text-white/75">Discover the new season</span>
       </div>
 
-      <header className="aveart-site-header sticky top-0 z-40 w-full border-b border-[#e9e9e6] bg-white/95 shadow-[0_2px_12px_rgba(0,0,0,0.035)] backdrop-blur-md">
-        <div className="aveart-site-header-row mx-auto flex min-h-[66px] w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:min-h-[76px] sm:px-7 lg:px-10">
+      <header className="sticky top-0 z-40 w-full border-b border-[#e9e9e6] bg-white/95 shadow-[0_2px_12px_rgba(0,0,0,0.035)] backdrop-blur-md">
+        <div className="mx-auto flex min-h-[66px] w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:min-h-[76px] sm:px-7 lg:px-10">
           <button
             type="button"
             onClick={() => onNavigate('home')}
@@ -118,25 +116,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, currentParam, onNav
 
             <button
               type="button"
-              onClick={() => onNavigate('wishlist')}
-              aria-label={`Wishlist, ${wishlistSlugs.length} saved pieces`}
-              title="Wishlist"
-              className={`relative flex h-10 w-10 items-center justify-center rounded-full transition-colors
-                ${currentView === 'wishlist' ? 'bg-[#f1f1ee] text-black' : 'text-[#343434] hover:bg-[#f4f4f1] hover:text-black'}`}
-            >
-              <Heart
-                className={`h-[19px] w-[19px] ${wishlistSlugs.length ? 'fill-[#C94F4F] text-[#C94F4F]' : ''}`}
-                strokeWidth={1.7}
-              />
-              {wishlistSlugs.length > 0 && (
-                <span className="absolute right-0 top-0 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#C94F4F] px-1 text-[9px] font-bold text-white">
-                  {wishlistSlugs.length}
-                </span>
-              )}
-            </button>
-
-            <button
-              type="button"
               onClick={openDrawer}
               aria-label={`Shopping bag, ${totalItemCount} items`}
               title="Shopping bag"
@@ -153,26 +132,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, currentParam, onNav
           </div>
         </div>
 
-        {!['admin', 'checkout', 'confirmation', 'payment-return'].includes(currentView) && (
-          <nav aria-label="Mobile navigation" className="aveart-mobile-bottom-nav lg:hidden">
-            <button type="button" onClick={() => onNavigate('home')} aria-current={currentView === 'home' ? 'page' : undefined}>
-              <HomeIcon size={20} strokeWidth={1.8} />
-              <span>Home</span>
-            </button>
-            <button type="button" onClick={() => setIsSearchOpen(true)}>
-              <Search size={20} strokeWidth={1.8} />
-              <span>Search</span>
-            </button>
-            <button type="button" onClick={openDrawer} aria-label={`Cart, ${totalItemCount} items`}>
-              <span className="aveart-mobile-cart-icon"><ShoppingBag size={20} strokeWidth={1.8} />{totalItemCount > 0 && <i>{totalItemCount}</i>}</span>
-              <span>Cart</span>
-            </button>
-            <button type="button" onClick={() => onNavigate('account')} aria-current={currentView === 'account' ? 'page' : undefined}>
-              <UserIcon size={20} strokeWidth={1.8} />
-              <span>Profile</span>
-            </button>
-          </nav>
-        )}
+        <nav aria-label="Mobile navigation" className="border-t border-[#f0f0ed] lg:hidden">
+          <div className="mx-auto flex w-full max-w-[1440px] items-center justify-center gap-5 overflow-x-auto px-4 scrollbar-none sm:gap-8">
+            {renderNavItems(true)}
+          </div>
+        </nav>
       </header>
 
       {isSearchOpen && (

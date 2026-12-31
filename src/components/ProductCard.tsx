@@ -1,9 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { flushSync } from 'react-dom';
-import { Heart } from 'lucide-react';
 import { Product, formatZAR } from '../types/index.ts';
 import { useCart } from '../context/CartContext.tsx';
-import { isWishlisted, toggleWishlist } from '../utils/wishlist.ts';
 
 interface ProductCardProps {
   product: Product;
@@ -47,20 +45,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, onB
   const [selectedColor, setSelectedColor] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [selectedVariants, setSelectedVariants] = useState<Array<{ variant: NonNullable<Product['variants']>[number]; quantity: number }>>([]);
-  const [justAdded, setJustAdded] = useState(false);
-  const [isWished, setIsWished] = useState(() => isWishlisted(product.slug));
-
-  // Keep the heart in sync when the wishlist changes elsewhere in the app.
-  useEffect(() => {
-    const sync = () => setIsWished(isWishlisted(product.slug));
-    window.addEventListener('aveart:wishlist-changed', sync);
-    return () => window.removeEventListener('aveart:wishlist-changed', sync);
-  }, [product.slug]);
-
-  const handleToggleWishlist = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setIsWished(toggleWishlist(product.slug));
-  };
 
   const primaryVariant = product.variants?.find((variant) => variant.is_primary === true || Number(variant.is_primary) === 1)
     || product.variants?.[0];
@@ -78,9 +62,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, onB
     ? Number(primaryVariant.sale_price ?? primaryVariant.price ?? (product.base_price + Number(primaryVariant.price_offset || 0)))
     : product.base_price;
   const hasDiscount = Boolean(product.original_price && product.original_price > cardPrice);
-  const discountPercent = hasDiscount
-    ? Math.round(((Number(product.original_price) - cardPrice) / Number(product.original_price)) * 100)
-    : 0;
 
   const allVariants = product.variants || [];
   // Keep every configured size visible so sold-out sizes can be shown as unavailable.
@@ -161,10 +142,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, onB
       }, { openDrawer: false }));
     });
     setSelectorOpen(false);
-    if (selectionAction === 'cart') {
-      setJustAdded(true);
-      window.setTimeout(() => setJustAdded(false), 1800);
-    }
     if (selectionAction === 'buy') onBuyNow();
   };
 
@@ -179,25 +156,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, onB
         ) : (
           <div className="w-full h-full flex items-center justify-center px-4 text-center text-xs text-slate-400">Product image unavailable</div>
         )}
-        {audienceTag && <span className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 z-[1] bg-white/95 text-slate-900 border border-slate-200 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-extrabold tracking-[0.14em] shadow-sm">{audienceTag}</span>}
-        <button
-          type="button"
-          onClick={handleToggleWishlist}
-          aria-label={isWished ? `Remove ${product.title} from wishlist` : `Save ${product.title} to wishlist`}
-          aria-pressed={isWished}
-          title={isWished ? 'Remove from wishlist' : 'Save to wishlist'}
-          className="absolute top-2 right-2 sm:top-3 sm:right-3 z-[2] grid h-9 w-9 place-items-center rounded-full bg-white/95 border border-slate-200 text-slate-700 shadow-sm transition-transform hover:scale-105 cursor-pointer"
-        >
-          <Heart className={`h-[17px] w-[17px] ${isWished ? 'fill-[#C94F4F] text-[#C94F4F]' : ''}`} strokeWidth={1.8} />
-        </button>
+        {audienceTag && <span className="absolute top-2 right-2 sm:top-3 sm:right-3 z-[1] bg-white/95 text-slate-900 border border-slate-200 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-extrabold tracking-[0.14em] shadow-sm">{audienceTag}</span>}
         {isOutOfStock ? (
           <div className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-slate-800 text-white text-[9px] sm:text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md shadow-sm">Sold Out</div>
         ) : hasDiscount ? (
-          <div className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-rose-500 text-white text-[9px] sm:text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-sm">
-            {discountPercent > 0 ? `Sale · −${discountPercent}%` : 'Sale'}
-          </div>
+          <div className="absolute top-3 left-3 bg-rose-500 text-white text-[9px] sm:text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-sm">Sale</div>
         ) : isLowStock ? (
-          <div className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-amber-500 text-white text-[9px] sm:text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-sm">Only {totalStock} left</div>
+          <div className="absolute top-3 left-3 bg-amber-500 text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">Only {totalStock} left</div>
         ) : null}
       </div>
 
@@ -223,14 +188,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, onB
           <div className="flex items-baseline gap-1.5">
             {hasDiscount && <span className="font-sans tabular-nums text-[10px] sm:text-xs text-slate-400 line-through">{formatZAR(product.original_price!)}</span>}
             <span className={'font-sans tabular-nums text-[13px] sm:text-base font-extrabold ' + (hasDiscount ? 'text-[#65775D]' : 'text-slate-900')}>{formatZAR(cardPrice)}</span>
-            {hasDiscount && discountPercent > 0 && <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wide text-white bg-[#65775D] rounded-full px-1.5 py-0.5 leading-none">−{discountPercent}%</span>}
           </div>
           <span className="text-[10px] sm:text-xs font-bold text-rose-600 group-hover:text-[#52664A] flex items-center gap-1">View <span aria-hidden="true">→</span></span>
         </div>
 
         {!isOutOfStock && (
           <div className="grid grid-cols-2 gap-1 sm:gap-2 pt-0.5 sm:pt-1">
-            <button type="button" onClick={(e) => openSelector(e, 'cart')} className={`min-h-8 sm:min-h-10 px-1 sm:px-2 py-1 sm:py-2 border text-[8px] sm:text-xs font-extrabold uppercase tracking-normal sm:tracking-wide rounded-md sm:rounded-lg transition-colors cursor-pointer ${justAdded ? 'border-[#65775D] bg-[#65775D] text-white' : 'border-[#87977D] text-[#52664A] hover:bg-[#f0f3ed]'}`}>{justAdded ? 'Added ✓' : 'Add to Cart'}</button>
+            <button type="button" onClick={(e) => openSelector(e, 'cart')} className="min-h-8 sm:min-h-10 px-1 sm:px-2 py-1 sm:py-2 border border-[#87977D] text-[#52664A] hover:bg-[#f0f3ed] text-[8px] sm:text-xs font-extrabold uppercase tracking-normal sm:tracking-wide rounded-md sm:rounded-lg transition-colors cursor-pointer">Add to Cart</button>
             <button type="button" onClick={(e) => openSelector(e, 'buy')} className="min-h-9 sm:min-h-10 px-1 sm:px-2 py-1.5 sm:py-2 bg-[#87977D] hover:bg-[#65775D] text-white text-[9px] sm:text-xs font-extrabold uppercase tracking-wide rounded-lg transition-colors cursor-pointer">Buy Now</button>
           </div>
         )}

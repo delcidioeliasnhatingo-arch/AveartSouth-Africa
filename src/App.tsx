@@ -19,7 +19,6 @@ const OrderTrackingView = React.lazy(() => import('./views/OrderTrackingView.tsx
 const PolicyView = React.lazy(() => import('./views/PolicyView.tsx').then((m) => ({ default: m.PolicyView })));
 const AtelierView = React.lazy(() => import('./views/AtelierView.tsx').then((m) => ({ default: m.AtelierView })));
 const AdminHubView = React.lazy(() => import('./views/AdminHubView.tsx').then((m) => ({ default: m.AdminHubView })));
-const WishlistView = React.lazy(() => import('./views/WishlistView.tsx').then((m) => ({ default: m.WishlistView })));
 
 const ActivityHeartbeat: React.FC<{ currentView: string; viewParam?: string }> = ({ currentView, viewParam }) => {
   const { items } = useCart();
@@ -98,7 +97,7 @@ export default function App() {
             )}
 
             {currentView === 'catalog_new' && (
-              <CatalogView initialSort="newest" onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
+              <CatalogView onSelectProduct={handleSelectProduct} onBuyNow={() => setCurrentView('checkout')} />
             )}
 
             {currentView === 'catalog_gender' && (
@@ -137,10 +136,6 @@ export default function App() {
 
             {currentView === 'account' && (
               <CustomerAccountView onTrackOrder={(num) => handleNavigate('track', num)} />
-            )}
-
-            {currentView === 'wishlist' && (
-              <WishlistView onNavigate={handleNavigate} onBuyNow={() => setCurrentView('checkout')} />
             )}
 
             {currentView === 'track' && (

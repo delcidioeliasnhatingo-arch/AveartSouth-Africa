@@ -1,34 +1,18 @@
-import React, { FormEvent, useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Search, Shirt, Layers, ShoppingBag, Footprints, Truck, ShieldCheck, PackageCheck } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, Truck, ShieldCheck, Heart } from 'lucide-react';
 import { Product } from '../types/index.ts';
 import { ProductCard } from '../components/ProductCard.tsx';
 
 import heroImage from '../assets/images/Editorial streetwear com duplas e sombras diagonais.png';
+const womenImage = 'https://www.kassandrajade.com/cdn/shop/files/Generated_Image_April_11_2026_-_11_56PM_1.jpg?v=1776069022&width=1500';
+import neutralEditorialImage from '../assets/images/Retrato urbano em tons neutros.png';
+const menImage = 'https://alexandrawoodbespoke.co.uk/wp-content/uploads/2024/11/FEEBE81A-F1BE-4B07-814F-CD4643ACBBAD.png';
+const accessoriesImage = 'https://emmefashionstore.com/cdn/shop/collections/banner-flat-lay-borse-senza-loghi.png?v=1760027348';
 
 const PUBLIC_PRODUCTS_URL = 'https://aveart-products-public.delcidioeliasnhatingo.workers.dev/api/products';
 
 function hasProductImage(product: any): boolean {
-  return Boolean([
-    product?.primary_image,
-    product?.image_url,
-    product?.imageUrl,
-    product?.thumbnail_url,
-    product?.thumbnail,
-    ...(Array.isArray(product?.images) ? product.images : []),
-    ...(Array.isArray(product?.variants) ? product.variants.map((variant: any) => variant?.image_url ?? variant?.imageUrl) : []),
-  ].some((image) => typeof image === 'string' && image.trim()));
-}
-
-function getProductImage(product: any): string {
-  return product?.primary_image
-    || product?.image_url
-    || product?.imageUrl
-    || product?.thumbnail_url
-    || product?.thumbnail
-    || product?.images?.[0]
-    || product?.variants?.find((variant: any) => variant?.image_url || variant?.imageUrl)?.image_url
-    || product?.variants?.find((variant: any) => variant?.imageUrl)?.imageUrl
-    || '';
+  return Boolean([product?.primary_image, product?.image_url, product?.imageUrl, product?.thumbnail_url, product?.thumbnail, ...(Array.isArray(product?.images) ? product.images : []), ...(Array.isArray(product?.variants) ? product.variants.map((variant: any) => variant?.image_url ?? variant?.imageUrl) : [])].some((image) => typeof image === 'string' && image.trim()));
 }
 
 async function fetchProductsWithFallback(url: string, signal: AbortSignal): Promise<Response> {
@@ -36,10 +20,7 @@ async function fetchProductsWithFallback(url: string, signal: AbortSignal): Prom
   for (const endpoint of [url, PUBLIC_PRODUCTS_URL]) {
     try {
       const response = await fetch(endpoint, { signal, headers: { Accept: 'application/json' } });
-      if (!response.ok) {
-        lastError = new Error(`Product API returned HTTP ${response.status}`);
-        continue;
-      }
+      if (!response.ok) { lastError = new Error(`Product API returned HTTP ${response.status}`); continue; }
       const data = await response.clone().json();
       const rows = Array.isArray(data) ? data : Array.isArray(data?.products) ? data.products : Array.isArray(data?.data) ? data.data : [];
       if (rows.length) return response;
@@ -57,234 +38,246 @@ interface HomeViewProps {
   onBuyNow: () => void;
 }
 
-const categoryDefinitions = [
-  { label: 'Dresses', keywords: /dress|gown/i, Icon: Shirt },
-  { label: 'Tops', keywords: /top|shirt|blouse|tee|polo/i, Icon: Shirt },
-  { label: 'Bottoms', keywords: /trouser|pant|short|skirt/i, Icon: Layers },
-  { label: 'Bags', keywords: /bag|handbag|purse|tote/i, Icon: ShoppingBag },
-  { label: 'Footwear', keywords: /shoe|sneaker|boot|heel|footwear/i, Icon: Footprints },
-];
-
 export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
   const [products, setProducts] = useState<Product[]>(() => {
     try {
       const cached = localStorage.getItem('aveart:products:v1');
       const parsed = cached ? JSON.parse(cached) : [];
       return Array.isArray(parsed) ? parsed.filter((product: any) => hasProductImage(product)) : [];
-    } catch {
-      return [];
-    }
+    } catch { return []; }
   });
   const [loading, setLoading] = useState(() => {
-    try {
-      return !Array.isArray(JSON.parse(localStorage.getItem('aveart:products:v1') || 'null'));
-    } catch {
-      return true;
-    }
+    try { return !Array.isArray(JSON.parse(localStorage.getItem('aveart:products:v1') || 'null')); }
+    catch { return true; }
   });
-  const [searchQuery, setSearchQuery] = useState('');
+  const [activeTab, setActiveTab] = useState<'all' | 'women' | 'men' | 'accessories'>('all');
+  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
+
+  const heroSlides = [
+    { image: heroImage, alt: 'AVEART neutral capsule wardrobe collection flat lay' },
+    { image: neutralEditorialImage, alt: 'AVEART menswear collection flat lay' },
+  ];
+
+  useEffect(() => {
+    const slideTimer = window.setInterval(() => {
+      setActiveHeroSlide((current) => (current + 1) % heroSlides.length);
+    }, 5000);
+    return () => window.clearInterval(slideTimer);
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 6500);
-
+    const timer = window.setTimeout(() => controller.abort(), 6500);
     fetchProductsWithFallback('/api/products', controller.signal)
-      .then((response) => response.json())
-      .then((data) => {
-        const rows = Array.isArray(data) ? data : Array.isArray(data?.products) ? data.products : Array.isArray(data?.data) ? data.data : [];
-        const validProducts = rows.filter((product: any) =>
-          product
-          && (product.title || product.name)
-          && hasProductImage(product)
-          && Number(product.base_price ?? product.price ?? 0) > 0
+      .then((r) => {
+        if (!r.ok) throw new Error(`Product catalogue returned HTTP ${r.status}`);
+        return r.json();
+      })
+      .then((productsData) => {
+        const liveProducts = Array.isArray(productsData)
+          ? productsData
+          : Array.isArray(productsData?.products)
+          ? productsData.products
+          : Array.isArray(productsData?.data)
+          ? productsData.data
+          : [];
+        const validProducts = liveProducts.filter((product: any) =>
+          product && (product.title || product.name) && hasProductImage(product) &&
+          Number(product.base_price ?? product.price ?? 0) > 0
         );
-        try {
-          localStorage.setItem('aveart:products:v1', JSON.stringify(validProducts));
-        } catch {
-          // The catalogue remains available in memory if local storage is unavailable.
-        }
+        try { localStorage.setItem('aveart:products:v1', JSON.stringify(validProducts)); } catch {}
         setProducts(validProducts);
       })
-      .catch((error) => {
-        if (error?.name !== 'AbortError') console.error('Error fetching AVEART products:', error);
+      .catch((err) => {
+        if (err?.name !== 'AbortError') console.error('Error fetching home data:', err);
       })
       .finally(() => {
-        window.clearTimeout(timeout);
+        window.clearTimeout(timer);
         setLoading(false);
       });
-
-    return () => {
-      window.clearTimeout(timeout);
-      controller.abort();
-    };
+    return () => { window.clearTimeout(timer); controller.abort(); };
   }, []);
 
-  const sortedProducts = useMemo(() => [...products].sort((a: any, b: any) => {
-    const aDate = Date.parse(a.created_at || '') || 0;
-    const bDate = Date.parse(b.created_at || '') || 0;
-    return bDate - aDate;
-  }), [products]);
+  const filteredProducts = products.filter((product) => hasProductImage(product)).filter((product) => {
+    if (activeTab === 'women') return product.gender === 'women';
+    if (activeTab === 'men') return product.gender === 'men';
+    if (activeTab === 'accessories') {
+      const categoryText = String(product.category_name ?? '').toLowerCase();
+      return categoryText.includes('accessor') || categoryText.includes('bag');
+    }
+    return true;
+  });
 
-  const newArrivals = sortedProducts.slice(0, 4);
-  const featuredProducts = useMemo(() => {
-    const arrivalIds = new Set(newArrivals.map((product) => product.id));
-    const featured = products.filter((product: any) =>
-      (product.is_featured === 1 || product.is_featured === true) && !arrivalIds.has(product.id)
-    );
-    if (featured.length) return featured.slice(0, 8);
-    return sortedProducts.filter((product) => !arrivalIds.has(product.id)).slice(0, 8);
-  }, [products, sortedProducts, newArrivals]);
-
-  const displayedProductIds = new Set([...newArrivals, ...featuredProducts].map((product) => product.id));
-  const specialOffers = products
-    .filter((product: any) =>
-      Number(product.original_price || 0) > Number(product.base_price || product.price || 0)
-      && !displayedProductIds.has(product.id)
-    )
+  // Homepage merchandising uses real catalogue data only.
+  const newArrivals = [...products]
+    .filter((product) => hasProductImage(product))
+    .sort((a, b) => {
+      const aDate = Date.parse(a.created_at || '') || 0;
+      const bDate = Date.parse(b.created_at || '') || 0;
+      return bDate - aDate;
+    })
     .slice(0, 4);
 
-  const categories = categoryDefinitions.map((category) => ({
-    ...category,
-    product: products.find((product: any) => {
-      const text = [product.title, product.name, product.category_name, product.category, product.category_slug, ...(Array.isArray(product.tags) ? product.tags : [])]
-        .filter(Boolean)
-        .join(' ');
-      return category.keywords.test(text) && Boolean(getProductImage(product));
-    }),
-  }));
+  const specialOffers = products
+    .filter((product) => hasProductImage(product) && Number(product.original_price || 0) > Number(product.base_price || 0))
+    .slice(0, 4);
 
-  const submitSearch = (event: FormEvent) => {
-    event.preventDefault();
-    if (searchQuery.trim()) onNavigate('catalog', searchQuery.trim());
-  };
-
-  const renderProductGrid = (items: Product[], skeletonCount = 4) => {
-    if (loading && items.length === 0) {
-      return <div className="aveart-reference-product-grid">{Array.from({ length: skeletonCount }).map((_, index) => <div key={index} className="aveart-reference-product-skeleton" />)}</div>;
-    }
-    if (!items.length) return <p className="aveart-reference-empty">New pieces are being added to the collection.</p>;
-    return (
-      <div className="aveart-reference-product-grid">
-        {items.map((product) => (
-          <ProductCard
-            key={product.id}
-            product={product}
-            onSelect={(slug) => onNavigate('product', slug)}
-            onBuyNow={onBuyNow}
-          />
-        ))}
-      </div>
-    );
-  };
+  const featuredPicks = products
+    .filter((product) => hasProductImage(product) && (product.is_featured === 1 || product.is_featured === true))
+    .slice(0, 4);
 
   return (
-    <div className="aveart-reference-home aveart-reference-home-v2">
-      <section className="aveart-reference-search" aria-label="Search AVEART">
-        <form onSubmit={submitSearch} className="aveart-reference-search-form">
-          <Search size={19} strokeWidth={1.8} aria-hidden="true" />
-          <input
-            type="search"
-            value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
-            placeholder="Search clothing, shoes, bags..."
-            aria-label="Search the AVEART collection"
-          />
-          <button type="submit" className="aveart-reference-filter-button" aria-label="Search collection">
-            <ArrowRight size={17} aria-hidden="true" />
-            <span>Search</span>
-          </button>
-        </form>
-      </section>
-
-      <section className="aveart-reference-hero aveart-reference-hero-v2">
-        <img src={heroImage} alt="AVEART fashion collection editorial" className="aveart-reference-hero-image" loading="eager" fetchPriority="high" decoding="async" />
+    <div className="aveart-reference-home">
+      <section className="aveart-reference-hero">
+        <img key={heroSlides[activeHeroSlide].image} src={heroSlides[activeHeroSlide].image} alt={heroSlides[activeHeroSlide].alt} className="aveart-reference-hero-image aveart-hero-slide-fade" loading="eager" fetchPriority="high" decoding="async" />
+        <div className="aveart-hero-slide-indicators" aria-label={`Slide ${activeHeroSlide + 1} of ${heroSlides.length}`}>
+          {heroSlides.map((slide, index) => <span key={slide.alt} className={index === activeHeroSlide ? "aveart-hero-dot active" : "aveart-hero-dot"} />)}
+        </div>
         <div className="aveart-reference-hero-shade" />
         <div className="aveart-reference-hero-content">
-          <p className="aveart-eyebrow">AVEART / STYLE EDITION</p>
-          <h1>Style, your way.</h1>
-          <p className="aveart-hero-copy">Everyday pieces. Distinctive details. Find the looks that feel like you.</p>
+          <p className="aveart-eyebrow">Modern / Sophisticated / Minimal</p>
+          <h1>Timeless<br />Style</h1>
+          <p className="aveart-hero-copy">Effortless looks for every moment. Discover considered essentials designed to move with you.</p>
           <button className="aveart-primary-button" onClick={() => onNavigate('catalog')}>
-            Explore the collection <ArrowRight size={16} />
+            Shop the collection <ArrowRight size={16} />
           </button>
         </div>
       </section>
 
-      <section className="aveart-reference-categories" aria-labelledby="aveart-category-heading">
-        <div className="aveart-reference-section-heading">
-          <h2 id="aveart-category-heading">Shop by category</h2>
-          <button type="button" onClick={() => onNavigate('catalog')}>See all <ArrowRight size={14} /></button>
+      <section className="aveart-reference-section" aria-labelledby="aveart-new-arrivals">
+        <div className="aveart-section-heading">
+          <div><p className="aveart-eyebrow">Just added</p><h2 id="aveart-new-arrivals">New Arrivals</h2></div>
+          <button className="aveart-text-link" onClick={() => onNavigate('catalog')}>Shop new pieces ↗</button>
         </div>
-        <div className="aveart-reference-category-rail">
-          {categories.map(({ label, product, Icon }, index) => (
-            <button
-              key={label}
-              type="button"
-              className={`aveart-reference-category ${index === 0 ? 'aveart-reference-category-featured' : ''} ${product ? '' : 'aveart-reference-category-empty'}`}
-              onClick={() => onNavigate('catalog', label)}
-              aria-label={`Explore ${label}`}
-            >
-              <span className="aveart-reference-category-image">
-                {product ? <img src={getProductImage(product)} alt="" loading="lazy" decoding="async" /> : <Icon size={30} strokeWidth={1.4} aria-hidden="true" />}
-                <span className="aveart-reference-category-shade" aria-hidden="true" />
-              </span>
-              <span className="aveart-reference-category-copy">
-                <span className="aveart-reference-category-index">{String(index + 1).padStart(2, '0')}</span>
-                <span className="aveart-reference-category-name">{label}</span>
-                <ArrowRight size={17} aria-hidden="true" />
-              </span>
-            </button>
+        {loading ? (
+          <div className="aveart-product-grid">{[1, 2, 3, 4].map((item) => <div key={item} className="aveart-product-skeleton" />)}</div>
+        ) : newArrivals.length ? (
+          <div className="aveart-product-grid">
+            {newArrivals.map((product) => <ProductCard key={product.id} product={product} onSelect={(slug) => onNavigate('product', slug)} onBuyNow={onBuyNow} />)}
+          </div>
+        ) : (
+          <p className="aveart-empty-products">New pieces are coming soon.</p>
+        )}
+      </section>
+
+      <section className="aveart-reference-section" id="the-collection">
+        <div className="aveart-section-heading">
+          <div><p className="aveart-eyebrow">The edit</p><h2>The Collection</h2></div>
+          <button className="aveart-text-link" onClick={() => onNavigate('catalog')}>Explore all pieces ↗</button>
+        </div>
+        <div className="aveart-filter-row" role="group" aria-label="Filter the collection">
+          {([['all', 'All pieces'], ['women', 'Women'], ['men', 'Men'], ['accessories', 'Accessories']] as const).map(([value, label]) => (
+            <button key={value} className={activeTab === value ? 'aveart-filter active' : 'aveart-filter'} onClick={() => setActiveTab(value)}>{label}</button>
           ))}
         </div>
-      </section>
-
-      <section className="aveart-reference-section aveart-reference-products-section" aria-labelledby="aveart-new-heading">
-        <div className="aveart-reference-section-heading">
-          <div><p className="aveart-eyebrow">Fresh to AVEART</p><h2 id="aveart-new-heading">New Arrivals</h2></div>
-          <button type="button" onClick={() => onNavigate('catalog_new')}>See all <ArrowRight size={14} /></button>
-        </div>
-        {renderProductGrid(newArrivals)}
-      </section>
-
-      <section className="aveart-reference-section aveart-reference-products-section" aria-labelledby="aveart-featured-heading">
-        <div className="aveart-reference-section-heading">
-          <div><p className="aveart-eyebrow">The latest edit</p><h2 id="aveart-featured-heading">Featured Products</h2></div>
-          <button type="button" onClick={() => onNavigate('catalog')}>See all <ArrowRight size={14} /></button>
-        </div>
-        {renderProductGrid(featuredProducts)}
+        {loading ? (
+          <div className="aveart-product-grid">{[1, 2, 3, 4].map((item) => <div key={item} className="aveart-product-skeleton" />)}</div>
+        ) : filteredProducts.length ? (
+          <div className="aveart-product-grid">
+            {filteredProducts.slice(0, 8).map((product) => (
+              <ProductCard key={product.id} product={product} onSelect={(slug) => onNavigate('product', slug)} onBuyNow={onBuyNow} />
+            ))}
+          </div>
+        ) : (
+          <div className="aveart-empty-products">
+            <p>No products in this selection yet.</p>
+            <button className="aveart-text-link" onClick={() => setActiveTab('all')}>View all pieces <ArrowRight size={15} /></button>
+          </div>
+        )}
       </section>
 
       {specialOffers.length > 0 && (
-        <section className="aveart-reference-section aveart-reference-products-section" aria-labelledby="aveart-offers-heading">
-          <div className="aveart-reference-section-heading">
-            <div><p className="aveart-eyebrow">Selected pieces</p><h2 id="aveart-offers-heading">Special Offers</h2></div>
-            <button type="button" onClick={() => onNavigate('catalog_sale')}>See all <ArrowRight size={14} /></button>
+        <section className="aveart-reference-section" aria-labelledby="aveart-special-offers">
+          <div className="aveart-section-heading">
+            <div><p className="aveart-eyebrow">Selected savings</p><h2 id="aveart-special-offers">Special Offers</h2></div>
+            <button className="aveart-text-link" onClick={() => onNavigate('catalog', 'sale')}>View all offers ↗</button>
           </div>
-          {renderProductGrid(specialOffers)}
+          <div className="aveart-product-grid">
+            {specialOffers.map((product) => <ProductCard key={product.id} product={product} onSelect={(slug) => onNavigate('product', slug)} onBuyNow={onBuyNow} />)}
+          </div>
         </section>
       )}
 
-      <section className="aveart-shopping-confidence" aria-labelledby="aveart-confidence-heading">
-        <div className="aveart-shopping-confidence-inner">
-          <div className="aveart-shopping-confidence-intro">
-            <p className="aveart-eyebrow">A considered shopping experience</p>
-            <h2 id="aveart-confidence-heading">Choose with confidence.</h2>
-            <p>Take your time exploring the collection. The details you need should be easy to find, from product options to the final order total.</p>
-            <button type="button" className="aveart-confidence-link" onClick={() => onNavigate('catalog')}>
-              Explore the collection <ArrowRight size={15} />
-            </button>
+      {featuredPicks.length > 0 && (
+        <section className="aveart-reference-section" aria-labelledby="aveart-featured-picks">
+          <div className="aveart-section-heading">
+            <div><p className="aveart-eyebrow">Chosen for the edit</p><h2 id="aveart-featured-picks">Featured Picks</h2></div>
+            <button className="aveart-text-link" onClick={() => onNavigate('catalog')}>Explore all pieces ↗</button>
           </div>
-          <div className="aveart-confidence-steps">
-            <article><span>01</span><div><h3>Discover</h3><p>Browse categories and explore pieces that match your style.</p></div></article>
-            <article><span>02</span><div><h3>Choose</h3><p>Review the available colours, sizes, product details and price.</p></div></article>
-            <article><span>03</span><div><h3>Stay informed</h3><p>Review your total before payment and track your order online.</p></div></article>
+          <div className="aveart-product-grid">
+            {featuredPicks.map((product) => <ProductCard key={product.id} product={product} onSelect={(slug) => onNavigate('product', slug)} onBuyNow={onBuyNow} />)}
           </div>
+        </section>
+      )}
+
+      <section className="aveart-reference-editorial">
+        <div className="aveart-editorial-image-wrap">
+          <img src={womenImage} alt="AVEART women's collection in a neutral flat lay" loading="lazy" decoding="async" />
+        </div>
+        <div className="aveart-editorial-copy">
+          <p className="aveart-eyebrow">Style, your way</p>
+          <h2>Made for your<br />everyday story.</h2>
+          <p>Versatile silhouettes, considered details and effortless combinations. Find the pieces that feel like you.</p>
+          <button className="aveart-outline-button" onClick={() => onNavigate('atelier')}>Discover the edit <ArrowRight size={15} /></button>
+        </div>
+      </section>
+
+      <section className="aveart-reference-section aveart-category-section">
+        <div className="aveart-section-heading centered">
+          <div><p className="aveart-eyebrow">Find your fit</p><h2>Shop by category</h2></div>
+        </div>
+        <div className="aveart-category-grid">
+          <button className="aveart-category-card" onClick={() => onNavigate('catalog_gender', 'women')}>
+            <img src={womenImage} alt="Women's fashion collection" loading="lazy" decoding="async" />
+            <span className="aveart-category-overlay" />
+            <span className="aveart-category-copy"><strong>Women</strong><span>↗</span></span>
+          </button>
+          <button className="aveart-category-card" onClick={() => onNavigate('catalog_gender', 'men')}>
+            <img src={menImage} alt="Men's fashion collection" loading="lazy" decoding="async" />
+            <span className="aveart-category-overlay" />
+            <span className="aveart-category-copy"><strong>Men</strong><span>↗</span></span>
+          </button>
+          <button className="aveart-category-card" onClick={() => onNavigate('catalog_gender', 'accessories')}>
+            <img src={accessoriesImage} alt="Bags and accessories collection" loading="lazy" decoding="async" />
+            <span className="aveart-category-overlay" />
+            <span className="aveart-category-copy"><strong>Accessories</strong><span>↗</span></span>
+          </button>
+        </div>
+      </section>
+
+      <section className="aveart-reference-section" aria-labelledby="aveart-style-inspiration">
+        <div className="aveart-section-heading">
+          <div><p className="aveart-eyebrow">Ideas for everyday</p><h2 id="aveart-style-inspiration">Style Inspiration</h2></div>
+        </div>
+        <div className="aveart-category-grid">
+          <button className="aveart-category-card" onClick={() => onNavigate('catalog_gender', 'women')}>
+            <img src={neutralEditorialImage} alt="Neutral everyday style inspiration" loading="lazy" decoding="async" />
+            <span className="aveart-category-overlay" />
+            <span className="aveart-category-copy"><strong>Everyday Looks</strong><span>↗</span></span>
+          </button>
+          <button className="aveart-category-card" onClick={() => onNavigate('catalog_gender', 'men')}>
+            <img src={menImage} alt="Contemporary style inspiration" loading="lazy" decoding="async" />
+            <span className="aveart-category-overlay" />
+            <span className="aveart-category-copy"><strong>Modern Essentials</strong><span>↗</span></span>
+          </button>
+        </div>
+      </section>
+
+      <section className="aveart-reference-newsletter">
+        <div className="aveart-newsletter-inner">
+          <p className="aveart-eyebrow">The AVEART edit</p>
+          <h2>Style, your way.</h2>
+          <p>Browse contemporary pieces for everyday moments and find the styles that feel right for you.</p>
+          <button type="button" className="aveart-primary-button" onClick={() => onNavigate('catalog')}>
+            Shop the collection <ArrowRight size={16} />
+          </button>
         </div>
       </section>
 
       <section className="aveart-reference-benefits" aria-label="Shopping information">
-        <div className="aveart-benefit"><Truck size={22} strokeWidth={1.6} aria-hidden="true" /><div><strong>Free SA delivery</strong><span>No delivery fee at checkout</span></div></div>
-        <div className="aveart-benefit"><ShieldCheck size={22} strokeWidth={1.6} aria-hidden="true" /><div><strong>Clear, simple checkout</strong><span>Review your total before payment</span></div></div>
-        <div className="aveart-benefit"><PackageCheck size={22} strokeWidth={1.6} aria-hidden="true" /><div><strong>Order visibility</strong><span>Track your order online</span></div></div>
+        <div className="aveart-benefit" aria-label="Free South African delivery. No delivery fee at checkout."><Truck size={23} strokeWidth={1.6} aria-hidden="true" /><div><strong>Free SA delivery</strong><span>No delivery fee at checkout</span></div></div>
+        <div className="aveart-benefit" aria-label="Clear, simple checkout. Review your total before payment."><ShieldCheck size={23} strokeWidth={1.6} aria-hidden="true" /><div><strong>Clear, simple checkout</strong><span>Review your total before payment</span></div></div>
+        <div className="aveart-benefit" aria-label="Order visibility. Track your order online."><Heart size={23} strokeWidth={1.6} aria-hidden="true" /><div><strong>Order visibility</strong><span>Track your order online</span></div></div>
       </section>
     </div>
   );
