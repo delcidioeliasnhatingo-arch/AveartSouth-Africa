@@ -18,6 +18,7 @@ import {
 import { Product, ProductVariant, formatZAR } from '../types/index.ts';
 import { useCart } from '../context/CartContext.tsx';
 import { ProductCard } from '../components/ProductCard.tsx';
+import { trackStoreActivity } from '../utils/storeActivity.ts';
 
 interface ProductDetailViewProps {
   slug: string;
@@ -259,6 +260,18 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
   const handleAddToCart = () => {
     if (!selectedVariant || isOutOfStock) return;
+    trackStoreActivity('add_to_cart', {
+      currentView: 'product',
+      productId: String(product.id),
+      productName: product.title,
+      variantId: String(selectedVariant.id),
+      variantName: selectedVariant.name || [selectedSize, selectedColor].filter(Boolean).join(' / '),
+      size: selectedSize || selectedVariant.size || '',
+      color: selectedColor || selectedVariant.color || '',
+      quantity,
+      value: Number((currentPrice * quantity).toFixed(2)),
+      stage: 'cart',
+    });
     addItem(selectedVariant.id, quantity, {
       productTitle: product.title,
       variantName: selectedVariant.name,
@@ -273,6 +286,18 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
   const handleBuyNow = () => {
     if (!selectedVariant || isOutOfStock) return;
+    trackStoreActivity('buy_now_clicked', {
+      currentView: 'product',
+      productId: String(product.id),
+      productName: product.title,
+      variantId: String(selectedVariant.id),
+      variantName: selectedVariant.name || [selectedSize, selectedColor].filter(Boolean).join(' / '),
+      size: selectedSize || selectedVariant.size || '',
+      color: selectedColor || selectedVariant.color || '',
+      quantity,
+      value: Number((currentPrice * quantity).toFixed(2)),
+      stage: 'checkout_intent',
+    });
     handleAddToCart();
     onBuyNow();
   };
