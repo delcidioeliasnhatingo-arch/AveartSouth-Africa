@@ -1,5 +1,5 @@
 import React, { FormEvent, useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Search, SlidersHorizontal, Shirt, Layers, ShoppingBag, Footprints, Truck, ShieldCheck, PackageCheck } from 'lucide-react';
+import { ArrowRight, Search, Shirt, Layers, ShoppingBag, Footprints, Truck, ShieldCheck, PackageCheck } from 'lucide-react';
 import { Product } from '../types/index.ts';
 import { ProductCard } from '../components/ProductCard.tsx';
 
@@ -127,14 +127,20 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
 
   const newArrivals = sortedProducts.slice(0, 4);
   const featuredProducts = useMemo(() => {
-    const featured = products.filter((product: any) => product.is_featured === 1 || product.is_featured === true);
-    if (featured.length) return featured.slice(0, 8);
     const arrivalIds = new Set(newArrivals.map((product) => product.id));
+    const featured = products.filter((product: any) =>
+      (product.is_featured === 1 || product.is_featured === true) && !arrivalIds.has(product.id)
+    );
+    if (featured.length) return featured.slice(0, 8);
     return sortedProducts.filter((product) => !arrivalIds.has(product.id)).slice(0, 8);
   }, [products, sortedProducts, newArrivals]);
 
+  const displayedProductIds = new Set([...newArrivals, ...featuredProducts].map((product) => product.id));
   const specialOffers = products
-    .filter((product: any) => Number(product.original_price || 0) > Number(product.base_price || product.price || 0))
+    .filter((product: any) =>
+      Number(product.original_price || 0) > Number(product.base_price || product.price || 0)
+      && !displayedProductIds.has(product.id)
+    )
     .slice(0, 4);
 
   const categories = categoryDefinitions.map((category) => ({
@@ -184,7 +190,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
             aria-label="Search the AVEART collection"
           />
           <button type="submit" className="aveart-reference-filter-button" aria-label="Search collection">
-            <SlidersHorizontal size={17} aria-hidden="true" />
+            <ArrowRight size={17} aria-hidden="true" />
             <span>Search</span>
           </button>
         </form>
@@ -205,27 +211,30 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
 
       <section className="aveart-reference-categories" aria-labelledby="aveart-category-heading">
         <div className="aveart-reference-section-heading">
-          <h2 id="aveart-category-heading">Categories</h2>
+          <h2 id="aveart-category-heading">Shop by category</h2>
           <button type="button" onClick={() => onNavigate('catalog')}>See all <ArrowRight size={14} /></button>
         </div>
         <div className="aveart-reference-category-rail">
-          {categories.map(({ label, product, Icon }) => (
-            <button key={label} type="button" className="aveart-reference-category" onClick={() => onNavigate('catalog', label)}>
+          {categories.map(({ label, product, Icon }, index) => (
+            <button
+              key={label}
+              type="button"
+              className={`aveart-reference-category ${index === 0 ? 'aveart-reference-category-featured' : ''} ${product ? '' : 'aveart-reference-category-empty'}`}
+              onClick={() => onNavigate('catalog', label)}
+              aria-label={`Explore ${label}`}
+            >
               <span className="aveart-reference-category-image">
-                {product ? <img src={getProductImage(product)} alt="" loading="lazy" decoding="async" /> : <Icon size={26} strokeWidth={1.5} aria-hidden="true" />}
+                {product ? <img src={getProductImage(product)} alt="" loading="lazy" decoding="async" /> : <Icon size={30} strokeWidth={1.4} aria-hidden="true" />}
+                <span className="aveart-reference-category-shade" aria-hidden="true" />
               </span>
-              <span>{label}</span>
+              <span className="aveart-reference-category-copy">
+                <span className="aveart-reference-category-index">{String(index + 1).padStart(2, '0')}</span>
+                <span className="aveart-reference-category-name">{label}</span>
+                <ArrowRight size={17} aria-hidden="true" />
+              </span>
             </button>
           ))}
         </div>
-      </section>
-
-      <section className="aveart-reference-section aveart-reference-products-section" aria-labelledby="aveart-featured-heading">
-        <div className="aveart-reference-section-heading">
-          <div><p className="aveart-eyebrow">The latest edit</p><h2 id="aveart-featured-heading">Featured Products</h2></div>
-          <button type="button" onClick={() => onNavigate('catalog')}>See all <ArrowRight size={14} /></button>
-        </div>
-        {renderProductGrid(featuredProducts)}
       </section>
 
       <section className="aveart-reference-section aveart-reference-products-section" aria-labelledby="aveart-new-heading">
@@ -234,6 +243,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
           <button type="button" onClick={() => onNavigate('catalog_new')}>See all <ArrowRight size={14} /></button>
         </div>
         {renderProductGrid(newArrivals)}
+      </section>
+
+      <section className="aveart-reference-section aveart-reference-products-section" aria-labelledby="aveart-featured-heading">
+        <div className="aveart-reference-section-heading">
+          <div><p className="aveart-eyebrow">The latest edit</p><h2 id="aveart-featured-heading">Featured Products</h2></div>
+          <button type="button" onClick={() => onNavigate('catalog')}>See all <ArrowRight size={14} /></button>
+        </div>
+        {renderProductGrid(featuredProducts)}
       </section>
 
       {specialOffers.length > 0 && (
@@ -245,6 +262,24 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
           {renderProductGrid(specialOffers)}
         </section>
       )}
+
+      <section className="aveart-shopping-confidence" aria-labelledby="aveart-confidence-heading">
+        <div className="aveart-shopping-confidence-inner">
+          <div className="aveart-shopping-confidence-intro">
+            <p className="aveart-eyebrow">A considered shopping experience</p>
+            <h2 id="aveart-confidence-heading">Choose with confidence.</h2>
+            <p>Take your time exploring the collection. The details you need should be easy to find, from product options to the final order total.</p>
+            <button type="button" className="aveart-confidence-link" onClick={() => onNavigate('catalog')}>
+              Explore the collection <ArrowRight size={15} />
+            </button>
+          </div>
+          <div className="aveart-confidence-steps">
+            <article><span>01</span><div><h3>Discover</h3><p>Browse categories and explore pieces that match your style.</p></div></article>
+            <article><span>02</span><div><h3>Choose</h3><p>Review the available colours, sizes, product details and price.</p></div></article>
+            <article><span>03</span><div><h3>Stay informed</h3><p>Review your total before payment and track your order online.</p></div></article>
+          </div>
+        </div>
+      </section>
 
       <section className="aveart-reference-benefits" aria-label="Shopping information">
         <div className="aveart-benefit"><Truck size={22} strokeWidth={1.6} aria-hidden="true" /><div><strong>Free SA delivery</strong><span>No delivery fee at checkout</span></div></div>
