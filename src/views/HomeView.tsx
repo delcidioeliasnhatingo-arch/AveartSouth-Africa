@@ -246,6 +246,24 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onBuyNow }) => {
         </section>
       )}
 
+      <section className="aveart-shopping-confidence" aria-labelledby="aveart-confidence-heading">
+        <div className="aveart-shopping-confidence-inner">
+          <div className="aveart-shopping-confidence-intro">
+            <p className="aveart-eyebrow">A considered shopping experience</p>
+            <h2 id="aveart-confidence-heading">Choose with confidence.</h2>
+            <p>Take your time exploring the collection. The details you need should be easy to find, from product options to the final order total.</p>
+            <button type="button" className="aveart-confidence-link" onClick={() => onNavigate('catalog')}>
+              Explore the collection <ArrowRight size={15} />
+            </button>
+          </div>
+          <div className="aveart-confidence-steps">
+            <article><span>01</span><div><h3>Discover</h3><p>Browse categories and explore pieces that match your style.</p></div></article>
+            <article><span>02</span><div><h3>Choose</h3><p>Review the available colours, sizes, product details and price.</p></div></article>
+            <article><span>03</span><div><h3>Stay informed</h3><p>Review your total before payment and track your order online.</p></div></article>
+          </div>
+        </div>
+      </section>
+
       <section className="aveart-reference-benefits" aria-label="Shopping information">
         <div className="aveart-benefit"><Truck size={22} strokeWidth={1.6} aria-hidden="true" /><div><strong>Free SA delivery</strong><span>No delivery fee at checkout</span></div></div>
         <div className="aveart-benefit"><ShieldCheck size={22} strokeWidth={1.6} aria-hidden="true" /><div><strong>Clear, simple checkout</strong><span>Review your total before payment</span></div></div>
