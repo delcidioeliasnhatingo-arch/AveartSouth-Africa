@@ -2502,3 +2502,12 @@ footer.aveart-reference-footer {
     transform: none !important;
   }
 }
+
+/* Keep the lead bento tile wide without forcing it to consume two mobile rows. */
+@media (max-width: 767px) {
+  .aveart-reference-home-v2 .aveart-reference-category:first-child {
+    grid-column: span 2 !important;
+    grid-row: span 1 !important;
+    min-height: 174px;
+  }
+}
