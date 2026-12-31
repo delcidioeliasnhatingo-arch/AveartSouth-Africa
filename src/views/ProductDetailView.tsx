@@ -695,19 +695,19 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 </button>
               </div>
 
-              {/* Trust Markers */}
-              <div className="pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600 font-medium">
-                <div className="flex items-center gap-2.5">
-                  <Truck className="w-4 h-4 text-emerald-700 shrink-0" />
-                  <span>Free Express Courier in South Africa over R 1,000</span>
+              {/* Clear store information — avoid outdated delivery thresholds or payment promises */}
+              <div className="aveart-product-trust pt-4 border-t border-slate-100 grid grid-cols-1 gap-3 text-xs text-slate-600">
+                <div className="aveart-product-trust-item flex items-start gap-2.5">
+                  <Truck className="w-4 h-4 text-black shrink-0 mt-0.5" />
+                  <span><strong className="block text-slate-900">Free SA delivery</strong><span className="block text-slate-500">No delivery fee at checkout</span></span>
                 </div>
-                <div className="flex items-center gap-2.5">
-                  <RotateCcw className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>14-day hassle-free South African returns & exchanges</span>
+                <div className="aveart-product-trust-item flex items-start gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-black shrink-0 mt-0.5" />
+                  <span><strong className="block text-slate-900">Clear, simple checkout</strong><span className="block text-slate-500">Review your total before payment</span></span>
                 </div>
-                <div className="flex items-center gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-indigo-600 shrink-0" />
-                  <span>Secure Debito Pay, Instant EFT & Card Checkout</span>
+                <div className="aveart-product-trust-item flex items-start gap-2.5">
+                  <Heart className="w-4 h-4 text-black shrink-0 mt-0.5" />
+                  <span><strong className="block text-slate-900">Order visibility</strong><span className="block text-slate-500">Track your order online</span></span>
                 </div>
               </div>
             </div>
@@ -729,7 +729,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <span className="text-xs uppercase tracking-wider text-emerald-700 font-extrabold block">
-              Curated Wardrobe Styling
+              More to explore
             </span>
             <h2 className="text-2xl sm:text-3xl text-slate-900 font-black mt-1">
               {recommendationType === 'also_like' && 'You May Also Like'}
@@ -739,7 +739,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             </h2>
             <p className="text-xs text-slate-500 mt-1 font-medium">
               {recommendationType === 'also_like' && `Harmonious ${product.gender === 'women' ? "women's" : product.gender === 'men' ? "men's" : 'curated'} pieces matched by cut, fabric, and styling.`}
-              {recommendationType === 'complete_look' && `Curated head-to-toe ensemble pairings to style with the ${product.title}.`}
+              {recommendationType === 'complete_look' && `Pieces that complement the ${product.title} for an easy, complete look.`}
               {recommendationType === 'similar' && `Alternative silhouettes and cuts crafted from equivalent quality fabrics.`}
               {recommendationType === 'recent' && 'Pieces and handcrafted accessories from your recent browsing trail.'}
             </p>
