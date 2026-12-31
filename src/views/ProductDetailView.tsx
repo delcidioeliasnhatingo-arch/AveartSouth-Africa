@@ -7,7 +7,6 @@ import {
   AlertCircle,
   ShoppingBag,
   Zap,
-  RotateCcw,
   Heart,
   Share2,
   ChevronLeft,
